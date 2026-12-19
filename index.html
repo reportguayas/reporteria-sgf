@@ -1255,7 +1255,7 @@ function execCfg(bn){S.cfg.exec=S.cfg.exec||{};return S.cfg.exec[bn]||{}}
 function execView(C){
   const {R,results,rows,cols,rv,multi,U0,CMP,prevLabel}=C;
   const pv=rr=>CMP?rr.map(r=>U0.get(r.pid)).filter(Boolean):[];
-  const dlt=(a,b,pp)=>CMP?`<small class="cmp">ant. ${b==null?'–':fmt(b)+(pp?'%':'')}${b==null?'':cmpTrend(a-b,pp)}</small>`:'';
+  const dlt=(a,b,pp)=>CMP&&!(b!=null&&Math.abs(a-b)<0.005)?`<small class="cmp">ant. ${b==null?'–':fmt(b)+(pp?'%':'')}${b==null?'':cmpTrend(a-b,pp)}</small>`:'';
   const P=[['res','Por regional'],['cad','Detalle'],['evi','Evidencias']];S.exg=[];
   R.xp=R.xp||'res';
   const bar=(lbl,a,b,col,a0)=>{const p=b?100*a/b:0,p0=b?100*a0/b:0;return`<div class="xbar"><div class="xl"><span>${esc(lbl)}${CMP?dlt(p,p0,true):''}</span><b>${fmt(a)}/${fmt(b)}</b></div><div class="xt"><i style="width:${Math.min(100,p)}%;background:${col}"></i></div><div class="xp">${fmt(p)}%</div></div>`};
@@ -1860,7 +1860,7 @@ function renderT4i(GM){
     const vals=rs.map(r=>rv(r,col).num).filter(v=>v!=null);return aggCol(mode,vals,(cs||colSums)[i],isSino(col))};
   const evalGroup=(rs,cs)=>cols.map((col,i)=>aggRows(rs,col,i,cs));
   const colSums0=CMP?cols.map(col=>pr0(rows).reduce((a,r)=>{const v=rv(r,col).num;return a+(v==null?0:v)},0)):null;
-  const cmpH=(val,v0,col)=>!CMP||val==null?'':`<span class="cmp">ant. ${v0==null?'–':showAgg(v0,col)}${v0==null?'':cmpTrend(val-v0,colAggOf(col)==='pct')}</span>`;
+  const cmpH=(val,v0,col)=>!CMP||val==null||(v0!=null&&Math.abs(val-v0)<0.005)?'':`<span class="cmp">ant. ${v0==null?'–':showAgg(v0,col)}${v0==null?'':cmpTrend(val-v0,colAggOf(col)==='pct')}</span>`;
   const calcVec=aggs=>{const v=[],t=[];cols.forEach((col,i)=>{if(col.num){v[col.num]=aggs[i]==null?NaN:aggs[i];t[col.num]=colSums[i]}});return[v,t]};
   const calcTxt=(col,v,t)=>{let x;try{x=col.fn(v,t)}catch(e){x=NaN}return{txt:fmtCalc(x,col.cc.fmt),csv:col.cc.fmt==='sino'?fmtCalc(x,'sino'):isFinite(x)?Math.round(x*100)/100:''}};
   const csvH=[],csvB=[];
@@ -1962,10 +1962,10 @@ function renderT4i(GM){
       else if(cf.type==='numero'){txt=colAggOf(col)==='pct'&&colSums[i]?fmt(100*raw/colSums[i])+'%':fmt(raw)}
       else txt=esc(String(raw).slice(0,24));
       const cls=raw==null?'c-na':c.status==='ok'?'c-ok':c.status==='fail'?'c-bad':'c-none';
-      let cm='';if(CMP){const r0=U0.get(r.pid),q0=r0?rv(r0,col):null,raw0=q0?q0.raw:null;const t0=raw0==null?'–':cf.type==='sino'?(raw0===1?'SI':raw0===0?'NO':fmt(raw0*100)+'%'):cf.type==='numero'?fmt(raw0):esc(String(raw0).slice(0,24));
-        cm=`<span class="cmp">ant. ${t0}${typeof raw==='number'&&typeof raw0==='number'?cmpTrend(raw-raw0,false):''}</span>`}
+      let cm='';if(CMP){const r0=U0.get(r.pid),q0=r0?rv(r0,col):null,raw0=q0?q0.raw:null;if(raw0!==raw&&!(raw==null&&raw0==null))cm=(()=>{const t0=raw0==null?'–':cf.type==='sino'?(raw0===1?'SI':raw0===0?'NO':fmt(raw0*100)+'%'):cf.type==='numero'?fmt(raw0):esc(String(raw0).slice(0,24));
+        return`<span class="cmp">ant. ${t0}${typeof raw==='number'&&typeof raw0==='number'?cmpTrend(raw-raw0,false):''}</span>`})()}
       return`<td class="cc${canEdit()?' ed-c':''}${c.man?' man-c':''}"${bl(col)} data-ti="${addTip(tipLocal(r,col,c,txt))}" data-ed="${addEd(r,col)}"><span class="cell ${cls}">${c.man?'✎ ':''}${txt}</span>${cm}${c.info&&c.info.photos.length>1?`<button class="ph phb" type="button" data-ph="${S.phs.push({t:r.name+' · '+col.c.label,p:c.info.photos})-1}" title="${c.info.photos.length} fotos: clic para verlas">📷</button>`:c.info&&c.info.photos.length===1?`<a class="ph" href="${esc(c.info.photos[0].url)}" target="_blank" rel="noopener" title="${esc(c.info.photos[0].label)}: ver foto">📷</a>`:c.photo?`<a class="ph" href="${esc(c.photo)}" target="_blank" rel="noopener" title="Ver foto">📷</a>`:''}</td>`}
-    {let cm='';if(CMP){const r0=U0.get(r.pid),raw0=r0?rv(r0,col).raw:null;cm=`<span class="cmp">ant. ${raw0==null?'–':fmt(raw0)}${typeof raw==='number'&&typeof raw0==='number'?cmpTrend(raw-raw0,false):''}</span>`}
+    {let cm='';if(CMP){const r0=U0.get(r.pid),raw0=r0?rv(r0,col).raw:null;if(raw0!==raw&&!(raw==null&&raw0==null))cm=`<span class="cmp">ant. ${raw0==null?'–':fmt(raw0)}${typeof raw==='number'&&typeof raw0==='number'?cmpTrend(raw-raw0,false):''}</span>`}
     return`<td class="num"${bl(col)}>${raw==null?'–':fmt(raw)}${cm}</td>`}};
   const txtOf=(r,col)=>{const p=r.per[col.k];if(!p)return'';const {raw}=rv(r,col);if(raw==null)return'';if(col.kind==='field'&&col.c.type==='sino')return raw===1?'SI':'NO';return String(raw)};
   let body='';
