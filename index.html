@@ -87,6 +87,7 @@ th.selth{padding:2px 6px;background:#f3f6f6}
 .tip .tt-m{color:var(--mut);font-size:11px;margin-top:4px}.tip .tt-l{margin-top:4px;padding-top:4px;border-top:1px dashed var(--line)}.tip .tt-p{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
 .tip .tt-p a{margin-right:8px;color:var(--acc);font-weight:600}.tip .tt-r{font-size:11.5px;margin:2px 0}.tip .tt-r.ok{color:var(--ok)}.tip .tt-r.bad{color:var(--bad)}
 td[data-ti]{cursor:help}
+.gbar{height:6px;background:#e6eeec;border-radius:4px;margin-top:12px;overflow:hidden}.gbar i{display:block;height:100%;width:0;background:var(--acc,#0f766e);transition:width .25s}
 body.viewer #rtab .cn,body.viewer #rtab .sub1,body.viewer #rtab .fx{display:none}
 th[data-sort]{cursor:pointer}th[data-sort]:hover{background:#e3eeee}details.lk summary{cursor:pointer;color:var(--acc);font-size:12px}details.lk .lkbox{max-height:170px;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:#fff;margin-top:3px;min-width:240px}details.lk .lkbox label{display:block;font-size:11.5px;white-space:nowrap}
 .fbtn{border:0;background:none;color:var(--mut);cursor:pointer;padding:0 3px;margin-left:3px;font-size:11px;border-radius:3px}.fbtn:hover{color:var(--acc)}.fbtn.on{background:var(--acc);color:#fff}
@@ -97,7 +98,10 @@ th[data-sort]{cursor:pointer}th[data-sort]:hover{background:#e3eeee}details.lk s
 .gm #rAdv,.gm #rCalc,.gm #rCsv,.gm #rXls,.gm label:has([data-v]),.gm label:has(#rSortK),.gm .seg:has(#rSortA),.gm label:has(#rBad),.gm #fClear{display:none!important}
 .ms{min-width:140px;max-width:240px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ms.on{background:var(--acc2);border-color:var(--acc);color:var(--acc)}
 .mpl{max-height:46vh;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px}.mpi{display:flex;align-items:center;gap:7px;padding:6px 8px;border:1px solid var(--line,#dde2e8);border-radius:8px;cursor:pointer;color:var(--ink)}.mpi.on{background:var(--acc2);border-color:var(--acc)}.mpi span{flex:1}.mpi small{color:var(--mut)}.mpc{cursor:pointer}
-.cmp{display:block;font-size:10.5px;font-weight:500;color:var(--mut);white-space:nowrap}.cmp .up,.cmp b.up{color:#1b7f46}.cmp b.dn{color:#c0392b}
+.cmp{display:block;font-size:11.5px;font-weight:600;color:#4b5563;white-space:nowrap;margin-top:1px}.cmp .up,.cmp b.up{color:#13703b}.cmp b.dn{color:#b42318}
+#rtab td.c-ok::before{content:'✓';font-size:9px;font-weight:700;margin-right:3px;opacity:.75}#rtab td.c-bad::before{content:'✕';font-size:9px;font-weight:700;margin-right:3px;opacity:.75}
+.fg{flex:1 1 100%;display:flex;gap:10px;align-items:flex-start;border-top:1px dashed #e3e8ee;padding-top:8px;margin-top:2px}.fg:first-child{border-top:0}.fg>.row{flex:1;margin:0}.fgt{flex:0 0 78px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--acc);padding-top:20px}.gm .fg-como{display:none}@media(max-width:700px){.fg{flex-direction:column;gap:2px}.fgt{padding-top:0}}
+.empty{padding:28px 16px;text-align:center;color:var(--mut)}.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}.empty .b{margin-top:10px}
 .note{margin-top:3px;max-width:340px;white-space:normal}.note .pill{background:#eef2f7;color:#415064}.notePh{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.notePh a{display:block;width:92px;text-decoration:none;color:var(--mut)}.notePh img{width:92px;height:70px;object-fit:cover;border-radius:6px;background:#eef1f5;display:block}.notePh small{display:block;font-size:10px;line-height:1.2}.notePh .xno{height:70px;width:92px}
 .tip.tipbox{position:static!important;display:block!important;max-width:none!important;width:auto!important;box-shadow:none!important;border:1px solid var(--line);border-radius:8px;padding:10px;margin:0 0 10px;background:#f8fafc;opacity:1!important;transform:none!important}
 .phl{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}.phl a.b{display:block;text-decoration:none;text-align:left;padding:10px}.phl small{display:block;color:var(--mut);font-size:11px;margin-top:2px;font-weight:400}.phb{border:0;background:none;cursor:pointer;padding:0 2px;font:inherit}
@@ -150,7 +154,7 @@ th[data-sort]{cursor:pointer}th[data-sort]:hover{background:#e3eeee}details.lk s
 </style>
 </head>
 <body>
-<div id="gate" style="position:fixed;inset:0;z-index:99999;background:#0f2f2c;display:flex;align-items:center;justify-content:center"><div style="background:#fff;border-radius:12px;padding:28px 30px;width:340px;box-shadow:0 10px 40px #0006"><div id="gateBox"><h2 id="gateTitle" style="margin:0 0 4px;font-size:18px;user-select:none">Reportería SGF</h2><div class="small mut" style="margin-bottom:14px">Ingresa la contraseña de acceso</div><input type="password" id="gatePw" placeholder="Contraseña" autocomplete="current-password" style="width:100%;padding:9px;font-size:15px"><div id="gateErr" class="small" style="color:#b91c1c;min-height:18px;margin:6px 0"></div><button class="b pri" id="gateGo" style="width:100%;padding:9px">Ingresar</button></div><div id="gateWait" style="display:none;text-align:center"><b>Cargando…</b><div class="small mut" id="gateMsg" style="margin-top:8px"></div></div></div></div>
+<div id="gate" style="position:fixed;inset:0;z-index:99999;background:#0f2f2c;display:flex;align-items:center;justify-content:center"><div style="background:#fff;border-radius:12px;padding:28px 30px;width:340px;box-shadow:0 10px 40px #0006"><div id="gateBox"><h2 id="gateTitle" style="margin:0 0 4px;font-size:18px;user-select:none">Reportería SGF</h2><div class="small mut" style="margin-bottom:14px">Ingresa la contraseña de acceso</div><input type="password" id="gatePw" placeholder="Contraseña" autocomplete="current-password" style="width:100%;padding:9px;font-size:15px"><div id="gateErr" class="small" style="color:#b91c1c;min-height:18px;margin:6px 0"></div><button class="b pri" id="gateGo" style="width:100%;padding:9px">Ingresar</button></div><div id="gateWait" style="display:none;text-align:center"><b>Cargando…</b><div class="gbar"><i id="gateBar"></i></div><div class="small mut" id="gateMsg" style="margin-top:8px"></div></div></div></div>
 <header>
   <div><h1 id="ttl" style="user-select:none">Reportería · estructura y validaciones</h1><div class="sub" id="hsub">SGF · Reportería</div></div><span id="hrole" class="pill p-ok" style="margin-left:10px"></span><span id="hsave" class="small" style="margin-left:10px;display:none;color:var(--acc)"></span><button class="b" id="btnExitAdm" style="margin-left:10px;display:none">Salir de admin</button><button class="b" id="btnLogout" style="margin-left:6px;display:none">Cerrar sesión</button>
   <button class="b" id="btnSet" style="margin-left:auto">⚙ Ajustes</button>
@@ -160,9 +164,9 @@ th[data-sort]{cursor:pointer}th[data-sort]:hover{background:#e3eeee}details.lk s
     <button data-t="t3" disabled>3 · Locales y stock</button>
     <button data-t="t6" disabled>3b · Rutero / ECM</button>
     <button data-t="t4" disabled>4 · Reporte</button>
+    <button data-t="t9" disabled>7 · Reporte gerencial</button>
     <button data-t="t7" disabled>5 · Publicar y accesos</button>
     <button data-t="t8" disabled>6 · Modificaciones y solicitudes</button>
-    <button data-t="t9" disabled>7 · Reporte gerencial</button>
   </nav>
 </header>
 <main>
@@ -182,7 +186,7 @@ th[data-sort]{cursor:pointer}th[data-sort]:hover{background:#e3eeee}details.lk s
 <section class="tab" id="t6"><div id="t6body"></div></section>
 <section class="tab" id="t4"><div id="t4body"></div></section>
 <section class="tab" id="t9"><div id="t9body" class="gm"></div></section>
-<section class="tab" id="t5"><div id="t5body"></div></section>
+
 <section class="tab" id="t7"><div id="t7body"></div></section>
 <section class="tab" id="t8"><div id="t8body"></div></section>
 </main>
@@ -234,7 +238,7 @@ const dm=ts=>{const d=new Date(ts);return String(d.getUTCDate()).padStart(2,'0')
 const wkLabel=k=>k==null?'':'Sem '+isoWeek(k+3*864e5).w+' · '+dm(k)+'–'+dm(k+6*864e5);
 const DAY=864e5;
 const tick=()=>new Promise(r=>setTimeout(r,0));
-function prog(p,t){$('#prog').style.display='block';$('#prog i').style.width=p+'%';$('#progtxt').textContent=t||''}
+function prog(p,t){$('#prog').style.display='block';$('#prog i').style.width=p+'%';$('#progtxt').textContent=t||'';if(S.loading)gmsg(t,72+Math.round(p*.28))}
 
 /* ============ estado ============ */
 const S={wb:null,sheets:[],bases:{},assign:[],master:new Map(),nameToCode:new Map(),cfg:null,sel:{base:null},rep:{sort:null,view:'cad',wk:null,univ:'auto',reg:'',cad:'',q:'',bad:false}};
@@ -274,7 +278,8 @@ async function readFile(f){
   }catch(e){console.error(e);$('#progtxt').textContent='Error leyendo el archivo: '+e.message}
 }
 
-function sheetRows(ws){return XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:null,blankrows:false})}
+function sheetRows(ws){if(ws&&ws.__rows){const src=ws.__rows;let w=0;for(const r of src)if(r&&r.length>w)w=r.length;const out=[];for(const r of src){if(!r||!r.some(v=>v!=null))continue;const x=r.length<w?r.concat(new Array(w-r.length).fill(null)):r.slice();for(let i=0;i<x.length;i++)if(x[i]===undefined)x[i]=null;out.push(x)}return out}
+  return XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:null,blankrows:false})}
 function tablasIn(ws){const set=new Set();const d=ws['!data']||[];for(const r of d){if(!r)continue;for(const c of r){if(c&&typeof c.f==='string'){const m=c.f.match(/Tabla\d+/g);if(m)m.forEach(x=>set.add(x))}}}return[...set]}
 
 const ROLES=[['id',/^ID DE LA ENCUESTA/],['rot',/^ROTULO/],['red',/^RED$/],['cad',/^CADENA$/],['pdv',/^PDV$/],['div',/^DIVISION/],['ciu',/^CIUDAD$/],['reg',/^REGIONAL$/],['fec',/^FECHA Y HORA/],['emp',/^EMPLEADO$/],['code',/^(TIPO (DE )?(PVD|PDV)|CODIGO DEL PDV|PERFIL DEL PDV)$/],['der',/^(SEMANA|FECHA E)$/]];
@@ -904,25 +909,42 @@ async function sb(path,opt={}){
   if(!r.ok)throw new Error((await r.text()).slice(0,300));
   return r.status===204?null:r.json().catch(()=>null)}
 const sbMsg=e=>{try{const j=JSON.parse(e.message);return j.message||e.message}catch(x){return e.message}};
-const gmsg=t=>{const e=$('#gateMsg');if(e)e.textContent=t||''};
+const gmsg=(t,p)=>{const e=$('#gateMsg');if(e)e.textContent=t||'';const b=$('#gateBar');if(b&&p!=null)b.style.width=Math.max(0,Math.min(100,p))+'%'};
+/* caché local de hojas publicadas (IndexedDB): solo se descarga lo que cambió */
+const IDB={_db:null,open(){if(!this._db)this._db=new Promise(res=>{try{const r=indexedDB.open('rpt_cache',1);r.onupgradeneeded=()=>r.result.createObjectStore('sheets');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}});return this._db},
+  async op(mode,fn){const db=await this.open();if(!db)return null;return new Promise(res=>{try{const tx=db.transaction('sheets',mode);const q=fn(tx.objectStore('sheets'));tx.oncomplete=()=>res(q&&q.result);tx.onerror=tx.onabort=()=>res(null)}catch(e){res(null)}})},
+  get(k){return this.op('readonly',st=>st.get(k))},put(k,v){return this.op('readwrite',st=>st.put(v,k))},keys(){return this.op('readonly',st=>st.getAllKeys())},del(k){return this.op('readwrite',st=>st.delete(k))},clear(){return this.op('readwrite',st=>st.clear())}};
 async function loadFromSupa(){S.loading=true;try{return await _loadFromSupa()}finally{S.loading=false}}
 async function _loadFromSupa(){
-  gmsg('Cargando datos publicados…');
-  const cfgs=await sb('rpt_config?select=key,value,updated_at');S.cfgAt=Object.fromEntries(cfgs.map(x=>[x.key,x.updated_at]));
-  await loadManual();await loadCalcReqs().catch(()=>{});const cm=Object.fromEntries(cfgs.map(x=>[x.key,x.value]));
+  gmsg('Conectando…',5);
+  const [cfgs]=await Promise.all([sb('rpt_config?select=key,value,updated_at'),loadManual(),loadCalcReqs().catch(()=>{})]);
+  S.cfgAt=Object.fromEntries(cfgs.map(x=>[x.key,x.updated_at]));const cm=Object.fromEntries(cfgs.map(x=>[x.key,x.value]));
   if(!cm.meta){throw new Error('Todavía no hay datos publicados. Ingresa como administrador para cargarlos.')}
   S.cfg=Object.assign({f:{},assign:null,labels:{}},cm.cfg||{});
   S.rut=cm.rutero?{rows:cm.rutero.rows||[],pdv:cm.rutero.pdv||[]}:{rows:[],pdv:[]};
-  const parts=new Map();let off=0;
-  for(;;){const page=await sb('rpt_sheets?select=sheet,part,rows&order=sheet,part&limit=200&offset='+off);
-    for(const p of page){if(!parts.has(p.sheet))parts.set(p.sheet,[]);parts.get(p.sheet).push(p)}
-    gmsg('Cargando datos publicados… '+Math.min(100,Math.round(parts.size*100/Math.max(1,cm.meta.order.length)))+'%');
-    if(page.length<200)break;off+=200}
-  const wb=XLSX.utils.book_new();
-  for(const n of cm.meta.order){const ps=(parts.get(n)||[]).sort((a,b)=>a.part-b.part);const rows=[].concat(...ps.map(p=>p.rows));
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),n.slice(0,31))}
-  S.wb=wb;S.file='Datos publicados'+(cm.meta.at?' · '+cm.meta.at.slice(0,16).replace('T',' '):'');
+  const order=cm.meta.order||[],verOf=n=>String((cm.meta.ver&&cm.meta.ver[n])||cm.meta.at||'');
+  gmsg('Revisando datos guardados en este equipo…',12);
+  const data=new Map(),need=[];
+  await Promise.all(order.map(async n=>{const c=await IDB.get(n);if(c&&c.ver&&c.ver===verOf(n)&&Array.isArray(c.rows))data.set(n,c.rows);else need.push(n)}));
+  const fresh=[];
+  if(need.length){
+    const total=need.length;let done=0;const step=()=>gmsg(`Descargando ${done}/${total} hojas actualizadas…`,15+Math.round(55*done/total));step();
+    if(need.length>order.length*0.6){
+      const parts=new Map();let off=0;
+      for(;;){const page=await sb('rpt_sheets?select=sheet,part,rows&order=sheet,part&limit=200&offset='+off);
+        for(const p of page){if(!parts.has(p.sheet))parts.set(p.sheet,[]);parts.get(p.sheet).push(p)}
+        done=Math.min(total,parts.size);step();if(page.length<200)break;off+=200}
+      for(const n of need){const ps=(parts.get(n)||[]).sort((a,b)=>a.part-b.part);data.set(n,[].concat(...ps.map(p=>p.rows)));fresh.push(n)}
+    }else{
+      const q=need.slice();await Promise.all([0,1,2,3].map(async()=>{while(q.length){const n=q.shift();data.set(n,await fetchPublishedSheet(n));fresh.push(n);done++;step()}}));
+    }
+  }
+  gmsg(need.length?'Procesando datos…':'Datos al día (sin descargas) · procesando…',72);
+  const wb={SheetNames:[],Sheets:{}};
+  for(const n of order){const k=n.slice(0,31);if(wb.Sheets[k])continue;wb.SheetNames.push(k);wb.Sheets[k]={__rows:data.get(n)||[]}}
+  S.wb=wb;S.file='Datos publicados'+(cm.meta.at?' · '+cm.meta.at.slice(0,16).replace('T',' '):'');S.cacheInfo={total:order.length,fromCache:order.length-need.length};
   S.sheets=[];await processWb();
+  setTimeout(async()=>{for(const n of fresh)await IDB.put(n,{ver:verOf(n),rows:data.get(n)});const ks=await IDB.keys();if(ks)for(const k of ks)if(!order.includes(k))await IDB.del(k)},50);
 }
 function applyRole(){
   const adm=S.role==='admin';
@@ -933,6 +955,7 @@ function applyRole(){
   if(!adm)setSave('');
   $('#hrole').textContent=adm?'Administrador':'';$('#hrole').style.display=adm?'':'none';
   $('#btnExitAdm').style.display=adm?'':'none';$('#btnLogout').style.display=S.role?'':'none';
+  if(S.sheets.length)setTimeout(applyHash,0);
 }
 const _saveCfg=saveCfg;saveCfg=function(){if(S.role&&S.role!=='admin')return;_saveCfg()};
 const _saveRut=saveRut;saveRut=function(){if(S.role&&S.role!=='admin')return;_saveRut()};
@@ -961,7 +984,7 @@ $('#gatePw').onkeydown=e=>{if(e.key==='Enter')$('#gateGo').click()};
 (async()=>{try{const s=JSON.parse(localStorage.getItem(SES_KEY));if(!s)return;S.ses=s;await sbToken();$('#gate').style.display='flex';$('#gateBox').style.display='none';$('#gateWait').style.display='block';
   S.role=s.role;await loadFromSupa().catch(e=>{if(s.role!=='admin')throw e});$('#gate').style.display='none';applyRole()}catch(e){S.role=null;S.ses=null;localStorage.removeItem(SES_KEY);$('#gate').style.display='flex';$('#gateBox').style.display='block';$('#gateWait').style.display='none'}})();
 
-function logout(){try{localStorage.removeItem(SES_KEY);localStorage.removeItem(SES_KEY+'_l')}catch(e){}location.reload()}
+async function logout(){try{localStorage.removeItem(SES_KEY);localStorage.removeItem(SES_KEY+'_l')}catch(e){}try{await IDB.clear()}catch(e){}location.reload()}
 $('#btnLogout').onclick=()=>{if(confirm('¿Cerrar sesión?'+(S.role==='admin'?' Lo que no hayas publicado se perderá.':'')))logout()};
 $('#btnExitAdm').onclick=async()=>{
   if(!confirm('¿Salir del modo administrador? Se mostrará el reporte publicado; lo que no hayas publicado no se verá.'))return;
@@ -1298,18 +1321,6 @@ function execBind(C){
 
 
 /* ---------- selección múltiple de cadenas y alcance por campaña ---------- */
-function cadPick(all,done,R){
-  R=R||S.rep;let sel=new Set(cadArr(R.cad));
-  const draw=q=>{$('#cpL').innerHTML=all.filter(c=>norm(c).includes(norm(q||''))).map(c=>`<label style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input type="checkbox" value="${esc(c)}" ${sel.has(c)?'checked':''}>${esc(c)}</label>`).join('')||'<span class="mut small">sin resultados</span>';
-    $('#cpL').querySelectorAll('input').forEach(i=>i.onchange=()=>{i.checked?sel.add(i.value):sel.delete(i.value)})};
-  $('#dlgT').textContent='Elegir cadenas';
-  $('#dlgB').innerHTML='<div class="row"><label>Buscar<input type="text" id="cpQ"></label><button class="lnk" id="cpAll">Marcar visibles</button><button class="lnk" id="cpNone">Ninguna</button></div><div id="cpL" style="max-height:50vh;overflow:auto;display:grid;gap:4px;margin-top:8px"></div>';
-  $('#dlgF').innerHTML='<button class="b" onclick="dlg.close()">Cancelar</button><button class="b pri" id="cpOk">Aplicar</button>';
-  draw('');$('#cpQ').oninput=e=>draw(e.target.value);
-  $('#cpAll').onclick=()=>{$('#cpL').querySelectorAll('input').forEach(i=>{i.checked=true;sel.add(i.value)})};
-  $('#cpNone').onclick=()=>{sel.clear();draw($('#cpQ').value)};
-  $('#cpOk').onclick=()=>{R.cad=[...sel];dlg.close();done()};
-  dlg.showModal()}
 function scCads(){const a=new Set();S.master.forEach(m=>{if(m.cad)a.add(m.cad)});(S.rut&&S.rut.rows||[]).forEach(r=>{const c=rutCad(r);if(c)a.add(c)});return[...a].sort()}
 function scBind(bnames,redo){
   const apply=()=>{saveCfg();indexBases();redo()};
@@ -1442,9 +1453,33 @@ function renderDF(B,host){
   $('#dfAdd').onclick=()=>{if(!fl.length){alert('Esta campaña no tiene columnas visibles');return}d.conds.push({uid:fl[0].f.uid,op:'in',vals:[],v1:''});S.cfg.dfilt[B.name]=d;save()};
   if($('#dfClr'))$('#dfClr').onclick=()=>{d.conds=[];save()};
 }
+/* ---------- vistas guardadas y enlaces con filtros ---------- */
+const VKEYS=['bases','pmode','wk','wk2','month','d1','d2','view','cad','ecm','reg','univ','cmp','q','cf','adv','sort','bad','xp','xg'];
+const VW_KEY='rpt_views';
+function toast(t){let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';e.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0f2f2c;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;z-index:100000;box-shadow:0 6px 24px #0004;max-width:90vw';document.body.appendChild(e)}e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',3500)}
+function viewState(R){const o={};VKEYS.forEach(k=>{const v=R[k];if(v!==undefined&&v!==null&&v!==''&&!(Array.isArray(v)&&!v.length))o[k]=v});return JSON.parse(JSON.stringify(o))}
+function applyView(GM,o){if(GM&&!S.rep9)renderT9();const R=GM?S.rep9:S.rep;VKEYS.forEach(k=>{if(k in o)R[k]=JSON.parse(JSON.stringify(o[k]));else if(['cad','ecm','reg'].includes(k))R[k]=[];else if(k==='q')R[k]='';else if(k==='cf')R[k]={};else if(['cmp','bad'].includes(k))R[k]=false});R.lim=0;
+  const t=GM?'t9':'t4';const b=document.querySelector(`#nav button[data-t="${t}"]`);if(b&&!b.classList.contains('on'))b.click();else(GM?renderT9:renderT4)()}
+const encV=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const decV=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));
+function copyViewLink(GM){const R=GM?S.rep9:S.rep;const url=location.href.split('#')[0]+'#'+(GM?'g':'r')+'='+encV(viewState(R));
+  const done=()=>toast('Enlace copiado. Quien lo abra verá estos mismos filtros después de ingresar.');
+  (navigator.clipboard?navigator.clipboard.writeText(url).then(done):Promise.reject()).catch(()=>{prompt('Copia este enlace:',url)})}
+function applyHash(){const m=location.hash.match(/^#([rg])=([A-Za-z0-9_-]+)/);if(!m)return;try{const o=decV(m[2]);history.replaceState(null,'',location.href.split('#')[0]);applyView(m[1]==='g',o)}catch(e){}}
+function loadViews(){try{return JSON.parse(localStorage.getItem(VW_KEY))||[]}catch(e){return[]}}
+function viewsDialog(GM){
+  const draw=()=>{const vs=loadViews();
+    $('#dlgB').innerHTML=`<div class="row" style="align-items:flex-end"><label style="flex:1">Nombre de la vista<input type="text" id="vwN" placeholder="Ej.: TIA Costa semana actual"></label><button class="b pri" id="vwSave">Guardar filtros actuales</button></div>
+    <div class="small mut" style="margin:6px 0 10px">Se guardan en este equipo: campañas, periodo, comparación, regional, ECM, cadena, búsqueda y filtros de columnas.</div>
+    ${vs.length?`<table class="mini" style="width:100%"><tbody>${vs.map((v,i)=>`<tr><td><b>${esc(v.name)}</b><div class="small mut">${v.gm?'7 · Reporte gerencial':'4 · Reporte'} · ${esc((v.st.bases||[]).map(bname).join(', '))}</div></td><td style="white-space:nowrap;text-align:right"><button class="b pri" data-vo="${i}">Abrir</button> <button class="lnk" data-vd="${i}">Borrar</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty" style="padding:14px"><b>Aún no tienes vistas guardadas</b>Pon un nombre y guarda los filtros que usas seguido.</div>'}`;
+    $('#vwSave').onclick=()=>{const n=$('#vwN').value.trim();if(!n){$('#vwN').focus();return}const R=GM?S.rep9:S.rep;const vs=loadViews().filter(v=>v.name!==n);vs.unshift({name:n,gm:GM,st:viewState(R)});localStorage.setItem(VW_KEY,JSON.stringify(vs.slice(0,30)));draw()};
+    $('#dlgB').querySelectorAll('[data-vo]').forEach(b=>b.onclick=()=>{const v=loadViews()[+b.dataset.vo];dlg.close();applyView(!!v.gm,v.st)});
+    $('#dlgB').querySelectorAll('[data-vd]').forEach(b=>b.onclick=()=>{const vs=loadViews();vs.splice(+b.dataset.vd,1);localStorage.setItem(VW_KEY,JSON.stringify(vs));draw()})};
+  $('#dlgT').textContent='Vistas guardadas';$('#dlgF').innerHTML='<button class="b" onclick="dlg.close()">Cerrar</button>';draw();dlg.showModal()}
+
 /* ---------- 7 · publicar y accesos (solo admin) ---------- */
 const chunkRows=(rows)=>{const out=[];let cur=[],sz=0;for(const r of rows){let x=r.length;while(x>0&&(r[x-1]===null||r[x-1]===''||r[x-1]===undefined))x--;const rr=r.slice(0,x);const l=JSON.stringify(rr).length;if(cur.length&&(sz+l>900000||cur.length>=1500)){out.push(cur);cur=[];sz=0}cur.push(rr);sz+=l}if(cur.length)out.push(cur);return out.length?out:[[]]};
-async function upsertCfg(key,value){await sb('rpt_config?on_conflict=key',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({key,value,updated_at:new Date().toISOString()})})}
+async function upsertCfg(key,value){const at=new Date().toISOString();await sb('rpt_config?on_conflict=key',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({key,value,updated_at:at})});if(S.cfgAt)S.cfgAt[key]=at}
 async function publishStructure(){await upsertCfg('cfg',JSON.parse(JSON.stringify(S.cfg)));await upsertCfg('rutero',S.rut)}
 /* guardado automático de estructura y rutero (solo admin) */
 let _asT=null;S.dirty=new Set();
@@ -1453,7 +1488,9 @@ function autoSave(key){
   if(S.role!=='admin'||!S.ses||S.loading)return;
   S.dirty.add(key);clearTimeout(_asT);setSave('Guardando…');
   _asT=setTimeout(async()=>{const ks=[...S.dirty];S.dirty.clear();
-    try{for(const k of ks)await upsertCfg(k,k==='cfg'?JSON.parse(JSON.stringify(S.cfg)):S.rut);setSave('✔ Guardado en Supabase')}
+    try{if(S.cfgAt){const cur=await sb('rpt_config?select=key,updated_at&key=in.('+ks.join(',')+')');const other=cur.filter(x=>S.cfgAt[x.key]&&Date.parse(x.updated_at)!==Date.parse(S.cfgAt[x.key])).map(x=>x.key==='cfg'?'la configuración de campos':'el rutero');
+        if(other.length&&!confirm('Otro administrador guardó cambios en '+other.join(' y ')+' mientras trabajabas.\n\nAceptar: guardar tu versión (reemplaza la suya).\nCancelar: no guardar ahora (recarga la página para ver la suya).')){ks.forEach(k=>S.dirty.add(k));setSave('⚠ Sin guardar: hay cambios de otro administrador');return}}
+      for(const k of ks)await upsertCfg(k,k==='cfg'?JSON.parse(JSON.stringify(S.cfg)):S.rut);setSave('✔ Guardado en Supabase')}
     catch(e){ks.forEach(k=>S.dirty.add(k));setSave('⚠ No se guardó en Supabase')}},1200)}
 saveCfg=function(){if(S.role&&S.role!=='admin')return;_saveCfg();autoSave('cfg')};
 saveRut=function(){if(S.role&&S.role!=='admin')return;_saveRut();autoSave('rutero')};
@@ -1489,7 +1526,9 @@ async function publishAll(mode,setMsg){
   if(mode==='append')order=oldOrder.concat(names.filter(n=>!oldOrder.includes(n)));
   else{setMsg('Quitando hojas que ya no vienen…');const ex=await sb('rpt_sheets?select=sheet&part=eq.0');for(const e of ex)if(!names.includes(e.sheet))await sb('rpt_sheets?sheet=eq.'+encodeURIComponent(e.sheet),{method:'DELETE',headers:{Prefer:'return=minimal'}})}
   setMsg('Guardando estructura…');await publishStructure();
-  await upsertCfg('meta',{order,at:new Date().toISOString(),file:S.file,mode});
+  const now=new Date().toISOString(),oldMeta=(metaRows[0]&&metaRows[0].value)||{},ver={};
+  for(const n of order)ver[n]=names.includes(n)?now:((oldMeta.ver&&oldMeta.ver[n])||oldMeta.at||now);
+  await upsertCfg('meta',{order,at:now,ver,file:S.file,mode});
   return rep}
 function renderT7(){
   const el=$('#t7body');if(S.role!=='admin'){el.innerHTML='';return}
@@ -1849,20 +1888,26 @@ function renderT4i(GM){
   const ecmItems=[...ecmCnt.keys()].sort((a,b)=>(a||'~').localeCompare(b||'~')).map(e=>({v:e,label:e||'(sin ECM)',n:ecmCnt.get(e)}));
   const regCnt=new Map();S.master.forEach(m=>{if(m.reg)regCnt.set(String(m.reg),(regCnt.get(String(m.reg))||0)+1)});
   const regItems=regs.map(r=>({v:r,label:r,n:regCnt.get(r)||0}));
-  let h=`<div class="card"><div class="row" style="align-items:center">${foldBtn(GM?'t9':'t4')}<span class="small mut" data-foldsum="${GM?'t9':'t4'}" style="${foldOpen(GM?'t9':'t4')?'display:none':''};flex:1;min-width:120px">${esc(fsum)}</span><span style="margin-left:auto"></span><button class="b" id="rAdv">⚙ Filtro avanzado${X.nAdv?' ('+X.nAdv+')':''}</button><button class="b" id="rCalc">ƒ Columna calculada</button><button class="b" id="rCsv">Exportar CSV</button><button class="b pri" id="rXls">Exportar Excel</button></div><div data-foldbody="t4" style="${foldStyle('t4')}"><div class="row"><label style="flex:1">Campañas (marca una o varias${chipHidden?' · '+chipHidden+' sin datos en el periodo, ocultas':''})<div class="chips" id="rBases" data-h="${chipHidden}">${chipNames.map(n=>`<label class="${R.bases.includes(n)?'on':''}"><input type="checkbox" value="${esc(n)}" ${R.bases.includes(n)?'checked':''}>${esc(bname(n))}</label>`).join('')}</div></label></div><div class="row">
-    <label>Ver por<div class="seg"><button data-v="cad" class="${GV?'on':''}">Cadena</button><button data-v="loc" class="${R.view==='loc'?'on':''}">Local</button>${hasRut?`<button data-v="ecm" class="${R.view==='ecm'?'on':''}">ECM</button>`:''}</div></label>
+  let h=`<div class="card"><div class="row" style="align-items:center">${foldBtn(GM?'t9':'t4')}<span class="small mut" data-foldsum="${GM?'t9':'t4'}" style="${foldOpen(GM?'t9':'t4')?'display:none':''};flex:1;min-width:120px">${esc(fsum)}</span><span style="margin-left:auto"></span><button class="b" id="rViews" title="Guardar o abrir combinaciones de filtros">★ Vistas</button><button class="b" id="rLink" title="Copia un enlace con estos filtros">🔗 Enlace</button><button class="b" id="rAdv">⚙ Filtro avanzado${X.nAdv?' ('+X.nAdv+')':''}</button><button class="b" id="rCalc">ƒ Columna calculada</button><button class="b" id="rCsv">Exportar CSV</button><button class="b pri" id="rXls">Exportar Excel</button></div><div data-foldbody="t4" style="${foldStyle('t4')}"><div class="row"><label style="flex:1">Campañas (marca una o varias${chipHidden?' · '+chipHidden+' sin datos en el periodo, ocultas':''})<div class="chips" id="rBases" data-h="${chipHidden}">${chipNames.map(n=>`<label class="${R.bases.includes(n)?'on':''}"><input type="checkbox" value="${esc(n)}" ${R.bases.includes(n)?'checked':''}>${esc(bname(n))}</label>`).join('')}</div></label></div><div class="row">
+    <div class="fg"><span class="fgt">Qué ver</span><div class="row">
     <label>Periodo<select id="rPm">${[['week','Una semana'],['weeks','Varias semanas'],['month','Un mes'],['range','Rango de fechas'],['all','Todo']].map(([v,l])=>`<option value="${v}" ${R.pmode===v?'selected':''}>${l}</option>`).join('')}</select></label>
     ${R.pmode==='week'||R.pmode==='weeks'?`<label>${R.pmode==='weeks'?'Desde':'Semana'}<select id="rWk">${weeks.map(w=>`<option value="${w}" ${R.wk===w?'selected':''}>${wkLabel(w)}</option>`).join('')}</select></label>`:''}
     ${R.pmode==='weeks'?`<label>Hasta<select id="rWk2">${weeks.map(w=>`<option value="${w}" ${R.wk2===w?'selected':''}>${wkLabel(w)}</option>`).join('')}</select></label>`:''}
     ${R.pmode==='month'?`<label>Mes<select id="rMonth">${months.map(m=>`<option ${R.month===m?'selected':''}>${m}</option>`).join('')}</select></label>`:''}
     ${R.pmode==='range'?`<label>Desde<input type="date" id="rD1" value="${R.d1}"></label><label>Hasta<input type="date" id="rD2" value="${R.d2}"></label>`:''}
     <label style="flex-direction:row;align-items:center;gap:5px;color:var(--ink)" ${prevWin?'':'title="Elige un periodo distinto de “Todo”"'}><input type="checkbox" id="rCmp" ${CMP?'checked':''} ${prevWin?'':'disabled'}> Comparar con periodo anterior</label>
+    </div></div>
+    <div class="fg"><span class="fgt">Quién</span><div class="row">
     <label>Universo de locales<select id="rUniv"><option value="auto" ${R.univ==='auto'?'selected':''}>Automático${anyLinks?' (asignados si hay lista)':' (los que respondieron)'}</option><option value="asig" ${R.univ==='asig'?'selected':''}>Solo asignados / participantes</option><option value="resp" ${R.univ==='resp'?'selected':''}>Los que respondieron en el periodo</option>${hasRut?`<option value="rut" ${R.univ==='rut'?'selected':''}>Locales del rutero</option>`:''}</select></label>
     ${hasRut?`<label>ECM${msBtn('rEcm',R.ecm,e=>e||'(sin ECM)')}</label>`:''}
     <label>Regional${msBtn('rReg',R.reg)}</label>
-    ${!GV&&!GM?`<label>Columnas fijas<div class="seg">${[['_code','Código'],['_reg','Reg.']].concat(hasRut?[['_ecm','ECM']]:[]).map(([k,l])=>`<button data-fx="${k}" class="${FXH[k]?'':'on'}" title="${FXH[k]?'Mostrar':'Ocultar'} ${l}">${l}</button>`).join('')}</div></label>`:''}
     ${R.view==='loc'||GM?`<label>Cadena${msBtn('rCad',R.cad)}</label><label>Buscar local<input type="text" id="rQ" value="${esc(R.q)}" style="width:160px"></label><label style="flex-direction:row;align-items:center;gap:5px;color:var(--ink)"><input type="checkbox" id="rBad" ${R.bad?'checked':''}> solo incumplimientos</label>`:''}
+    </div></div>
+    <div class="fg fg-como"><span class="fgt">Cómo se ve</span><div class="row">
+    <label>Ver por<div class="seg"><button data-v="cad" class="${GV?'on':''}">Cadena</button><button data-v="loc" class="${R.view==='loc'?'on':''}">Local</button>${hasRut?`<button data-v="ecm" class="${R.view==='ecm'?'on':''}">ECM</button>`:''}</div></label>
+    ${!GV&&!GM?`<label>Columnas fijas<div class="seg">${[['_code','Código'],['_reg','Reg.']].concat(hasRut?[['_ecm','ECM']]:[]).map(([k,l])=>`<button data-fx="${k}" class="${FXH[k]?'':'on'}" title="${FXH[k]?'Mostrar':'Ocultar'} ${l}">${l}</button>`).join('')}</div></label>`:''}
     <label>Ordenar por<select id="rSortK"><option value="">— orden por defecto —</option>${fixedH.map((t,i)=>`<option value="${fixedK[i]}" ${sk&&sk.k===fixedK[i]?'selected':''}>${t}</option>`).join('')}${cols.filter(c=>!c.hidden&&c.kind!=='nodata').map(c=>`<option value="${esc(c.key)}" ${sk&&sk.k===c.key?'selected':''}>${esc((multi&&c.k>=0?bname(results[c.k].B.name)+' · ':'')+String(c.label).slice(0,40))}</option>`).join('')}</select></label><div class="seg" style="align-self:flex-end"><button id="rSortA" class="${sk&&sk.d>0?'on':''}" title="Ascendente">▲ Asc</button><button id="rSortD" class="${sk&&sk.d<0?'on':''}" title="Descendente">▼ Desc</button></div>
+    </div></div>
     </div></div>
     <div class="small mut" style="margin-bottom:8px">${hiddenN.length?`<span class="pill p-warn">Sin datos en este periodo, ocultas: ${hiddenN.map(esc).join(', ')}</span> `:''}${X.any?rows.length+' de '+nAll:rows.length} locales · ${esc(plabel)} · qué columnas se ven y su orden se define en “Campos y reglas”</div>`;
   h+=fchips;
@@ -1991,17 +2036,20 @@ function renderT4i(GM){
         if(col.kind==='cob'){if(html)tr+=`<td></td>`;csv.push('');return}
         if(html)tr+=cell(r,col,i);csv.push(col.kind==='nodata'?'No hay datos':txtOf(r,col))});
       flush();csvB.push(csv);return html?tr+'</tr>':''};
-    rr.slice(0,800).forEach(r=>body+=localRow(r,true));
-    if(rr.length>800){body+=`<tr><td colspan="30" class="mut">Mostrando 800 de ${rr.length} locales. Usa los filtros o exporta CSV (incluye todos).</td></tr>`;rr.slice(800).forEach(r=>localRow(r,false))}
+    const LIM=R.lim||400;rr.slice(0,LIM).forEach(r=>body+=localRow(r,true));
+    if(rr.length>LIM){body+=`<tr><td colspan="40" class="mut" style="text-align:left;padding:10px">Mostrando ${fmt(LIM)} de ${fmt(rr.length)} locales. <button class="b" id="rMore">Mostrar ${fmt(Math.min(400,rr.length-LIM))} más</button> <button class="lnk" id="rAll">Mostrar todos</button> · el CSV/Excel siempre incluye todos.</td></tr>`;rr.slice(LIM).forEach(r=>localRow(r,false))}
   }
   const XC={R,results,rows,cols,rv,multi,U0,CMP,prevLabel,re:()=>rerender()};
   if(GM)h+='</div>'+execView(XC);else
-  h+=`<div class="scroll"><table id="rtab"><thead>${thead}</thead><tbody>${body}</tbody></table></div></div>`;
+  h+=rows.length?`<div class="scroll"><table id="rtab"><thead>${thead}</thead><tbody>${body}</tbody></table></div></div>`:`<div class="card empty"><b>Sin resultados</b>No hay locales que cumplan los filtros actuales para este periodo.<br><button class="b pri" id="rEmptyClr">Quitar filtros</button></div></div>`;
   $(BODY).innerHTML=h;
   {const sr=document.querySelector('#rtab tr.sumrow');if(sr){const hh=[...document.querySelectorAll('#rtab thead tr')].reduce((a,t)=>a+t.offsetHeight,0);sr.querySelectorAll('td').forEach(td=>{if(GV)td.style.bottom='0';else td.style.top=hh+'px'})}}
   {let top=0;document.querySelectorAll('#rtab thead tr').forEach(tr=>{tr.querySelectorAll('th').forEach(th=>th.style.top=top+'px');top+=tr.offsetHeight})}
   const re=()=>rerender();
   if(GM)execBind(XC);
+  $('#rViews').onclick=()=>viewsDialog(GM);$('#rLink').onclick=()=>copyViewLink(GM);
+  if($('#rMore'))$('#rMore').onclick=()=>{R.lim=(R.lim||400)+400;re()};if($('#rAll'))$('#rAll').onclick=()=>{R.lim=1e9;re()};
+  if($('#rEmptyClr'))$('#rEmptyClr').onclick=()=>{R.cf={};R.adv={mode:'all',conds:[],exprK:''};R.cad=[];R.ecm=[];R.reg=[];R.q='';re()};
   $('#rBases').querySelectorAll('input').forEach(i=>i.onchange=()=>{const sel=[...$('#rBases').querySelectorAll('input:checked')].map(x=>x.value);if(!sel.length){i.checked=true;return}R.bases=sel;re()});
   $(BODY).querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(v!=='loc'){R.cad=[];if(R.dEcm){R.ecm=[];R.dEcm=false}}R.view=v;re()});
   $(BODY).querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{const o=Object.assign({},FXH);o[b.dataset.fx]=!o[b.dataset.fx];try{localStorage.setItem('rpt_fixhide',JSON.stringify(o))}catch(e){}re()});
@@ -2045,46 +2093,7 @@ function renderT9(){renderT4i(true)}
 const AGGL={last:'última',first:'primera',sum:'suma',max:'máx',min:'mín',avg:'prom',count:'nº',any:'alguna vez',all:'siempre'};
 
 /* ---------- 5 · modelo / supabase ---------- */
-function renderT5(){
-  const bs=Object.values(S.bases).filter(b=>isOn(b.name));const as=S.assign;
-  // observaciones
-  const obs=[];
-  const byRot={};bs.forEach(b=>{const k=Object.keys(b.rotulos).sort((x,y)=>b.rotulos[y]-b.rotulos[x])[0];(byRot[nkey(k)]=byRot[nkey(k)]||[]).push(b.name)});
-  Object.values(byRot).filter(a=>a.length>1).forEach(a=>obs.push(`<b>${a.map(esc).join(' + ')}</b> parecen la misma campaña con dos versiones de formulario → en Supabase una sola <code>campana</code> con <code>formulario_version</code>.`));
-  const byTab={};bs.forEach(b=>{if(b.tabla)(byTab[b.tabla]=byTab[b.tabla]||[]).push(b.name)});
-  Object.entries(byTab).filter(([k,a])=>a.length>1).forEach(([k,a])=>obs.push(`${a.map(esc).join(' y ')} comparten la misma <code>${k}</code> en las fórmulas de Excel: revisar que no haya referencias cruzadas.`));
-  bs.forEach(b=>{
-    const nc=b.recs.filter(r=>!r.code).length;const resolved=b.recs.filter(r=>!r.code&&!r.pid.startsWith('N:')).length;
-    if(b.recs.length&&nc/b.recs.length>0.2)obs.push(`<b>${esc(b.name)}</b>: ${pct(nc,b.recs.length)} de las encuestas no traen código de local (${pct(resolved,nc)} se recupera por nombre) → el código debe ser llave obligatoria.`);
-    if(b.bad)obs.push(`<b>${esc(b.name)}</b>: ${b.bad} filas descartadas por fecha/PDV ilegibles (columnas desplazadas en la exportación).`);
-    const regs=new Set(b.recs.map(r=>r.row[b.idx.reg]).filter(Boolean).map(norm));if(regs.size>4)obs.push(`<b>${esc(b.name)}</b>: la columna Regional tiene ${regs.size} valores distintos (esperado: COSTA/SIERRA) → desplazamiento de columnas.`);
-    const mix=b.fields.filter(f=>f.notes.length);if(mix.length)obs.push(`<b>${esc(b.name)}</b>: ${mix.length} campo(s) con valores mezclados (p.ej. “${esc(mix[0].name.slice(0,40))}”: ${esc(mix[0].notes[0])}).`);
-  });
-  const total=bs.reduce((a,b)=>a+b.fields.length,0),photos=bs.reduce((a,b)=>a+b.fields.filter(f=>f.type==='foto').length,0);
-  // diagrama
-  const W=1100,rowH=44,top=40;const H=Math.max(bs.length,as.length)*rowH+top+30;
-  const hub={x:W/2-90,y:H/2-30,w:180,h:60};
-  let svg=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:8px">`;
-  svg+=`<text x="20" y="22" fill="#667385" font-weight="600">ENCUESTAS (bases)</text><text x="${W-20}" y="22" text-anchor="end" fill="#667385" font-weight="600">ASIGNACIONES (locales participantes + stock fijo)</text>`;
-  bs.forEach((b,i)=>{const y=top+i*rowH;
-    svg+=`<path d="M300 ${y+16} C 430 ${y+16}, 380 ${hub.y+30}, ${hub.x} ${hub.y+30}" fill="none" stroke="#9fb3c8" stroke-width="1.2"/>
-    <rect x="20" y="${y}" width="280" height="34" rx="6" fill="#e4edfb" stroke="#a9c1ee"/><text x="30" y="${y+14}" font-weight="600" fill="#1d4ed8">${esc(b.name)}</text><text x="30" y="${y+27}" fill="#475569">${fmt(b.recs.length)} enc · ${b.fields.filter(f=>f.type!=='foto').length} campos · ${b.fields.filter(f=>f.type==='foto').length} fotos</text>`});
-  as.forEach((a,i)=>{const y=top+i*rowH;const bi=bs.findIndex(b=>b.name===a.link);
-    svg+=`<path d="M${W-300} ${y+16} C ${W-430} ${y+16}, ${W-380} ${hub.y+30}, ${hub.x+hub.w} ${hub.y+30}" fill="none" stroke="#e0b25a" stroke-width="1.2"/>`;
-    if(bi>=0)svg+=`<path d="M${W-300} ${y+24} C ${W/2+120} ${y+80}, ${W/2-120} ${top+bi*rowH+60}, 300 ${top+bi*rowH+26}" fill="none" stroke="#e0b25a" stroke-width="1" stroke-dasharray="4 3" opacity=".7"/>`;
-    svg+=`<rect x="${W-300}" y="${y}" width="280" height="34" rx="6" fill="#fdf0d5" stroke="#e8c777"/><text x="${W-290}" y="${y+14}" font-weight="600" fill="#9a5b00">${esc(a.label.slice(0,34))}</text><text x="${W-290}" y="${y+27}" fill="#475569">${a.rows.length} locales · ${a.valCols.length} cols${a.link?' → '+esc(a.link.slice(0,22)):''}</text>`});
-  svg+=`<rect x="${hub.x}" y="${hub.y}" width="${hub.w}" height="${hub.h}" rx="10" fill="#0f766e"/><text x="${W/2}" y="${hub.y+25}" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">LOCAL (PDV)</text><text x="${W/2}" y="${hub.y+43}" text-anchor="middle" fill="#d3ede9">código SAP · ${fmt(S.master.size)} locales</text>`;
-  svg+=`<rect x="${hub.x-10}" y="${hub.y-70}" width="${hub.w+20}" height="46" rx="8" fill="#ece7fa" stroke="#c3b6ee"/><text x="${W/2}" y="${hub.y-52}" text-anchor="middle" fill="#5b3cc4" font-weight="600">Cadena · Regional · Ciudad</text><text x="${W/2}" y="${hub.y-37}" text-anchor="middle" fill="#475569">dimensiones del local</text><path d="M${W/2} ${hub.y-24} V ${hub.y}" stroke="#c3b6ee" stroke-width="1.5"/>`;
-  svg+=`<rect x="${hub.x-10}" y="${hub.y+hub.h+24}" width="${hub.w+20}" height="46" rx="8" fill="#e3f4e8" stroke="#a8d5b5"/><text x="${W/2}" y="${hub.y+hub.h+42}" text-anchor="middle" fill="#15803d" font-weight="600">Semana ISO (derivada de la fecha)</text><text x="${W/2}" y="${hub.y+hub.h+57}" text-anchor="middle" fill="#475569">no se guarda, se calcula</text><path d="M${W/2} ${hub.y+hub.h} V ${hub.y+hub.h+24}" stroke="#a8d5b5" stroke-width="1.5"/>`;
-  svg+='</svg>';
-  const sql=genSql(bs,as);
-  let h=`<div class="card"><h2>Mapa propuesto <small>azul = tablas de respuestas · ámbar = asignaciones · todas se unen por el código del local · línea punteada = campaña a la que pertenece el stock</small></h2>${svg}
-   <p class="small mut">${bs.length} bases · ${total} campos (${photos} columnas de foto) · ${as.length} tablas de asignación. En Supabase conviene <b>una sola tabla de encuestas + una de respuestas</b> (campo ↔ valor), en vez de una tabla por formulario; así las reglas y vistas se escriben una vez.</p></div>
-   <div class="grid2" style="grid-template-columns:1fr 1.2fr"><div class="card"><h2>Observaciones automáticas de calidad</h2><ul class="obs small">${obs.map(o=>`<li>${o}</li>`).join('')||'<li>Sin observaciones.</li>'}</ul></div>
-   <div class="card"><h2>Esquema SQL sugerido <small>solo texto — no se ejecuta nada</small> <button class="b" id="cpSql" style="float:right">Copiar</button></h2><pre id="sqlBox">${esc(sql)}</pre></div></div>`;
-  $('#t5body').innerHTML=h;
-  $('#cpSql').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(sql);$('#cpSql').textContent='Copiado ✓'};
-}
+function renderT5(){}
 function genSql(bs,as){
   const slug=s=>nkey(s).toLowerCase();
   let q=`-- Esquema sugerido (generado desde ${S.file||'el archivo'})\n-- Nada de esto se ha creado en Supabase.\n\n`;
@@ -2122,6 +2131,12 @@ renderT1=withScroll(renderT1);renderT2=withScroll(renderT2);renderT3=withScroll(
     if(e.target.closest&&e.target.closest('.tip')){clearTimeout(ht);return}
     clearTimeout(st);hide()});
   window.addEventListener('scroll',()=>{tip.style.display='none'},true);
+  /* en celular (sin puntero) tocar una celda muestra el detalle: reglas, notas y fotos */
+  document.addEventListener('click',e=>{
+    if(!matchMedia('(hover: none)').matches)return;const td=e.target.closest&&e.target.closest('[data-ti]');if(!td||e.target.closest('a,button'))return;
+    if(canEdit()&&td.closest('[data-ed]'))return;const h=S.tips&&S.tips[+td.dataset.ti];if(!h)return;
+    tip.style.display='none';$('#dlgT').textContent='Detalle del dato';$('#dlgB').innerHTML=`<div class="tip tipbox" style="position:static;display:block;max-width:none;box-shadow:none">${h}</div>`;
+    $('#dlgF').innerHTML='<button class="b pri" onclick="dlg.close()">Cerrar</button>';dlg.showModal()});
 })();
 </script>
 </body>
