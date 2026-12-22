@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reportería · estructura y validaciones</title>
+<title>Reportería SGF</title>
 <style>
 :root{--bg:#f4f5f7;--card:#fff;--ink:#18222d;--mut:#667385;--line:#e1e5ea;--acc:#0f766e;--acc2:#e6f4f2;--ok:#15803d;--okbg:#e3f4e8;--bad:#b91c1c;--badbg:#fbe5e5;--warn:#a16207;--warnbg:#fdf3d8;--na:#eef0f3}
 *{box-sizing:border-box}
@@ -93,14 +93,12 @@ th[data-sort]{cursor:pointer}th[data-sort]:hover{background:#e3eeee}details.lk s
 .fbtn{border:0;background:none;color:var(--mut);cursor:pointer;padding:0 3px;margin-left:3px;font-size:11px;border-radius:3px}.fbtn:hover{color:var(--acc)}.fbtn.on{background:var(--acc);color:#fff}
 .kpi{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .kpi .tile{min-width:150px}
-@media(max-width:900px){.grid2{grid-template-columns:1fr}}
 
 .gm #rAdv,.gm #rCalc,.gm #rCsv,.gm #rXls,.gm label:has([data-v]),.gm label:has(#rSortK),.gm .seg:has(#rSortA),.gm label:has(#rBad),.gm #fClear{display:none!important}
 .ms{min-width:140px;max-width:240px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ms.on{background:var(--acc2);border-color:var(--acc);color:var(--acc)}
 .mpl{max-height:46vh;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px}.mpi{display:flex;align-items:center;gap:7px;padding:6px 8px;border:1px solid var(--line,#dde2e8);border-radius:8px;cursor:pointer;color:var(--ink)}.mpi.on{background:var(--acc2);border-color:var(--acc)}.mpi span{flex:1}.mpi small{color:var(--mut)}.mpc{cursor:pointer}
 .cmp{display:block;font-size:11.5px;font-weight:600;color:#4b5563;white-space:nowrap;margin-top:1px}.cmp .up,.cmp b.up{color:#13703b}.cmp b.dn{color:#b42318}
-#rtab td.c-ok::before{content:'✓';font-size:9px;font-weight:700;margin-right:3px;opacity:.75}#rtab td.c-bad::before{content:'✕';font-size:9px;font-weight:700;margin-right:3px;opacity:.75}
-.fg{flex:1 1 100%;display:flex;gap:10px;align-items:flex-start;border-top:1px dashed #e3e8ee;padding-top:8px;margin-top:2px}.fg:first-child{border-top:0}.fg>.row{flex:1;margin:0}.fgt{flex:0 0 78px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--acc);padding-top:20px}.gm .fg-como{display:none}@media(max-width:700px){.fg{flex-direction:column;gap:2px}.fgt{padding-top:0}}
+#rtab .cell.c-ok::before{content:'✓ ';font-weight:700}#rtab .cell.c-bad::before{content:'✕ ';font-weight:700}
 .empty{padding:28px 16px;text-align:center;color:var(--mut)}.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}.empty .b{margin-top:10px}
 .note{margin-top:3px;max-width:340px;white-space:normal}.note .pill{background:#eef2f7;color:#415064}.notePh{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.notePh a{display:block;width:92px;text-decoration:none;color:var(--mut)}.notePh img{width:92px;height:70px;object-fit:cover;border-radius:6px;background:#eef1f5;display:block}.notePh small{display:block;font-size:10px;line-height:1.2}.notePh .xno{height:70px;width:92px}
 .tip.tipbox{position:static!important;display:block!important;max-width:none!important;width:auto!important;box-shadow:none!important;border:1px solid var(--line);border-radius:8px;padding:10px;margin:0 0 10px;background:#f8fafc;opacity:1!important;transform:none!important}
@@ -119,7 +117,45 @@ th[data-sort]{cursor:pointer}th[data-sort]:hover{background:#e3eeee}details.lk s
 .xdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 8px;vertical-align:middle}.xtb .xdot{margin-left:0}
 .xph2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.xfoto{display:block;text-decoration:none;color:var(--ink);font-size:11px}.xfoto img{width:100%;height:120px;object-fit:cover;border-radius:6px;background:#eef1f5}.xfoto span{display:block;margin-top:3px}.xfoto small{display:block;color:var(--mut)}.xno{display:flex!important;height:120px;align-items:center;justify-content:center;background:#eef1f5;border-radius:6px}
 @media(max-width:760px){.xbar{grid-template-columns:1fr 60px}.xbar .xt{grid-column:1/-1;grid-row:2}.xbar .xp{grid-row:1;grid-column:2}}
-@media print{body.xprn nav,body.xprn header,body.xprn .no-print,body.xprn .card:not(.xwrap),body.xprn #t4body>.card:not(.xwrap),body.xprn #t9body>.card:not(.xwrap){display:none!important}
+/* ---- presentación ---- */
+:root{--bg:#f3f5f6;--line:#e0e5e8}
+header{flex-wrap:wrap;padding:8px 20px 0;gap:4px 12px}.brand h1{font-size:16px}.hact{margin-left:auto;display:flex;gap:6px}.hact .b{padding:4px 10px;font-size:12.5px}
+nav#nav{width:100%;margin:0 -8px;gap:0;align-items:center;overflow-x:auto}nav button{white-space:nowrap;padding:8px 12px 9px}.nsep{width:1px;height:18px;background:#cbd3d8;margin:0 10px}body.viewer .nsep{display:none}
+nav button:focus-visible,button.b:focus-visible,summary:focus-visible,.drop:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.card{border-radius:10px;padding:16px 18px}.card h2{font-size:15px;margin:0 0 6px}.card h3{font-size:13px;margin:0 0 8px}
+details.fold1>summary{cursor:pointer;font-weight:650;font-size:14px}details.fold1>summary small{font-weight:400;color:var(--mut);margin-left:6px}details.fold1[open]>summary{margin-bottom:12px}
+.b.lg{padding:8px 18px;font-weight:600}.b.ic{padding:3px 8px;font-size:11px}button.b:disabled{opacity:.45;cursor:not-allowed}.row label.fileb,.fileb{display:inline-block;color:var(--ink);border:1px solid #c9d0d8;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:13.5px;background:#fff}.row label.fileb.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.rowhd{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:10px}.big-n{font-size:28px;font-weight:700;line-height:1;text-align:right;white-space:nowrap}.big-n small{display:block;font-size:12px;font-weight:400;color:var(--mut);margin-top:4px}
+.steps{display:flex;gap:26px;list-style:none;margin:2px 0 14px;padding:0;color:var(--mut);flex-wrap:wrap}.steps li{display:flex;align-items:center;gap:8px}.steps b{width:24px;height:24px;border-radius:50%;background:#e2e8ea;display:grid;place-items:center;font-size:12px;color:var(--ink)}.steps .on{color:var(--ink);font-weight:600}.steps .on b{background:var(--acc);color:#fff}.steps .done b{background:var(--okbg);color:var(--ok)}
+#t1rev{margin-top:14px;scroll-margin-top:100px}.okmsg{background:var(--okbg);color:#14532d;border-radius:8px;padding:10px 14px;margin-bottom:14px}.okmsg summary{cursor:pointer;margin-top:4px;font-size:12.5px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:14px 0}.opt{display:flex;gap:10px;border:1px solid #c9d0d8;border-radius:8px;padding:10px 12px;cursor:pointer}.opt:has(:checked){border-color:var(--acc);background:var(--acc2)}.opt small{display:block;color:var(--mut)}
+.grid2{grid-template-columns:230px minmax(0,1fr)}.list button.on small{color:#475569}#baseList{max-height:calc(100vh - 130px);overflow:auto;position:sticky;top:100px;align-self:start;padding-right:4px}
+.hubhd{padding-bottom:0}.hubhd .al .row{margin:0}.htabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:4px -8px 0}.htabs button{border:0;background:none;font:inherit;text-align:left;padding:8px 10px 10px;border-bottom:3px solid transparent;cursor:pointer;color:var(--ink);min-width:0}.htabs button b{display:block;font-weight:600}.htabs small{display:block;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.htabs button:hover{background:#f6f9f9}.htabs .on{border-color:var(--acc)}.htabs .on b{color:var(--acc)}
+.laytb td,.rtb td{vertical-align:middle}.laytb input[type=text]{width:100%;min-width:220px}.laytb tr.off td:not(:nth-child(2)):not(:last-child){opacity:.5}.grip{cursor:grab;color:#8b97a5;user-select:none}.drg{opacity:.4}.dov td{border-top:2px solid var(--acc)}
+.rl{display:flex;gap:6px;align-items:center}.stk3{display:flex;height:8px;width:180px;max-width:100%;border-radius:4px;overflow:hidden;background:#e8ecf1;margin-bottom:3px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}.kp{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}.kp b{display:block;font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}.kp b.kt{font-size:13.5px}.kp b.sm{display:inline;font-size:16px}.kp span{color:var(--mut);font-size:12px;display:block}.kp.warn b{color:#a3480b}.kb{display:block;height:6px;border-radius:3px;background:#e8ecf1;margin-top:7px;overflow:hidden}.kb u{display:block;height:100%}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:28px}.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.tag{border:1px dashed #b4bfc8;border-radius:14px;padding:3px 10px;font:inherit;font-size:12.5px;background:#fff;color:var(--ink)}button.tag{cursor:pointer}button.tag:hover{border-color:var(--acc);color:var(--acc)}.tag.on{border-style:solid;border-color:var(--acc);background:var(--acc2)}.tag button{border:0;background:none;cursor:pointer;color:var(--mut);padding:0 0 0 6px;font-size:11px}.tag small{color:var(--mut)}
+.lst{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px}.lst>div{flex:1}.lst small{display:block;color:var(--mut)}
+.det{border-top:1px solid var(--line);padding:8px 0}.det:first-of-type{border-top:0}.det summary{cursor:pointer}.det div{max-height:220px;overflow:auto;padding:6px 0 0 14px;font-size:12.5px}tr.clk{cursor:pointer}
+/* reporte */
+.rtop{display:flex;gap:12px;align-items:center;margin-bottom:10px;flex-wrap:wrap}.rtt{flex:1;min-width:200px}.rtt b{display:block;font-size:19px;line-height:1.25;letter-spacing:-.01em}.rtt span{color:var(--mut)}.ract{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.gm .rtt{visibility:visible}
+.menu{position:relative}.menu>summary{list-style:none;cursor:pointer;border:1px solid #c9d0d8;border-radius:6px;padding:5px 12px;background:#fff}.menu>summary::-webkit-details-marker{display:none}.menu>div{position:absolute;right:0;top:calc(100% + 4px);z-index:30;background:#fff;border:1px solid #c9d0d8;border-radius:8px;box-shadow:0 10px 28px #0f2f2c26;padding:5px;min-width:240px}.menu>div button{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;padding:7px 10px;border-radius:5px;cursor:pointer;color:var(--ink)}.menu>div button:hover{background:var(--acc2)}
+.rfil{border-top:1px solid var(--line);padding-top:10px;margin-bottom:12px}.rfil>.row{margin-bottom:8px;gap:8px 34px;align-items:flex-end}.fg{display:block}.fg>.row{margin:0;align-items:flex-end}.fgt{display:none;font-size:12px;font-weight:650;color:var(--acc)}.gm .fg-como{display:none}.wkn{display:flex;gap:3px;align-items:center}.fg label:has(>input[type=checkbox]){min-height:30px}
+#rtab th{background:#f3f7f7;color:#44515f}#rtab th.num{white-space:normal;min-width:92px;max-width:150px;vertical-align:bottom;line-height:1.25}#rtab td{vertical-align:middle;padding:6px 8px}#rtab tbody tr:nth-child(even):not(.sumrow) td{background:#fafcfc}#rtab tbody tr:hover:not(.sumrow) td{background:#eef6f5}
+#rtab .stk{position:sticky;left:0;z-index:2;background:#fff;box-shadow:1px 0 0 var(--line)}#rtab th.stk{z-index:4;background:#f3f7f7}#rtab tr.sumrow td.stk{background:#e8f1f1;z-index:3}
+.cell.v-si{background:#d9efec;color:#0b5a54;font-weight:600}.cell.v-no{background:#eceff2;color:#526070}
+.mb{display:block;margin-top:2px}.mb small{color:var(--mut);font-weight:400;font-size:11px}.mb i{display:block;height:4px;width:64px;margin:2px 0 0 auto;border-radius:2px;background:#e1e7ea;overflow:hidden}.mb u{display:block;height:100%;background:var(--acc)}td.cc .mb i{margin:2px auto 0}
+/* gerencial */
+.gm .ract .pri{display:none}.xwrap{padding:16px 18px}.xhd{padding:14px 18px;border-radius:10px;margin-bottom:14px}.xhd b{font-size:20px}.xst{letter-spacing:0;text-transform:none;font-size:14px;color:var(--ink);margin:18px 0 8px}.xpan{padding:14px 16px}.xsec{margin-bottom:30px}
+.xph{display:flex;gap:14px;align-items:center;border:0;padding:0;margin-bottom:12px}.xph b{font-size:16px;display:block}.xph small{line-height:1.4;display:block}.ring{flex:none}.xbar{grid-template-columns:minmax(170px,1.4fr) minmax(50px,1.6fr) 70px;margin:7px 0}.xbar .xl span{min-width:0}.xbar .xl b{white-space:nowrap}.xt{height:10px}.xp .xdot{margin:0 6px 0 0}.xtile{background:#f3f6f7}
+.xfoc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,560px));gap:10px 40px;padding:2px 4px}.xfoc>div>b{display:block;margin-bottom:4px}.xfoc>div>span{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px solid var(--line)}.xfoc em{font-style:normal;font-weight:650;white-space:nowrap}
+.xevs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.xev{border:1px solid var(--line);border-radius:8px;padding:10px 12px}.xev small{display:block;color:var(--mut)}.xev div{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}.xev a{color:var(--acc);font-weight:600}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}#baseList{position:static;max-height:230px}.who{grid-template-columns:1fr}.htabs{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.nsep{flex:none}.hact{margin-left:0}.fg{width:100%}.fgt{display:block;margin-bottom:2px}.xbar{grid-template-columns:1fr 76px}.kpis{grid-template-columns:1fr 1fr}.kp{padding:8px 10px}.kp b{font-size:20px}.rowhd{flex-wrap:wrap}.menu>div{right:auto;left:0}.wkn select{flex:1;min-width:0}.xwrap{padding:10px}}
+#rtab.loc th.num{text-align:center}.xtb th{background:#f3f7f7}.xtb th.num{white-space:normal;max-width:130px;min-width:84px;vertical-align:bottom}.xtb td{vertical-align:middle}.xtb td:first-child,.xtb th:first-child{position:sticky;left:0;z-index:1;min-width:130px;background:#fff}.xtb th:first-child{z-index:3;background:#f3f7f7}.xtb .xreg1 td{background:#e6eff0!important}.xtb .xsub td,.xtb .xtot td{background:#f3f7f7!important}
+@page{size:A4 landscape;margin:11mm}
+@media print{body.xprn main{padding:0;max-width:none}body.xprn{background:#fff}body.xprn .xpage{zoom:.71}body.xprn .xst{break-after:avoid}body.xprn .xsum{break-after:avoid!important;page-break-after:avoid!important}body.xprn .xsum+.xsec{break-before:auto!important}body.xprn .xwrap{border:0;box-shadow:none;padding:0}body.xprn .xpan,body.xprn .xev,body.xprn tr{break-inside:avoid}body.xprn .scroll{max-height:none;overflow:visible}
+ body.xprn nav,body.xprn header,body.xprn .no-print,body.xprn .card:not(.xwrap),body.xprn #t4body>.card:not(.xwrap),body.xprn #t9body>.card:not(.xwrap){display:none!important}
  body.xprn .xpage{display:block!important;page-break-after:always}body.xprn .xpage:last-child{page-break-after:auto}
  body.xprn *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media(max-width:760px){
@@ -156,25 +192,28 @@ th[data-sort]{cursor:pointer}th[data-sort]:hover{background:#e3eeee}details.lk s
 <body>
 <div id="gate" style="position:fixed;inset:0;z-index:99999;background:#0f2f2c;display:flex;align-items:center;justify-content:center"><div style="background:#fff;border-radius:12px;padding:28px 30px;width:340px;box-shadow:0 10px 40px #0006"><div id="gateBox"><h2 id="gateTitle" style="margin:0 0 4px;font-size:18px;user-select:none">Reportería SGF</h2><div class="small mut" style="margin-bottom:14px">Ingresa la contraseña de acceso</div><input type="password" id="gatePw" placeholder="Contraseña" autocomplete="current-password" style="width:100%;padding:9px;font-size:15px"><div id="gateErr" class="small" style="color:#b91c1c;min-height:18px;margin:6px 0"></div><button class="b pri" id="gateGo" style="width:100%;padding:9px">Ingresar</button></div><div id="gateWait" style="display:none;text-align:center"><b>Cargando…</b><div class="gbar"><i id="gateBar"></i></div><div class="small mut" id="gateMsg" style="margin-top:8px"></div></div></div></div>
 <header>
-  <div><h1 id="ttl" style="user-select:none">Reportería · estructura y validaciones</h1><div class="sub" id="hsub">SGF · Reportería</div></div><span id="hrole" class="pill p-ok" style="margin-left:10px"></span><span id="hsave" class="small" style="margin-left:10px;display:none;color:var(--acc)"></span><button class="b" id="btnExitAdm" style="margin-left:10px;display:none">Salir de admin</button><button class="b" id="btnLogout" style="margin-left:6px;display:none">Cerrar sesión</button>
-  <button class="b" id="btnSet" style="margin-left:auto">⚙ Ajustes</button>
-  <nav id="nav" style="margin-left:0">
-    <button data-t="t1" class="on">1 · Archivo</button>
-    <button data-t="t2" disabled>2 · Campos y reglas</button>
-    <button data-t="t3" disabled>3 · Locales y stock</button>
-    <button data-t="t6" disabled>3b · Rutero / ECM</button>
-    <button data-t="t4" disabled>4 · Reporte</button>
-    <button data-t="t9" disabled>7 · Reporte gerencial</button>
-    <button data-t="t7" disabled>5 · Publicar y accesos</button>
-    <button data-t="t8" disabled>6 · Modificaciones y solicitudes</button>
+  <div class="brand"><h1 id="ttl" style="user-select:none">Reportería SGF</h1><div class="sub" id="hsub"></div></div><span id="hrole" class="pill p-ok"></span><span id="hsave" class="small" style="display:none;color:var(--acc)"></span>
+  <span class="hact"><button class="b" id="btnSet">Ajustes</button><button class="b" id="btnExitAdm" style="display:none">Salir de admin</button><button class="b" id="btnLogout" style="display:none">Cerrar sesión</button></span>
+  <nav id="nav">
+    <button data-t="t4" disabled>Reporte</button>
+    <button data-t="t9" disabled>Reporte gerencial</button>
+    <span class="nsep" aria-hidden="true"></span>
+    <button data-t="t1" class="on">Cargar datos</button>
+    <button data-t="t2" disabled>Campañas</button>
+    <button data-t="t3" disabled>Participantes y stock</button>
+    <button data-t="t6" disabled>Rutero y ECM</button>
+    <button data-t="t8" disabled>Cambios y solicitudes</button>
+    <button data-t="t7" disabled>Accesos</button>
   </nav>
 </header>
 <main>
 
 <section class="tab on" id="t1">
-  <div class="drop" id="drop"><b>Suelta aquí el Excel o haz clic para elegirlo</b><div class="mut">Se lee en tu navegador (SheetJS incluido en este mismo HTML). Puede tardar unos segundos con ~9 MB.</div>
+  <div id="t1steps"></div>
+  <div class="drop" id="drop" tabindex="0" role="button"><b>Suelta aquí el Excel de encuestas o haz clic para elegirlo</b><div class="mut">Primero ves qué cambia. No se publica nada hasta que lo confirmes.</div>
     <input type="file" id="file" accept=".xlsx,.xlsm,.xls" hidden>
     <div class="prog" id="prog" style="display:none"><i></i></div><div class="mut small" id="progtxt"></div></div>
+  <div id="t1rev"></div>
   <div id="t1body"></div>
 </section>
 
@@ -261,11 +300,11 @@ const LOCAL_CFG0=(()=>{try{return localStorage.getItem(CFG_KEY)}catch(e){return 
 
 /* ============ lectura ============ */
 const fileEl=$('#file'),drop=$('#drop');
-drop.onclick=()=>fileEl.click();
+drop.onclick=()=>fileEl.click();drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fileEl.click()}};
 drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
 drop.ondragleave=()=>drop.classList.remove('over');
 drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');if(e.dataTransfer.files[0])readFile(e.dataTransfer.files[0])};
-fileEl.onchange=()=>{if(fileEl.files[0])readFile(fileEl.files[0])};
+fileEl.onchange=()=>{const f=fileEl.files[0];if(f)readFile(f).then(()=>fileEl.value='')};
 
 async function readFile(f){
   try{
@@ -273,8 +312,8 @@ async function readFile(f){
     const buf=await f.arrayBuffer();
     prog(20,'Descomprimiendo hojas (puede tardar)…');await tick();
     const wb=XLSX.read(buf,{type:'array',dense:true,cellFormula:true,cellHTML:false,cellText:false,cellStyles:false,cellNF:false});
-    S.wb=wb;S.file=f.name;
-    await processWb();
+    capturePub();S.local=true;S.pubMsg='';S.wb=wb;S.file=f.name;
+    await processWb();$('#prog').style.display='none';$('#progtxt').textContent='';if($('#t1').classList.contains('on'))$('#t1rev').scrollIntoView({behavior:'smooth',block:'start'})
   }catch(e){console.error(e);$('#progtxt').textContent='Error leyendo el archivo: '+e.message}
 }
 
@@ -305,7 +344,7 @@ async function processWb(){
   buildAssignments();
   indexBases();
   prog(100,'Listo');
-  $('#hsub').textContent=S.file+' · '+Object.keys(S.bases).length+' bases · '+S.master.size+' locales';
+  $('#hsub').textContent=S.file+' · '+Object.keys(S.bases).length+' campañas · '+fmt(S.master.size)+' locales';
   document.querySelectorAll('#nav button').forEach(b=>b.disabled=false);
   S.sel.base=Object.keys(S.bases)[0];
   renderAll();
@@ -614,19 +653,19 @@ const KINDL={base:'Base (respuestas)',stock:'Stock fijo / asignación',vista:'Vi
 
 /* ---------- 1 · archivo ---------- */
 function renderT1(){
+  renderRev();
   const bs=Object.values(S.bases).filter(b=>isOn(b.name));
   const totRows=bs.reduce((a,b)=>a+b.recs.length,0);
   const dmin=Math.min(...bs.map(b=>b.tsMin).filter(Boolean)),dmax=Math.max(...bs.map(b=>b.tsMax).filter(Boolean));
   const cads=new Set();bs.forEach(b=>b.cads.forEach((v,k)=>cads.add(k)));
   const bad=bs.reduce((a,b)=>a+b.bad,0);
   let h=`<div class="tiles" style="margin-top:14px">
-    <div class="tile"><div class="n">${S.sheets.length}</div><div class="l">hojas (${S.sheets.filter(s=>s.hidden).length} ocultas)</div></div>
-    <div class="tile"><div class="n">${bs.length}</div><div class="l">bases de encuesta</div></div>
+        <div class="tile"><div class="n">${bs.length}</div><div class="l">campañas activas</div></div>
     <div class="tile"><div class="n">${fmt(totRows)}</div><div class="l">encuestas válidas${bad?` · ${fmt(bad)} descartadas`:''}</div></div>
     <div class="tile"><div class="n">${fmt(S.master.size)}</div><div class="l">locales distintos</div></div>
-    <div class="tile"><div class="n">${cads.size}</div><div class="l">cadenas (con ruido)</div></div>
+    <div class="tile"><div class="n">${cads.size}</div><div class="l">cadenas</div></div>
     <div class="tile"><div class="n" style="font-size:15px;padding-top:6px">${dstr(dmin)}<br>${dstr(dmax)}</div><div class="l">rango de fechas</div></div></div>`;
-  h+=`<div class="card"><h2>Hojas del archivo y rol detectado <small>base = respuestas crudas · stock = cantidad fija por local · vista = cómo se muestra hoy</small></h2><div class="scroll"><table><tr><th>Activa</th><th>Hoja</th><th>Rol</th><th>Visible</th><th class="num">Filas</th><th class="num">Cols</th><th>Detalle</th></tr>`;
+  h+=`<details class="card fold1" ${S.t1det?'open':''}><summary>Hojas del archivo <small>activa o desactiva campañas y revisa qué se detectó en cada hoja</small></summary><div class="scroll"><table><tr><th>Activa</th><th>Hoja</th><th>Rol</th><th>Visible</th><th class="num">Filas</th><th class="num">Cols</th><th>Detalle</th></tr>`;
   for(const sh of S.sheets){
     let det='';
     if(sh.kind==='base'){const B=S.bases[sh.name];det=`${fmt(B.recs.length)} válidas${B.bad?` · <span class="pill p-warn">${B.bad} sin fecha/PDV</span>`:''} · ${dstr(B.tsMin)} → ${dstr(B.tsMax)} · ${B.byPid?B.byPid.size:0} locales · ${B.fields.length} campos${B.tabla?' · '+B.tabla:''}<br><span class="mut small">${Object.entries(B.rotulos).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>esc(k)+' ('+v+')').join(' · ')}</span>`}
@@ -637,16 +676,16 @@ function renderT1(){
     else if(sh.kind==='stock'){const A=S.assign.find(a=>a.sheet===sh.name);det=A?`${A.rows.length} locales · cols: ${A.valCols.map(v=>esc(v.label)).join(', ')} → ${esc(A.link)}`:'sin importar'}
     h+=`<tr ${sh.kind==='base'&&!isOn(sh.name)?'style="opacity:.45"':''}><td class="cc">${sh.kind==='base'?`<input type="checkbox" data-on="${esc(sh.name)}" ${isOn(sh.name)?'checked':''} title="Activar / desactivar esta base">`:'<span class="mut">–</span>'}</td><td><b>${esc(sh.name)}</b></td><td><span class="pill p-${sh.kind}">${KINDL[sh.kind]}</span></td><td>${sh.hidden?'<span class="mut">oculta</span>':'sí'}</td><td class="num">${fmt(Math.max(0,sh.nrows))}</td><td class="num">${sh.ncols}</td><td class="small">${det}</td></tr>`;
   }
-  h+=`</table></div></div>`;
-  $('#t1body').innerHTML=h;
+  h+=`</table></div></details>`;
+  $('#t1body').innerHTML=h;$('#t1body details').ontoggle=e=>S.t1det=e.target.open;
   $('#t1body').querySelectorAll('[data-on]').forEach(c=>c.onchange=()=>toggleBase(c.dataset.on,c.checked));
 }
 
 /* ---------- 2 · campos y reglas ---------- */
 function renderT2(){
   const names=Object.keys(S.bases);
-  $('#baseList').innerHTML=names.map(n=>{const B=S.bases[n];const nShow=showFields(B).length;return`<button data-b="${esc(n)}" class="${n===S.sel.base?'on':''}" style="${isOn(n)?'':'opacity:.5'}"><input type="checkbox" data-on="${esc(n)}" ${isOn(n)?'checked':''} title="Activar / desactivar" style="float:right"><b>${esc(bname(n))}</b><small>${n!==bname(n)?esc(n)+' · ':''}${fmt(B.recs.length)} encuestas · ${B.fields.length} campos · ${nShow} en reporte</small></button>`}).join('')+
-  `<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><button class="b" id="expCfg">Exportar config</button><button class="b" id="impCfg">Importar</button><button class="b" id="rstCfg">Borrar</button></div><input type="file" id="impFile" accept=".json" hidden>`;
+  $('#baseList').innerHTML=names.map(n=>{const B=S.bases[n];const nShow=showFields(B).length;return`<button data-b="${esc(n)}" class="${n===S.sel.base?'on':''}" style="${isOn(n)?'':'opacity:.5'}"><input type="checkbox" data-on="${esc(n)}" ${isOn(n)?'checked':''} title="Activar / desactivar" style="float:right"><b>${esc(bname(n))}</b><small>${pl(layoutItems(B).filter(i=>i.show).length,'columna')} · ${ruleN(B)?pl(ruleN(B),'regla'):'sin reglas'}<br>${esc(partTxt(n))}</small></button>`}).join('')+
+  `<details class="small" style="margin-top:10px"><summary>Respaldo de la configuración</summary><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><button class="b" id="expCfg">Descargar</button><button class="b" id="impCfg">Restaurar</button><button class="b" id="rstCfg">Borrar todo</button></div></details><input type="file" id="impFile" accept=".json" hidden>`;
   document.querySelectorAll('#baseList button[data-b]').forEach(b=>b.onclick=()=>{S.sel.base=b.dataset.b;renderT2()});
   document.querySelectorAll('#baseList [data-on]').forEach(c=>{c.onclick=e=>e.stopPropagation();c.onchange=()=>toggleBase(c.dataset.on,c.checked)});
   $('#expCfg').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S.cfg,null,1)],{type:'application/json'}));a.download='config_reporteria.json';a.click()};
@@ -656,14 +695,13 @@ function renderT2(){
   const B=S.bases[S.sel.base];if(!B){$('#fieldPane').innerHTML='';return}
   const shown=new Set(showFields(B).map(f=>f.uid));
   const dims=Object.entries(B.idx).filter(([k])=>k!=='id'&&k!=='rot').map(([k,i])=>[k,B.hdr[i]]);
-  let h=`<div class="card"><div class="row" style="margin-bottom:8px"><label>Nombre en los encabezados del reporte<input type="text" id="aliasIn" value="${esc((S.cfg.alias||{})[B.name]||'')}" placeholder="${esc(B.name)}" style="width:280px"></label><span class="small mut" style="align-self:flex-end">Hoja original: <b>${esc(B.name)}</b>. Déjalo vacío para usar ese nombre.</span></div><h2>${esc(B.name)} <small>columnas fijas detectadas: ${dims.map(([k,v])=>`<span class="pill p-na">${esc(v)}→${k}</span>`).join(' ')}${B.codeCols.length?` <span class="pill p-ok">código de local ← ${B.codeCols.map(i=>esc(B.hdr[i])).join(' / ')}</span>`:' <span class="pill p-warn">sin columna de código (se cruza por nombre)</span>'}</small></h2>
+  let h=`<div class="card"><div class="row" style="margin-bottom:8px"><label>Nombre de la campaña en los reportes<input type="text" id="aliasIn" value="${esc((S.cfg.alias||{})[B.name]||'')}" placeholder="${esc(B.name)}" style="width:280px"></label><span class="small mut" style="align-self:flex-end">Hoja: ${esc(B.name)}</span></div><h2>${esc(B.name)} <small>columnas fijas detectadas: ${dims.map(([k,v])=>`<span class="pill p-na">${esc(v)}→${k}</span>`).join(' ')}${B.codeCols.length?` <span class="pill p-ok">código de local ← ${B.codeCols.map(i=>esc(B.hdr[i])).join(' / ')}</span>`:' <span class="pill p-warn">sin columna de código (se cruza por nombre)</span>'}</small></h2>
   <div class="scroll"><table><tr><th>En reporte</th><th>Campo</th><th>Tipo</th><th class="num">Relleno</th><th>Valores / calidad</th><th>Vinculada a (foto / info)</th><th>Por local (si hay varias encuestas)</th><th>Semana</th><th>Resumen / total en el reporte</th><th>Validaciones</th></tr>`;
   {const items=layoutItems(B);
-  const apT={cad:'solo vista Cadena',loc:'solo vista Local',both:'ambas vistas'};
   h=h.replace(/<div class="scroll"><table><tr><th>En reporte/,'@@LAYOUT@@<div class="scroll"><table><tr><th>En reporte');
-  const lay=`<div class="card" style="margin-bottom:12px;background:#fafcfc"><h3 style="margin:0 0 4px">Columnas del reporte · orden y visibilidad</h3><div class="small mut" style="margin-bottom:8px">Aquí están <b>todas</b> las columnas que puede mostrar el reporte para esta campaña. Marca cuáles quieres ver y ordénalas con ▲▼ (el orden aplica de izquierda a derecha). Las columnas de “solo Cadena” o “solo Local” se muestran solo en esa vista.</div>
-  <table class="small"><tr><th>Ver</th><th>#</th><th>Columna</th><th>Tipo</th><th>Aplica a</th><th>Orden</th></tr>${items.map((it,i)=>{const k=it.kind;const tipo=k==='field'?'dato · '+it.c.type:k==='asg'?'stock asignado':k==='calc'?'calculada':'del sistema';
-  return`<tr><td class="cc"><input type="checkbox" data-ly="${esc(it.id)}" ${it.show?'checked':''}></td><td class="mut">${i+1}</td><td>${k==='calc'?'ƒ ':''}<b>${esc(String(it.label).slice(0,60))}</b>${it.desc&&k!=='field'?` <span class="mut">· ${esc(it.desc)}</span>`:''}${k==='calc'?` <code>${esc(it.cc.expr.replace(/\{[^}]+\}/g,'□'))}</code> <button class="lnk" data-ce="${it.cc.id}">editar</button> · <button class="lnk" data-cd="${it.cc.id}">quitar</button>`:''}</td><td class="mut">${tipo}</td><td class="mut">${apT[it.ap]}</td><td style="white-space:nowrap"><button class="b" data-mv="${esc(it.id)}" data-d="-1" ${i===0?'disabled':''}>▲</button> <button class="b" data-mv="${esc(it.id)}" data-d="1" ${i===items.length-1?'disabled':''}>▼</button></td></tr>`}).join('')}</table>
+  const lay=`<div class="card"><h2>Columnas del reporte</h2><div class="small mut" style="margin-bottom:8px">Marca las que quieres ver, cámbiales el nombre y arrástralas para ordenarlas.</div>
+  <div class="scroll" style="max-height:none"><table class="laytb"><tr><th></th><th>Ver</th><th>Nombre en el reporte</th><th>Dato</th><th>Total / resumen</th><th>Aparece en</th><th>Orden</th></tr>${items.map((it,i)=>{const k=it.kind;const f=it.f;
+  return`<tr data-row="${esc(it.id)}" class="${it.show?'':'off'}"><td class="grip" title="Arrastra para ordenar">⠿</td><td class="cc"><input type="checkbox" data-ly="${esc(it.id)}" ${it.show?'checked':''} aria-label="Mostrar ${esc(it.label)}"></td><td>${k==='field'?`<input type="text" data-k="label" data-u="${esc(f.uid)}" value="${esc(it.c.label)}"><span class="sub1">${esc(f.name.slice(0,80))} · ${pct(f.fill,f.n)} con dato</span>`:`${k==='calc'?'ƒ ':''}<b>${esc(String(it.label).slice(0,60))}</b>${it.desc?` <span class="mut">· ${esc(it.desc)}</span>`:''}${k==='calc'?` <code>${esc(it.cc.expr.replace(/\{[^}]+\}/g,'□'))}</code> <button class="lnk" data-ce="${it.cc.id}">editar</button> · <button class="lnk" data-cd="${it.cc.id}">quitar</button>`:''}`}</td><td class="mut">${k==='field'?TYL[it.c.type]:k==='asg'?'Stock asignado':k==='calc'?'Calculada':'Del sistema'}</td><td>${k==='field'&&/^(sino|numero|texto|categoria)$/.test(it.c.type)?`<select data-k="tot" data-u="${esc(f.uid)}">${aggOptsFor(it.c.type).map(([v,l])=>`<option value="${v}" ${it.c.tot===v?'selected':''}>${l==='auto'?'automático':l}</option>`).join('')}</select>`:''}</td><td class="mut">${{cad:'vista cadena',loc:'vista local',both:'ambas'}[it.ap]}</td><td style="white-space:nowrap"><button class="b ic" data-mv="${esc(it.id)}" data-d="-1" aria-label="Subir" ${i===0?'disabled':''}>▲</button> <button class="b ic" data-mv="${esc(it.id)}" data-d="1" aria-label="Bajar" ${i===items.length-1?'disabled':''}>▼</button></td></tr>`}).join('')}</table></div>
   <div style="margin-top:8px;display:flex;gap:8px"><button class="b pri" id="addCalcT2">＋ Columna calculada</button><button class="b" id="rstLay">Restablecer orden</button></div></div>`;
   h=h.replace('@@LAYOUT@@',lay);}
   {const known=(S.cfg.known||{})[B.name]||{};const have=new Set(B.fields.map(f=>f.hkey));
@@ -720,12 +758,14 @@ function renderT2(){
     const u=el.dataset.u,k=el.dataset.k;
     if(k==='rules'){el.onclick=()=>openRules(u);return}
     el.onchange=()=>{
+      if(k==='label'&&!el.value.trim()){renderT2();return}
       if(k==='show'){const B=S.bases[S.sel.base];const it=layoutItems(B).find(x=>x.id==='f:'+u);if(it)setItemShow(B,it,el.checked)}
       else if(k==='photo')setF(u,{photo:el.value||null});
       else setF(u,{[k]:el.value});
       renderT2();
     };
   });
+  hubLayout(B);
 }
 function openRules(uid){
   const B=S.bases[S.sel.base];const f=B.fields.find(x=>x.uid===uid);const c=fieldCfg(f);
@@ -872,7 +912,7 @@ function renderT6(){
   $('#t6body').querySelectorAll('[data-vadd]').forEach(el=>el.onclick=()=>{const c=el.dataset.vadd;if(!S.rut.rows.some(x=>x.code===c)){S.rut.rows.push(newRow(c))}saveRut();applyRutero();re();renderT4()});
   if($('#ruAddMiss'))$('#ruAddMiss').onclick=()=>{if(!confirm(`¿Agregar ${missing.length} locales faltantes al rutero (sin ECM, para completarlos)?`))return;missing.forEach(c=>S.rut.rows.push(newRow(c)));R6.falta=true;saveRut();applyRutero();re();renderT4()};
   $('#ruPrev').onclick=()=>{R6.page--;re()};$('#ruNext').onclick=()=>{R6.page++;re()};
-  $('#ruBulkGo').onclick=()=>{const v=$('#ruBulk').value.trim();if(!f.length){return}if(!confirm(`¿Asignar “${v||'(vacío)'}” a ${f.length} locales?`))return;f.forEach(([r])=>r.ecm=v);saveRut();applyRutero();re();renderT4()};
+  $('#ruBulkGo').onclick=()=>{const v=$('#ruBulk').value.trim();if(!f.length){return}if(!confirm(`¿Asignar “${v||'(vacío)'}” a ${f.length} locales?`))return;f.forEach(([r])=>{if(r!=='V')r.ecm=v});saveRut();applyRutero();re();renderT4()};
   $('#t6body').querySelectorAll('[data-ru]').forEach(el=>el.onchange=()=>{S.rut.rows[+el.dataset.ru][el.dataset.k]=el.dataset.k==='regional'?regNorm(el.value.trim()):el.value.trim();saveRut();applyRutero();re();renderT4()});
   $('#t6body').querySelectorAll('[data-rudel]').forEach(el=>el.onclick=()=>{S.rut.rows.splice(+el.dataset.rudel,1);saveRut();applyRutero();re();renderT4()});
   $('#t6body').querySelectorAll('[data-ren]').forEach(el=>el.onchange=()=>{const o=el.dataset.ren,n=el.value.trim();S.rut.rows.forEach(r=>{if(r.ecm===o)r.ecm=n});saveRut();applyRutero();re();renderT4()});
@@ -943,7 +983,7 @@ async function _loadFromSupa(){
   const wb={SheetNames:[],Sheets:{}};
   for(const n of order){const k=n.slice(0,31);if(wb.Sheets[k])continue;wb.SheetNames.push(k);wb.Sheets[k]={__rows:data.get(n)||[]}}
   S.wb=wb;S.file='Datos publicados'+(cm.meta.at?' · '+cm.meta.at.slice(0,16).replace('T',' '):'');S.cacheInfo={total:order.length,fromCache:order.length-need.length};
-  S.sheets=[];await processWb();
+  S.local=false;S.sheets=[];await processWb();$('#prog').style.display='none';$('#progtxt').textContent='';
   setTimeout(async()=>{for(const n of fresh)await IDB.put(n,{ver:verOf(n),rows:data.get(n)});const ks=await IDB.keys();if(ks)for(const k of ks)if(!order.includes(k))await IDB.del(k)},50);
 }
 function applyRole(){
@@ -1252,13 +1292,26 @@ function advDialog(){
 /* ---------- resumen gerencial por campaña ---------- */
 const XPAL=['#1f4e79','#0f766e','#7a3e9d','#b45309','#9f1239','#2f6f3e'];
 function execCfg(bn){S.cfg.exec=S.cfg.exec||{};return S.cfg.exec[bn]||{}}
+const semC=p=>p>=80?'#2f9e5b':p>=50?'#d99a00':p>=20?'#e8741f':'#d13b3b';
+const ring=(p,c,s=74)=>{const r=s/2-6,l=2*Math.PI*r,q=Math.max(0,Math.min(100,p||0));return`<svg class="ring" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" role="img" aria-label="${fmt(p)}%"><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="#e8ecf1" stroke-width="8"/><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="${q?'round':'butt'}" stroke-dasharray="${l*q/100} ${l}" transform="rotate(-90 ${s/2} ${s/2})"/><text x="50%" y="51%" dominant-baseline="middle" text-anchor="middle" style="font-size:${s/4.6}px;font-weight:700" fill="#18222d">${Math.round(p||0)}%</text></svg>`};
+/* indicadores de una campaña con los filtros actuales */
+function campKpi(C,k,rr){const {cols,rv,results}=C,bn=results[k].B.name,cf=execCfg(bn);const rs=rr.filter(r=>r.per[k]);
+  const fc=cols.filter(c=>c.k===k&&!c.hidden&&c.kind==='field'),sino=fc.filter(c=>c.c.type==='sino'),pick=cf.bars&&cf.bars.length?sino.filter(c=>cf.bars.includes(c.key)):sino,ruled=fc.filter(c=>c.c.rules.length);
+  let si=0,ok=0,fail=0,lf=0;rs.forEach(r=>{pick.forEach(c=>{if(rv(r,c).raw===1)si++});let f=false;ruled.forEach(c=>{const s=rv(r,c).cell.status;if(s==='ok')ok++;else if(s==='fail'){fail++;f=true}});if(f)lf++});
+  return{n:rs.length,enc:rs.filter(r=>r.per[k].nrec>0).length,si,den:pick.length*rs.length,pick:pick.length,ruled:ruled.length,ok,fail,lf}}
+function kpiBar(C){const {results,rows}=C;const pc=(a,b)=>b?100*a/b:0;
+  if(results.length>1)return`<div class="kpis">${results.map((x,k)=>{if(x.empty)return`<div class="kp"><b class="kt">${esc(bname(x.B.name))}</b><span>sin encuestas en el periodo</span></div>`;const q=campKpi(C,k,rows),p=q.ruled&&q.ok+q.fail?pc(q.ok,q.ok+q.fail):pc(q.si,q.den);return`<div class="kp"><b class="kt">${esc(bname(x.B.name))}</b><span>${fmt(q.enc)}/${fmt(q.n)} con encuesta</span>${q.ruled||q.pick?`<span><b class="sm" style="color:${semC(p)}">${fmt(p)}%</b> ${q.ruled&&q.ok+q.fail?'cumple las reglas':'respuestas SI'}</span>`:''}</div>`}).join('')}</div>`;
+  if(!results.length||results[0].empty||!rows.length)return'';const q=campKpi(C,0,rows),cob=pc(q.enc,q.n),tb=(p,c)=>`<i class="kb"><u style="width:${p}%;background:${c}"></u></i>`;
+  return`<div class="kpis"><div class="kp"><b>${fmt(q.n)}</b><span>locales</span></div><div class="kp"><b>${fmt(cob)}%</b><span>con encuesta · ${fmt(q.enc)} de ${fmt(q.n)}</span>${tb(cob,'var(--acc)')}</div>${q.ruled&&q.ok+q.fail?`<div class="kp"><b>${fmt(pc(q.ok,q.ok+q.fail))}%</b><span>cumple las reglas · ${fmt(q.ok)} de ${fmt(q.ok+q.fail)}</span>${tb(pc(q.ok,q.ok+q.fail),semC(pc(q.ok,q.ok+q.fail)))}</div><div class="kp ${q.lf?'warn':''}"><b>${fmt(q.lf)}</b><span>locales con algún incumplimiento</span></div>`:q.pick?`<div class="kp"><b>${fmt(pc(q.si,q.den))}%</b><span>respuestas SI · ${fmt(q.si)} de ${fmt(q.den)}</span>${tb(pc(q.si,q.den),'var(--acc)')}</div>`:''}</div>`}
+/* ajusta las tablas anchas al ancho de la hoja */
+function fitPrint(){const W=1440,ts=[];document.querySelectorAll('.xwrap .xpage').forEach(g=>{const d=g.style.display,w=g.style.width;g.style.display='block';g.style.width=W+'px';g.querySelectorAll('table').forEach(t=>{t.style.zoom='';const n=t.scrollWidth;if(n>W){t.style.zoom=Math.max(.45,W/n-.01);ts.push(t)}});g.style.display=d;g.style.width=w});return()=>ts.forEach(t=>t.style.zoom='')}
 function execView(C){
-  const {R,results,rows,cols,rv,multi,U0,CMP,prevLabel}=C;
+  const {R,results,rows,cols,rv,multi,U0,CMP,prevLabel,plabel}=C;
   const pv=rr=>CMP?rr.map(r=>U0.get(r.pid)).filter(Boolean):[];
   const dlt=(a,b,pp)=>CMP&&!(b!=null&&Math.abs(a-b)<0.005)?`<small class="cmp">ant. ${b==null?'–':fmt(b)+(pp?'%':'')}${b==null?'':cmpTrend(a-b,pp)}</small>`:'';
   const P=[['res','Por regional'],['cad','Detalle'],['evi','Evidencias']];S.exg=[];
   R.xp=R.xp||'res';
-  const bar=(lbl,a,b,col,a0)=>{const p=b?100*a/b:0,p0=b?100*a0/b:0;return`<div class="xbar"><div class="xl"><span>${esc(lbl)}${CMP?dlt(p,p0,true):''}</span><b>${fmt(a)}/${fmt(b)}</b></div><div class="xt"><i style="width:${Math.min(100,p)}%;background:${col}"></i></div><div class="xp">${fmt(p)}%</div></div>`};
+  const bar=(lbl,a,b,col,a0)=>{const p=b?100*a/b:0,p0=b?100*a0/b:0;return`<div class="xbar"><div class="xl"><span>${esc(lbl)}${CMP?dlt(p,p0,true):''}</span><b>${fmt(a)}/${fmt(b)}</b></div><div class="xt"><i style="width:${Math.min(100,p)}%;background:${col}"></i></div><div class="xp"><span class="xdot" style="background:${semC(p)}"></span>${fmt(p)}%</div></div>`};
   const tile=(l,v,sub)=>`<div class="xtile"><b>${v}</b><span>${esc(l)}</span>${sub||''}</div>`;
   const pg={res:'',cad:'',evi:''};
   results.forEach((x,k)=>{
@@ -1270,32 +1323,37 @@ function execView(C){
     const pickB=cf.bars&&cf.bars.length?sino.filter(c=>cf.bars.includes(c.key)):sino,pickT=cf.tiles&&cf.tiles.length?nums.filter(c=>cf.tiles.includes(c.key)):nums;
     const sum=(rr,c)=>rr.reduce((a,r)=>{const v=rv(r,c).num;return a+(v==null?0:v)},0);
     const si=(rr,c)=>rr.filter(r=>rv(r,c).raw===1).length;
-    const block=rr=>{
+    const block=(rr,ttl)=>{
       let t='';
       const pp=pv(rr);pickB.forEach(c=>t+=bar(c.label,si(rr,c),rr.length,col,si(pp,c)));
       const tot=pickB.reduce((a,c)=>a+si(rr,c),0),den=pickB.length*rr.length,pc=den?100*tot/den:0,tot0=pickB.reduce((a,c)=>a+si(pp,c),0),pc0=den?100*tot0/den:0;
-      const big=pickB.length?`<div class="xbig" style="border-color:${col}"><b style="color:${col}">${fmt(pc)}%</b><span>Cumplimiento de implementación<br><small>${fmt(tot)} de ${fmt(den)} verificaciones</small>${CMP?'<br>'+dlt(pc,pc0,true):''}</span></div>`:'';
-      const tl=pickT.length?`<div class="xtiles">${pickT.map(c=>tile(c.label,fmt(sum(rr,c)),CMP?dlt(sum(rr,c),sum(pp,c),false):'')).join('')}${tile('PDV con encuesta',fmt(rr.filter(r=>r.per[k].nrec>0).length)+'/'+fmt(rr.length))}</div>`:`<div class="xtiles">${tile('PDV con encuesta',fmt(rr.filter(r=>r.per[k].nrec>0).length)+'/'+fmt(rr.length))}</div>`;
-      return t+big+tl};
+      const head=`<div class="xph">${pickB.length?ring(pc,col,ttl==='Total nacional'?74:60):''}<div><b>${esc(ttl)}</b><small>${fmt(rr.length)} locales · ${fmt(rr.filter(r=>r.per[k].nrec>0).length)} con encuesta${pickB.length?'<br>'+fmt(tot)+' de '+fmt(den)+' verificaciones cumplidas':''}</small>${CMP&&pickB.length?dlt(pc,pc0,true):''}</div></div>`;
+      const tl=pickT.length?`<div class="xtiles">${pickT.map(c=>tile(c.label,fmt(sum(rr,c)),CMP?dlt(sum(rr,c),sum(pp,c),false):'')).join('')}</div>`:'';
+      return head+t+tl};
     const regs=[...new Set(rs.map(r=>r.reg||'Sin regional'))].sort();
-    pg.res+=`<div class="xsec"><div class="xhd" style="background:${col}"><b>${esc(bname(bn))}</b><span>${fmt(rs.length)} PDV aplicables</span><small>Seguimiento de implementación · por regional y total nacional</small></div>
-      <div class="xst" style="color:${col}">Resultado por regional</div><div class="xreg">${regs.map(g=>{const rr=rs.filter(r=>(r.reg||'Sin regional')===g);return`<div class="xpan"><div class="xph" style="border-color:${col}">${esc(g)} <small>${fmt(rr.length)} PDV</small></div>${block(rr)}</div>`}).join('')}</div>
-      <div class="xst" style="color:${col}">Total nacional</div><div class="xpan">${block(rs)}</div></div>`;
+    const foc=(()=>{if(!pickB.length||!rs.length)return'';const it=pickB.map(c=>[c.label,100*si(rs,c)/rs.length]).sort((a,b)=>a[1]-b[1]);
+      const g=new Map();rs.forEach(r=>{const c=r.cad||'(sin cadena)';if(!g.has(c))g.set(c,[]);g.get(c).push(r)});const ch=[...g].map(([c,q])=>[c+' ('+q.length+')',100*pickB.reduce((a,x)=>a+si(q,x),0)/(pickB.length*q.length)]).sort((a,b)=>a[1]-b[1]);
+      const li=(t,a)=>a.length>1?`<div><b>${t}</b>${a.slice(0,3).map(([l,p])=>`<span>${esc(l)}<em><span class="xdot" style="background:${semC(p)}"></span>${fmt(p)}%</em></span>`).join('')}</div>`:'';const x=li('Lo más bajo',it)+li('Cadenas más bajas',ch);return x?`<div class="xfoc">${x}</div>`:''})();
+    const hd=t=>`<div class="xhd" style="background:${col}"><b>${esc(bname(bn))}</b><span>${esc(plabel)}</span><small>${t}</small></div>`;
+    pg.res+=`<div class="xsec">${hd('Seguimiento de implementación · '+fmt(rs.length)+' locales')}${foc}
+      <div class="xst">Resultado por regional</div><div class="xreg">${regs.map(g=>{const rr=rs.filter(r=>(r.reg||'Sin regional')===g);return`<div class="xpan">${block(rr,g)}</div>`}).join('')}</div>
+      <div class="xst">Total nacional</div><div class="xpan" style="border-top:3px solid ${col}">${block(rs,'Total nacional')}</div></div>`;
     // por cadena
     const hc=pickB.concat(pickT),byL=R.xg==='loc';
     const mk=(rr,c)=>S.role==='admin'&&rr.length===1&&(()=>{const q=rv(rr[0],c).cell;return q&&q.man})()?' style="background:#fff1a8"':'';
-    const cell=(rr,c)=>{const pp=pv(rr);if(pickB.includes(c)){const a=si(rr,c),p=rr.length?100*a/rr.length:0,a0=si(pp,c),p0=rr.length?100*a0/rr.length:0;return`<td class="num"${mk(rr,c)}><span class="xdot" style="background:${p>=80?'#2f9e5b':p>=50?'#e0a800':p>=20?'#e8741f':'#d13b3b'}"></span>${fmt(a)} · ${fmt(p)}%${CMP?dlt(p,p0,true):''}</td>`}return`<td class="num"${mk(rr,c)}>${fmt(sum(rr,c))}${CMP?dlt(sum(rr,c),sum(pp,c),false):''}</td>`};
+    const cell=(rr,c)=>{const pp=pv(rr);if(pickB.includes(c)){const a=si(rr,c),p=rr.length?100*a/rr.length:0,a0=si(pp,c),p0=rr.length?100*a0/rr.length:0;return`<td class="num"${mk(rr,c)}><span class="xdot" style="background:${semC(p)}"></span>${fmt(a)} · ${fmt(p)}%${CMP?dlt(p,p0,true):''}</td>`}return`<td class="num"${mk(rr,c)}>${fmt(sum(rr,c))}${CMP?dlt(sum(rr,c),sum(pp,c),false):''}</td>`};
     const trow=(lbl,rr,cls,ei,kd)=>`<tr class="${cls||''}${ei!=null?' xed':''}"${ei!=null?` data-${kd||'exr'}="${ei}" title="${kd==='exg'?'Clic para cambiar un dato en varios locales de esta cadena':'Clic para registrar un valor manual'} (solo resumen gerencial)"`:''}><td>${esc(lbl)}</td><td class="num">${fmt(rr.length)}</td><td class="num">${fmt(rr.filter(r=>r.per[k].nrec>0).length)}</td>${hc.map(c=>cell(rr,c)).join('')}</tr>`;
     const grp=(rr,g)=>byL?rr.slice().sort((a,b)=>(a.cad||'').localeCompare(b.cad||'')||a.name.localeCompare(b.name)).map(r=>trow(r.name+(r.cad?' · '+r.cad:''),[r],'',canEdit()?S.edits.push({r,k,uid:null})-1:null)).join(''):[...new Set(rr.map(r=>r.cad||'(sin cadena)'))].sort().map(g2=>{const q=rr.filter(r=>(r.cad||'(sin cadena)')===g2);return trow(g2,q,'',canEdit()?S.exg.push({k,rr:q,cad:g2,reg:g})-1:null,'exg')}).join('');
-    pg.cad+=`<div class="xsec"><div class="xhd" style="background:${col}"><b>${esc(bname(bn))}</b><span>Resultado por regional · ${byL?'detalle por local':'detalle por cadena'}</span></div><div class="scroll"><table class="xtb"><thead><tr><th>${byL?'Local':'Cadena'}</th><th class="num">PDV</th><th class="num">Con encuesta</th>${hc.map(c=>`<th class="num">${esc(String(c.label).slice(0,28))}</th>`).join('')}</tr></thead><tbody>${
+    pg.cad+=`<div class="xsec">${hd('Resultado por regional · '+(byL?'detalle por local':'detalle por cadena'))}<div class="scroll"><table class="xtb"><thead><tr><th>${byL?'Local':'Cadena'}</th><th class="num">PDV</th><th class="num">Con encuesta</th>${hc.map(c=>`<th class="num">${esc(String(c.label).slice(0,28))}</th>`).join('')}</tr></thead><tbody>${
       regs.map(g=>{const rr=rs.filter(r=>(r.reg||'Sin regional')===g);return`<tr class="xreg1"><td colspan="${3+hc.length}">${esc(g)}</td></tr>`+grp(rr,g)+trow('Subtotal '+g,rr,'xsub')}).join('')}${trow('TOTAL NACIONAL',rs,'xtot')}</tbody></table></div>
-      <div class="small mut" style="margin-top:6px"><span class="xdot" style="background:#2f9e5b"></span>≥80% <span class="xdot" style="background:#e0a800"></span>50–79% <span class="xdot" style="background:#e8741f"></span>20–49% <span class="xdot" style="background:#d13b3b"></span>&lt;20%</div></div>`;
+      <div class="small mut" style="margin-top:6px"><span class="xdot" style="background:#2f9e5b"></span>≥80% <span class="xdot" style="background:#d99a00"></span>50–79% <span class="xdot" style="background:#e8741f"></span>20–49% <span class="xdot" style="background:#d13b3b"></span>&lt;20%</div></div>`;
     // evidencias
-    const ph=[];rs.forEach(r=>{const p=r.per[k];const seen=new Set();p.cells.forEach(c=>{if(c.info)c.info.photos.forEach(q=>{if(!seen.has(q.url)&&ph.length<60){seen.add(q.url);ph.push({r,q})}})})});
-    pg.evi+=`<div class="xsec"><div class="xhd" style="background:${col}"><b>${esc(bname(bn))}</b><span>Evidencias fotográficas</span></div>${ph.length?`<div class="xph2">${ph.map(({r,q})=>`<a class="xfoto" href="${esc(q.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(q.url)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'xno',textContent:'📷 Ver foto'}))"><span>${esc(r.name)}<small>${esc(q.label)}</small></span></a>`).join('')}</div>`:'<p class="mut">No hay fotos vinculadas en este periodo.</p>'}</div>`;
+    const ev=rs.map(r=>{const seen=new Set(),p=[];r.per[k].cells.forEach(c=>{if(c.info)c.info.photos.forEach(q=>{if(!seen.has(q.url)){seen.add(q.url);p.push(q)}})});return{r,p}}).filter(x=>x.p.length).sort((a,b)=>(a.r.reg||'').localeCompare(b.r.reg||'')||(a.r.cad||'').localeCompare(b.r.cad||'')||a.r.name.localeCompare(b.r.name));
+    pg.evi+=`<div class="xsec">${hd('Evidencias fotográficas · '+fmt(ev.length)+' locales con foto')}${ev.length?`<div class="xevs">${ev.map(({r,p})=>`<div class="xev"><b>${esc(r.name)}</b><small>${esc([r.cad,r.reg].filter(Boolean).join(' · '))}</small><div>${p.map((q,i)=>`<a href="${esc(q.url)}" target="_blank" rel="noopener" title="${esc(q.label)} · ${dstr(q.ts)}">Foto ${i+1}</a>`).join('')}</div></div>`).join('')}</div>`:'<p class="mut">No hay fotos vinculadas en este periodo. Se vinculan en Campañas → Avanzado.</p>'}</div>`;
   });
   const adm=S.role==='admin';
-  return`<div class="card xwrap">${CMP?`<div class="small no-print" style="margin-bottom:6px"><span class="pill p-ok">Comparando con el periodo anterior: ${esc(prevLabel)}</span></div>`:''}<div class="row xnav no-print">${P.map(([k,l],i)=>`<button class="b ${R.xp===k?'on':''}" data-xp="${k}">Pág ${i+1} · ${l}</button>`).join('')}<span style="margin-left:auto"></span>${R.xp==='cad'?`<span class="seg"><button data-xg="cad" class="${R.xg==='loc'?'':'on'}">Por cadena</button><button data-xg="loc" class="${R.xg==='loc'?'on':''}">Por local</button></span>`:''}${adm?'<button class="b" id="xCfg">⚙ Configurar resumen</button>':''}<button class="b" id="xPrint">🖨 Imprimir / Guardar PDF</button></div>
+  if(results.filter(x=>!x.empty).length>1)pg.res=`<div class="xsec xsum"><div class="xst">Resumen de campañas · ${esc(plabel)}</div><div class="scroll"><table class="xtb"><thead><tr><th>Campaña</th><th class="num">Locales</th><th class="num">Con encuesta</th><th class="num">Cumplimiento</th></tr></thead><tbody>${results.map((x,k)=>{if(x.empty)return'';const q=campKpi(C,k,rows),p=q.den?100*q.si/q.den:null;return`<tr><td><span class="xdot" style="background:${XPAL[k%XPAL.length]}"></span><b>${esc(bname(x.B.name))}</b></td><td class="num">${fmt(q.n)}</td><td class="num">${fmt(q.enc)} · ${q.n?Math.round(100*q.enc/q.n):0}%</td><td class="num">${p==null?'–':`<span class="xdot" style="background:${semC(p)}"></span><b>${fmt(p)}%</b>`}</td></tr>`}).join('')}</tbody></table></div></div>`+pg.res;
+  return`<div class="card xwrap">${CMP?`<div class="small no-print" style="margin-bottom:6px"><span class="pill p-ok">Comparando con el periodo anterior: ${esc(prevLabel)}</span></div>`:''}<div class="row xnav no-print">${P.map(([k,l],i)=>`<button class="b ${R.xp===k?'on':''}" data-xp="${k}">${l}</button>`).join('')}<span style="margin-left:auto"></span>${R.xp==='cad'?`<span class="seg"><button data-xg="cad" class="${R.xg==='loc'?'':'on'}">Por cadena</button><button data-xg="loc" class="${R.xg==='loc'?'on':''}">Por local</button></span>`:''}${adm?'<button class="b" id="xCfg">Configurar resumen</button>':''}<button class="b" id="xPrint">Imprimir o guardar PDF</button></div>
   ${P.map(([k])=>`<div class="xpage ${R.xp===k?'on':''}" data-pg="${k}">${pg[k]}</div>`).join('')}</div>`}
 function execBind(C){
   const {R,results,cols}=C;
@@ -1303,7 +1361,7 @@ function execBind(C){
   document.querySelectorAll('[data-xg]').forEach(b=>b.onclick=()=>{R.xg=b.dataset.xg;C.re()});
   document.querySelectorAll('[data-exg]').forEach(tr=>tr.onclick=()=>grpDialog(+tr.dataset.exg));
   document.querySelectorAll('[data-exr]').forEach(tr=>tr.onclick=()=>manualDialog(+tr.dataset.exr));
-  const pr=$('#xPrint');if(pr)pr.onclick=()=>{document.body.classList.add('xprn');setTimeout(()=>{window.print();document.body.classList.remove('xprn')},50)};
+  const pr=$('#xPrint');if(pr)pr.onclick=()=>{document.body.classList.add('xprn');const un=fitPrint();setTimeout(()=>{window.print();document.body.classList.remove('xprn');un()},50)};
   const cf=$('#xCfg');if(cf)cf.onclick=()=>{
     $('#dlgT').textContent='Configurar resumen gerencial';
     const parts=results.filter(x=>!x.empty).map(x=>{const bn=x.B.name,k=results.indexOf(x),c0=execCfg(bn);
@@ -1322,43 +1380,6 @@ function execBind(C){
 
 /* ---------- selección múltiple de cadenas y alcance por campaña ---------- */
 function scCads(){const a=new Set();S.master.forEach(m=>{if(m.cad)a.add(m.cad)});(S.rut&&S.rut.rows||[]).forEach(r=>{const c=rutCad(r);if(c)a.add(c)});return[...a].sort()}
-function scBind(bnames,redo){
-  const apply=()=>{saveCfg();indexBases();redo()};
-  document.querySelectorAll('[data-scx]').forEach(b=>b.onclick=()=>{delete S.cfg.scope[bnames[+b.dataset.scx]];apply()});
-  document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{
-    const n=bnames[+b.dataset.sc];const sc=(S.cfg.scope||{})[n]||{};let sel=new Set(sc.cads||[]);const all=scCads();
-    $('#dlgT').textContent='Alcance · '+bname(n);
-    const draw=q=>{$('#spL').innerHTML=all.filter(c=>norm(c).includes(norm(q||''))).map(c=>`<label style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input type="checkbox" value="${esc(c)}" ${sel.has(c)?'checked':''}>${esc(c)}</label>`).join('');
-      $('#spL').querySelectorAll('input').forEach(i=>i.onchange=()=>{i.checked?sel.add(i.value):sel.delete(i.value)})};
-    $('#dlgB').innerHTML=`<b>Cadenas que aplican</b><div class="row"><label>Buscar<input type="text" id="spQ"></label><button class="lnk" id="spNone">Ninguna</button></div><div id="spL" style="max-height:30vh;overflow:auto;display:grid;gap:4px;margin:6px 0"></div>
-      <b>Listado de locales que aplican</b><p class="small mut" style="margin:2px 0">Códigos separados por línea, coma o espacio (se suman a las cadenas elegidas).</p><textarea id="spP" rows="5" style="width:100%">${esc((sc.pids||[]).join('\n'))}</textarea>`;
-    $('#dlgF').innerHTML='<button class="b" onclick="dlg.close()">Cancelar</button><button class="b pri" id="spOk">Guardar</button>';
-    draw('');$('#spQ').oninput=e=>draw(e.target.value);$('#spNone').onclick=()=>{sel.clear();draw($('#spQ').value)};
-    $('#spOk').onclick=()=>{const pids=[...new Set($('#spP').value.split(/[\s,;]+/).filter(isCode))];S.cfg.scope=S.cfg.scope||{};
-      if(sel.size||pids.length)S.cfg.scope[n]={cads:[...sel],pids};else delete S.cfg.scope[n];dlg.close();apply()};
-    dlg.showModal()});
-  $('#scTpl').onclick=()=>{const wb=XLSX.utils.book_new();const ex=bnames[0]||'';
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Campaña','Cadena','Código local'],[ex,'TIA',''],[ex,'',11935425]]),'Alcance');
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Campañas disponibles'],...bnames.map(n=>[n])]),'Campañas disponibles');
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Cadenas disponibles'],...scCads().map(c=>[c])]),'Cadenas disponibles');
-    XLSX.writeFile(wb,'plantilla_alcance_campanas.xlsx')};
-  $('#scFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const msg=$('#scMsg');
-    try{const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const sn=wb.SheetNames.find(n=>/^alcance$/i.test(n.trim()))||wb.SheetNames[0];
-      const rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:''});
-      const h=rows[0].map(norm);const ib=h.findIndex(x=>/^(campana|base)/.test(x)),ic=h.findIndex(x=>/^cadena/.test(x)),ip=h.findIndex(x=>/^(codigo|cod|pdv)/.test(x));
-      if(ib<0||(ic<0&&ip<0))throw new Error('faltan columnas Campaña y Cadena / Código local');
-      const byN=new Map();bnames.forEach(n=>{byN.set(norm(n),n);if(S.cfg.alias&&S.cfg.alias[n])byN.set(norm(S.cfg.alias[n]),n)});
-      const known=new Map(scCads().map(c=>[norm(c),c]));const nw={};const bad=new Set();
-      rows.slice(1).forEach(r=>{const cp=String(r[ib]).trim();if(!cp)return;const B=byN.get(norm(cp));if(!B){bad.add(cp);return}
-        const o=nw[B]=nw[B]||{cads:new Set(),pids:new Set()};
-        const c=ic>=0?String(r[ic]).trim():'';if(c)o.cads.add(known.get(norm(c))||c);
-        const p=ip>=0?String(r[ip]).trim():'';if(isCode(p))o.pids.add(p)});
-      S.cfg.scope=S.cfg.scope||{};Object.entries(nw).forEach(([B,o])=>{if(o.cads.size||o.pids.size)S.cfg.scope[B]={cads:[...o.cads],pids:[...o.pids]}});
-      saveCfg();indexBases();redo();
-      $('#scMsg').innerHTML='<span style="color:var(--ok)">Alcance cargado para '+Object.keys(nw).length+' campaña(s).</span>'+(bad.size?' <span class="pill p-warn">No reconocidas: '+[...bad].map(esc).join(', ')+'</span>':'')}
-    catch(x){msg.innerHTML='<span style="color:var(--bad)">No pude leer el archivo: '+esc(x.message)+'</span>'}}}
-
-/* ---------- cambio manual a varios locales de una cadena (resumen gerencial) ---------- */
 function grpDialog(gi){
   const g=S.exg[gi];if(!g||!canEdit())return;const res=S.edRes[g.k];if(!res)return;const B=res.B;
   const cols=S.edCols.filter(c=>c.k===g.k&&c.kind==='field'&&!c.hidden&&/^(sino|numero)$/.test(c.c.type));
@@ -1477,6 +1498,183 @@ function viewsDialog(GM){
     $('#dlgB').querySelectorAll('[data-vd]').forEach(b=>b.onclick=()=>{const vs=loadViews();vs.splice(+b.dataset.vd,1);localStorage.setItem(VW_KEY,JSON.stringify(vs));draw()})};
   $('#dlgT').textContent='Vistas guardadas';$('#dlgF').innerHTML='<button class="b" onclick="dlg.close()">Cerrar</button>';draw();dlg.showModal()}
 
+/* ---------- cargar datos: elegir → revisar → publicar ---------- */
+function capturePub(){if(S.local)return;S.pub=new Map();S.sheets.filter(s=>s.kind==='base').forEach(s=>S.pub.set(s.name,{hdr:s.rows[0]||[],ids:new Set(s.rows.slice(1).map(sid).filter(Boolean))}))}
+function reviewBases(){const pub=S.pub||new Map();
+  return S.sheets.filter(s=>s.kind==='base').map(s=>{const p=pub.get(s.name),seen=new Set();let nw=0,rep=0;
+    s.rows.slice(1).forEach(r=>{const id=sid(r);if(!id){nw++;return}if(seen.has(id))return;seen.add(id);if(p&&p.ids.has(id))rep++;else nw++});
+    const k=h=>new Map((h||[]).filter(x=>x!=null&&String(x).trim()).map(x=>[norm(x),String(x)]));const a=k(s.rows[0]),b=p?k(p.hdr):null;
+    return{name:s.name,nw,rep,isNew:!p,add:b?[...a].filter(([x])=>!b.has(x)).map(x=>x[1]):[],miss:b?[...b].filter(([x])=>!a.has(x)).map(x=>x[1]):[],B:S.bases[s.name]}})}
+function renderRev(){
+  const el=$('#t1rev');if(!el)return;const st=S.local?2:1;
+  const steps=`<ol class="steps">${['Elige el Excel','Revisa qué cambia','Publica para todos'].map((t,i)=>`<li class="${i+1<st?'done':i+1===st?'on':''}"><b>${i+1}</b>${t}</li>`).join('')}</ol>`;
+  $('#t1steps').innerHTML=steps;
+  const done=S.pubMsg?`<div class="okmsg">${S.pubMsg}</div>`:'';
+  if(!S.local){el.innerHTML=done;return}
+  const rv=reviewBases(),nw=rv.reduce((a,x)=>a+x.nw,0),gone=[...(S.pub||new Map()).keys()].filter(n=>!rv.some(x=>x.name===n));
+  if(!rv.length){el.innerHTML=`<div class="card empty"><b>Este Excel no tiene campañas</b>No encontré hojas cuya primera columna sea “ID de la encuesta”. Revisa que sea la exportación de encuestas.<br><button class="b" id="rvBack">Volver a lo publicado</button></div>`}
+  else el.innerHTML=`${done}<div class="card"><div class="rowhd"><div><h2>Revisa antes de publicar</h2><div class="small mut">${esc(S.file)} · los reportes muestran por ahora solo este Excel. Nadie más lo ve hasta que publiques.</div></div><span class="big-n">${fmt(nw)}<small>encuestas nuevas</small></span></div>
+    <div class="scroll" style="max-height:44vh"><table><tr><th>Campaña</th><th class="num">Nuevas</th><th class="num">Ya publicadas</th><th>Última encuesta</th><th>Encabezados</th></tr>${rv.sort((a,b)=>b.nw-a.nw).map(x=>`<tr><td><b>${esc(bname(x.name))}</b>${x.isNew?' <span class="pill p-ok">campaña nueva</span>':''}${isOn(x.name)?'':' <span class="pill p-na">desactivada</span>'}</td><td class="num">${x.nw?`<b style="color:var(--ok)">+${fmt(x.nw)}</b>`:'<span class="mut">0</span>'}</td><td class="num mut">${fmt(x.rep)}</td><td>${x.B&&x.B.tsMax?dstr(x.B.tsMax):'–'}</td><td class="small">${x.add.length?`<span class="pill p-warn" title="${esc(x.add.join('\n'))}">${x.add.length} nuevo${x.add.length>1?'s':''}</span> `:''}${x.miss.length?`<span class="pill p-bad" title="${esc(x.miss.join('\n'))}">${x.miss.length} ya no viene${x.miss.length>1?'n':''}</span>`:''}${x.add.length||x.miss.length?` <button class="lnk" data-gocamp="${esc(x.name)}" data-step="av">revisar</button>`:x.isNew?`<button class="lnk" data-gocamp="${esc(x.name)}" data-step="ver">configurar</button>`:'<span class="mut">sin cambios</span>'}</td></tr>`).join('')}</table></div>
+    ${gone.length?`<div class="small mut" style="margin-top:8px">No vienen en este Excel: ${gone.map(n=>esc(bname(n))).join(', ')}. Con “Solo agregar” se conservan.</div>`:''}
+    <div class="opts"><label class="opt"><input type="radio" name="pubMode" value="append" checked><span><b>Solo agregar lo nuevo</b><small>Recomendado. Suma las encuestas nuevas y no repite ningún ID.</small></span></label><label class="opt"><input type="radio" name="pubMode" value="replace"><span><b>Reemplazar todo</b><small>Cambia lo publicado por este Excel.${gone.length?' Se quitarían '+gone.length+' campañas que no vienen.':''}</small></span></label></div>
+    <div class="row" style="margin:0"><button class="b pri lg" id="rvPub">Publicar para todos</button><button class="b" id="rvBack">Descartar y volver a lo publicado</button><span class="small" id="rvMsg"></span></div></div>`;
+  const msg=t=>{const m=$('#rvMsg');if(m)m.textContent=t};
+  const back=async()=>{S.loading=true;try{await loadFromSupa()}finally{S.loading=false}applyRole();renderAll()};
+  el.querySelectorAll('button').forEach(b=>{if(b.id==='rvBack')b.onclick=async()=>{b.disabled=true;msg('Cargando lo publicado…');S.pubMsg='';try{await back()}catch(e){msg('⚠ '+sbMsg(e));b.disabled=false}}});
+  if($('#rvPub'))$('#rvPub').onclick=async()=>{const mode=el.querySelector('[name=pubMode]:checked').value;
+    if(mode==='replace'&&!confirm('¿Reemplazar TODAS las campañas publicadas por este Excel?'+(gone.length?'\n\nSe quitarán: '+gone.map(bname).join(', '):'')))return;
+    el.querySelectorAll('button,input').forEach(b=>b.disabled=true);
+    try{const rep=await publishAll(mode,msg);msg('Recargando…');S.pubMsg=`<b>✔ Publicado ${esc(new Date().toLocaleString('es-EC'))}</b><details><summary>Ver detalle por campaña</summary>${rep.map(esc).join('<br>')}</details>`;await back()}
+    catch(e){msg('⚠ No se terminó de publicar: '+sbMsg(e)+'. Vuelve a intentarlo.');el.querySelectorAll('button,input').forEach(b=>b.disabled=false)}};
+}
+function goTab(t){const b=document.querySelector(`#nav button[data-t="${t}"]`);if(b)b.click()}
+function goCamp(n,step){S.sel.base=n;if(step)S.sel.step=step;goTab('t2');renderT2();window.scrollTo(0,0);const on=document.querySelector('#baseList .on');if(on)$('#baseList').scrollTop=on.offsetTop-60}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gocamp]');if(b)goCamp(b.dataset.gocamp,b.dataset.step)});
+
+/* ---------- centro de configuración por campaña ---------- */
+const STEPS=[['ver','1','Qué se muestra'],['quien','2','Quiénes participan y stock'],['reglas','3','Reglas'],['av','4','Avanzado']];
+const pl=(n,s)=>fmt(n)+' '+s+(n===1?'':/[aeiou]$/.test(s)?'s':'es');
+const uCads=n=>{const m=new Map();(((S.cfg.scope||{})[n]||{}).cads||[]).forEach(c=>{if(!m.has(norm(c)))m.set(norm(c),c)});return[...m.values()]};
+const TYL={sino:'SI / NO',numero:'Número',texto:'Texto',categoria:'Categoría',foto:'Foto',vacio:'Vacío'};
+const lastWin=B=>{const w=B.weeks[B.weeks.length-1];return w==null?null:{from:w,to:w+7*DAY-1}};
+const linksOf=n=>S.assign.map((a,i)=>({a,i})).filter(x=>x.a.link===n);
+function partTxt(n){const sc=(S.cfg.scope||{})[n]||{},nl=new Set(linksOf(n).flatMap(x=>x.a.rows.map(r=>r.pid))).size,uc=uCads(n),c=uc.length,p=(sc.pids||[]).length;
+  return[nl?pl(nl,'local')+' en lista':'',c?(c<3?uc.join(', '):c+' cadenas'):'',p?fmt(p)+' locales sueltos':''].filter(Boolean).join(' · ')||'todos los que respondan'}
+const ruleN=B=>showFields(B).filter(f=>fieldCfg(f).rules.length).length;
+function moveTo(B,id,to){const it=layoutItems(B).map(x=>x.id);const a=it.indexOf(id),b=it.indexOf(to);if(a<0||b<0||a===b)return;it.splice(b,0,it.splice(a,1)[0]);S.cfg.layout=S.cfg.layout||{};const L=S.cfg.layout[B.name]=S.cfg.layout[B.name]||{};L.order=it;saveCfg()}
+function hubLayout(B){
+  const fp=$('#fieldPane'),st=S.sel.step=S.sel.step||'ver';
+  const df=$('#dfCard'),main=[...fp.children].find(x=>x!==df),lay=$('#addCalcT2').closest('.card'),mis=fp.querySelector('[data-hi]')&&fp.querySelector('[data-hi]').closest('.card');
+  const alias=main.querySelector('.row'),info=main.querySelector('h2'),tbl=[...main.children].find(x=>x.classList.contains('scroll'));
+  const hd=document.createElement('div');hd.className='card hubhd';
+  hd.innerHTML=`<div class="rowhd"><div class="al"></div><div class="small mut" style="text-align:right">${fmt(B.recs.length)} encuestas · última ${dstr(B.tsMax)}<br><button class="lnk" id="hubSee">Ver en el reporte →</button></div></div><div class="htabs">${STEPS.map(([k,n,l])=>{const x=k==='ver'?pl(layoutItems(B).filter(i=>i.show).length,'columna'):k==='quien'?partTxt(B.name):k==='reglas'?(ruleN(B)?ruleN(B)+' con regla':'sin reglas'):(mis?'⚠ encabezados por revisar':((S.cfg.dfilt||{})[B.name]?'con filtro de datos':'tipos, fotos, filtros'));return`<button data-step1="${k}" class="${st===k?'on':''}"><b>${n} · ${l}</b><small>${esc(x)}</small></button>`}).join('')}</div>`;
+  hd.querySelector('.al').appendChild(alias);
+  const pane=document.createElement('div');fp.innerHTML='';fp.append(hd,pane);
+  if(st==='ver')pane.append(lay);
+  else if(st==='av'){if(mis)pane.append(mis);const c=document.createElement('div');c.className='card';c.innerHTML='<h2>Todas las columnas de la encuesta</h2><p class="small mut">Tipo de dato, fotos y notas vinculadas, y qué respuesta se toma cuando un local tiene varias encuestas.</p>';c.append(tbl);info.className='small mut';info.style.cssText='font-weight:400;margin:10px 0 0;font-size:12px';c.append(info);pane.append(df,c)}
+  else if(st==='reglas')rulesPane(B,pane);else whoPane(B,pane);
+  hd.querySelectorAll('[data-step1]').forEach(b=>b.onclick=()=>{S.sel.step=b.dataset.step1;renderT2()});
+  $('#hubSee').onclick=()=>{S.rep.bases=[B.name];goTab('t4')};
+  // arrastrar para ordenar
+  let drag=null;pane.querySelectorAll('tr[data-row]').forEach(tr=>{const h=tr.querySelector('.grip');if(!h)return;h.onmousedown=()=>tr.draggable=true;h.onmouseup=()=>tr.draggable=false;
+    tr.ondragstart=e=>{drag=tr.dataset.row;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',drag);tr.classList.add('drg')};tr.ondragend=()=>{tr.draggable=false;tr.classList.remove('drg');drag=null};
+    tr.ondragover=e=>{if(drag){e.preventDefault();tr.classList.add('dov')}};tr.ondragleave=()=>tr.classList.remove('dov');
+    tr.ondrop=e=>{e.preventDefault();if(drag&&drag!==tr.dataset.row){moveTo(B,drag,tr.dataset.row);renderT2()}}});
+}
+/* reglas en lenguaje simple */
+function ruleKind(c){const r=c.rules;if(!r.length)return'none';if(r.length>1)return'adv';const x=r[0],s=x.scope||{};if((s.cad&&s.cad.length)||s.reg||s.solo||(s.pdvs&&s.pdvs.trim()))return'adv';
+  if(x.op==='filled')return'filled';if(c.type==='sino')return x.op==='eq'?(x.v1==='NO'?'no':'si'):'adv';
+  if(x.op==='ge'&&!x.cap)return'ge';if(x.op==='le')return x.cap?'cap':'le';if(x.op==='between'&&!x.cap)return'between';return'adv'}
+function rulesPane(B,pane){
+  const win=lastWin(B),fl=showFields(B).filter(f=>/^(sino|numero)$/.test(fieldCfg(f).type));const res=compute(B,{win,univ:'auto',amb:'rep'});
+  const caps=[...new Set(linksOf(B.name).flatMap(x=>x.a.valCols.map(v=>v.label)))];S.sel.pend=S.sel.pend||{};
+  const free=fl.filter(f=>{const c=fieldCfg(f);return c.type==='sino'&&!c.rules.length});
+  let ok=0,bad=0;
+  const body=fl.map(f=>{const c=fieldCfg(f),j=res.fields.findIndex(z=>z.f.uid===f.uid);const cs=res.rows.map(r=>r.cells[j]);
+    const o=cs.filter(x=>x.status==='ok').length,n=cs.filter(x=>x.status==='fail').length,sd=cs.filter(x=>x.val==null).length;ok+=o;bad+=n;
+    const pend=S.sel.pend[f.uid],k=pend||ruleKind(c),r=c.rules[0]||{};
+    const opts=c.type==='sino'?[['none','Sin regla'],['si','Debe ser SI'],['no','Debe ser NO'],['filled','Debe tener respuesta']]:[['none','Sin regla'],['ge','Mínimo'],['le','Máximo'],['between','Entre dos valores']].concat(caps.length?[['cap','No mayor al stock asignado']]:[],[['filled','Debe tener dato']]);
+    if(k==='adv')opts.push(['adv','Reglas por cadena / local']);
+    const num=(a,p)=>`<input type="number" step="any" data-rv="${a}" value="${!pend&&r[a]!=null?esc(r[a]):''}" placeholder="${p}" style="width:92px" aria-label="${p}">`;
+    const st=c.rules.length?`<span class="stk3"><i style="width:${100*o/Math.max(1,cs.length)}%;background:#2f9e5b"></i><i style="width:${100*n/Math.max(1,cs.length)}%;background:#d13b3b"></i></span><small>${o} cumplen · ${n} no · ${cs.length-o-n} sin dato</small>`:c.type==='sino'?`<small class="mut">SI ${cs.filter(x=>x.val===1).length} · NO ${cs.filter(x=>x.val===0).length} · sin dato ${sd}</small>`:`<small class="mut">${cs.length-sd} con dato · ${sd} sin dato</small>`;
+    return`<tr data-ru1="${esc(f.uid)}"><td><b>${esc(c.label)}</b><span class="sub1">${TYL[c.type]}</span></td><td><div class="rl"><select data-rk aria-label="Regla de ${esc(c.label)}">${opts.map(([v,l])=>`<option value="${v}" ${v===k?'selected':''}>${l}</option>`).join('')}</select>${k==='ge'||k==='le'?num('v1','valor'):k==='between'?num('v1','mínimo')+'<span>y</span>'+num('v2','máximo'):k==='cap'&&caps.length>1?`<select data-rcap>${caps.map(x=>`<option ${r.cap===x?'selected':''}>${esc(x)}</option>`).join('')}</select>`:''}</div>${k==='adv'?`<div style="margin-top:4px">${c.rules.map(x=>`<span class="pill p-warn" style="margin-right:3px">${esc(ruleText(x,c.type))}</span>`).join('')}</div>`:''}</td><td><button class="lnk" data-radv>Distinta por cadena, regional o local…</button></td><td>${st}</td></tr>`}).join('');
+  pane.innerHTML=`<div class="card"><div class="rowhd"><div><h2>¿Qué se considera correcto?</h2><p class="small mut" style="margin:0">Elige la regla de cada columna. En el reporte, lo que cumple sale en verde ✓ y lo que no, en rojo ✕.</p></div>${ok+bad?`<span class="big-n">${fmt(100*ok/(ok+bad))}%<small>cumple · última semana</small></span>`:''}</div>
+   <div class="row">${free.length?`<button class="b pri" id="rlAll">Todas las SI/NO deben ser SI (${free.length})</button>`:''}${fl.some(f=>fieldCfg(f).rules.length)?'<button class="b" id="rlNone">Quitar todas las reglas</button>':''}</div>
+   ${fl.length?`<div class="scroll"><table class="rtb"><tr><th>Columna</th><th>Regla</th><th>Casos especiales</th><th>Resultado en la última semana</th></tr>${body}</table></div>`:'<div class="empty"><b>No hay columnas SI/NO o numéricas visibles</b>Activa las que necesites en “Qué se muestra”.</div>'}</div>`;
+  if($('#rlAll'))$('#rlAll').onclick=()=>{free.forEach(f=>setF(f.uid,{rules:[{op:'eq',v1:'SI',scope:{cad:[]}}]}));renderT2()};
+  if($('#rlNone'))$('#rlNone').onclick=()=>{if(confirm('¿Quitar todas las reglas de '+bname(B.name)+'?')){fl.forEach(f=>setF(f.uid,{rules:[]}));renderT2()}};
+  pane.querySelectorAll('[data-ru1]').forEach(tr=>{const u=tr.dataset.ru1;const put=r=>{delete S.sel.pend[u];setF(u,{rules:r?[Object.assign({scope:{cad:[]}},r)]:[]});renderT2()};
+    tr.querySelector('[data-rk]').onchange=e=>{const k=e.target.value;const c=fieldCfg(B.fields.find(x=>x.uid===u));
+      if(ruleKind(c)==='adv'&&k!=='adv'&&!confirm('Esta columna tiene reglas por cadena o local. ¿Reemplazarlas por una sola regla?')){renderT2();return}
+      if(k==='none')put(null);else if(k==='si'||k==='no')put({op:'eq',v1:k==='si'?'SI':'NO'});else if(k==='filled')put({op:'filled'});else if(k==='cap')put({op:'le',v1:null,cap:caps[0]});
+      else if(k!=='adv'){S.sel.pend[u]=k;renderT2();const i=[...document.querySelectorAll('[data-ru1]')].find(x=>x.dataset.ru1===u);const q=i&&i.querySelector('[data-rv]');if(q)q.focus()}};
+    tr.querySelectorAll('[data-rv]').forEach(i=>i.onchange=()=>{const g=a=>{const q=tr.querySelector(`[data-rv="${a}"]`);return q&&q.value!==''?+q.value:null};const k=tr.querySelector('[data-rk]').value,a=g('v1'),b=g('v2');
+      if(a==null||(k==='between'&&b==null))return;if(k==='between'&&b<a){alert('El máximo debe ser mayor o igual al mínimo');return}put(k==='between'?{op:k,v1:a,v2:b}:{op:k,v1:a})});
+    const cp=tr.querySelector('[data-rcap]');if(cp)cp.onchange=()=>put({op:'le',v1:null,cap:cp.value});
+    tr.querySelector('[data-radv]').onclick=()=>openRules(u)});
+}
+/* quiénes participan y stock */
+function setScope(n,p){S.cfg.scope=S.cfg.scope||{};const o=Object.assign({cads:[],pids:[]},S.cfg.scope[n],p);if(o.cads.length||o.pids.length)S.cfg.scope[n]=o;else delete S.cfg.scope[n]}
+function reCamp(){saveCfg();buildAssignments();indexBases();const t=document.querySelector('.tab.on');if(t&&t.id==='t3')renderT3();else renderT2()}
+function partStats(B){const win=lastWin(B),rs=compute(B,{win,univ:'auto',amb:'rep'}).rows,inn=new Set(rs.map(r=>r.pid));
+  const out=win?[...B.byPid].filter(([p,x])=>!inn.has(p)&&x.some(r=>r.ts>=win.from&&r.ts<=win.to)).map(x=>x[0]):[];return{win,rs,enc:rs.filter(r=>r.nrec>0),falta:rs.filter(r=>!r.nrec),out}}
+function whoPane(B,pane){
+  const n=B.name,sc=(S.cfg.scope||{})[n]||{},cads=uCads(n),pids=sc.pids||[],lk=linksOf(n),q=partStats(B);
+  const cc=new Map();for(const p of B.byPid.keys()){const c=(S.master.get(p)||{}).cad;if(c)cc.set(c,(cc.get(c)||0)+1)}
+  const cs=new Set(cads.map(norm)),sug=[...cc].filter(([c])=>!cs.has(norm(c))).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const list=new Set(lk.flatMap(x=>x.a.rows.map(r=>r.pid))),fuera=cads.length?[...list].filter(p=>!cs.has(norm((S.master.get(p)||{}).cad))&&!pids.includes(p)):[];
+  const nm=p=>{const m=S.master.get(p)||{};return esc((m.name||p)+(m.cad?' · '+m.cad:''))};
+  const det=(t,a,f)=>a.length?`<details class="det"><summary>${t}: <b>${fmt(a.length)}</b></summary><div>${a.slice(0,300).map(f).join('<br>')}${a.length>300?'<br>…':''}</div></details>`:'';
+  pane.innerHTML=`<div class="kpis"><div class="kp"><b>${fmt(q.rs.length)}</b><span>locales entran en el reporte</span></div><div class="kp"><b>${fmt(q.enc.length)}</b><span>con encuesta la última semana</span></div><div class="kp ${q.falta.length?'warn':''}"><b>${fmt(q.falta.length)}</b><span>sin encuesta la última semana</span></div></div>
+  <div class="card"><h2>¿Qué locales participan?</h2><p class="small mut">Si no eliges nada, entran todos los que respondan. Si pegas una lista, entran los de la lista, aunque no hayan respondido.</p>
+   <div class="who"><div><h3>Por cadena</h3><div class="tags">${cads.map((c,i)=>`<span class="tag on">${esc(c)}<button data-cdel="${i}" aria-label="Quitar ${esc(c)}">✕</button></span>`).join('')||'<span class="mut small">Todas las cadenas</span>'}</div>
+     <div class="row" style="margin-top:8px"><button class="b" id="whC">Elegir cadenas…</button>${cads.length?'<button class="lnk" id="whCx">Quitar todas</button>':''}</div>
+     ${sug.length?`<div class="small mut">Ya respondieron. Clic para agregar:</div><div class="tags">${sug.map(([c,k])=>`<button class="tag" data-cadd="${esc(c)}">＋ ${esc(c)} <small>${k}</small></button>`).join('')}</div>`:''}</div>
+    <div><h3>Por lista de locales, con o sin stock</h3>${lk.map(({a,i})=>`<div class="lst"><div><b>${esc(a.label)}</b><small>${fmt(a.rows.length)} locales${a.valCols.length?' · '+a.valCols.map(v=>esc(v.label.split(' ·')[0])+': '+fmt(a.rows.reduce((t,r)=>t+(r.vals&&r.vals[v.label]||0),0))).join(' · '):' · sin cantidades'}</small></div><button class="b" data-led="${i}">Editar</button><button class="lnk" data-ldel="${i}">Quitar</button></div>`).join('')||'<p class="mut small">Sin lista.</p>'}
+     ${pids.length?`<div class="lst"><div><b>Locales sueltos</b><small>${fmt(pids.length)} sumados a las cadenas elegidas</small></div><button class="b" id="whP">Editar</button><button class="lnk" id="whPx">Quitar</button></div>`:''}
+     <div class="row" style="margin-top:8px"><button class="b pri" id="whL">＋ Agregar lista o stock</button></div></div></div>
+   ${fuera.length?`<div class="msg" style="margin:10px 0 0">${fuera.length===1?'1 local de la lista no es de las cadenas elegidas y queda':fmt(fuera.length)+' locales de la lista no son de las cadenas elegidas y quedan'} fuera del reporte.</div>`:''}</div>
+  <div class="card"><h2>Revisión de la última semana${q.win?' <small>'+dstr(q.win.from)+' a '+dstr(q.win.to)+'</small>':''}</h2>${det('Les falta encuesta',q.falta,r=>nm(r.pid))}${det('Respondieron, pero no participan',q.out,nm)}${det('Locales de la lista que quedan fuera por la cadena',fuera,nm)}${!q.falta.length&&!q.out.length&&!fuera.length?'<p class="small mut" style="margin:0">Todo cuadra: no falta ningún local ni sobra ninguno.</p>':''}</div>`;
+  pane.querySelectorAll('[data-cdel]').forEach(b=>b.onclick=()=>{setScope(n,{cads:cads.filter((c,i)=>i!==+b.dataset.cdel)});reCamp()});
+  pane.querySelectorAll('[data-cadd]').forEach(b=>b.onclick=()=>{setScope(n,{cads:cads.concat(b.dataset.cadd)});reCamp()});
+  $('#whC').onclick=()=>{const all=scCads(),byN=new Map(all.map(c=>[norm(c),c]));cads.forEach(c=>{if(!byN.has(norm(c))){byN.set(norm(c),c);all.push(c)}});
+    multiPick('Cadenas que participan · '+bname(n),all.map(c=>({v:c,label:c,n:cc.get(c)||0})),cads.map(c=>byN.get(norm(c))),v=>{setScope(n,{cads:v});reCamp()})};
+  if($('#whCx'))$('#whCx').onclick=()=>{setScope(n,{cads:[]});reCamp()};
+  if($('#whPx'))$('#whPx').onclick=()=>{setScope(n,{pids:[]});reCamp()};
+  if($('#whP'))$('#whP').onclick=()=>listDialog(n,pids);
+  $('#whL').onclick=()=>listDialog(n);
+  pane.querySelectorAll('[data-led]').forEach(b=>b.onclick=()=>editAssign(+b.dataset.led));
+  pane.querySelectorAll('[data-ldel]').forEach(b=>b.onclick=()=>{if(confirm('¿Quitar la lista “'+S.assign[+b.dataset.ldel].label+'”?')){const id=S.assign[+b.dataset.ldel].id;S.cfg.assign=S.cfg.assign.filter(a=>a.id!==id);reCamp()}});
+}
+const parseList=t=>{const m=new Map();let bad=0;t.split(/\n/).forEach((l,k)=>{if(!l.trim()||(k===0&&!/\d/.test(l)))return;const p=l.trim().split(/[\t;\s]+|,(?=\s|\d{6,9}\b)/).filter(Boolean);const i=p.findIndex(isCode);if(i<0){bad++;return}
+  let any=false;p.forEach((x,j)=>{if(isCode(x)){const nx=p[j+1];const v=nx!=null&&!isCode(nx)?parseFloat(nx.replace(',','.')):NaN;m.set(x,isNaN(v)?null:v);any=true}});if(!any)bad++});return{m,bad}};
+function listDialog(n,pids){
+  $('#dlgT').textContent=(pids?'Locales sueltos · ':'Agregar locales o stock · ')+bname(n);
+  $('#dlgB').innerHTML=`<p class="small mut" style="margin-top:0">Copia las columnas desde Excel y pégalas: <b>código</b>${pids?'':' y, si quieres, <b>cantidad</b>'}. También puedes subir el archivo.</p>
+   ${pids?'':`<div class="row"><label style="flex:1">Nombre de la lista<input type="text" id="ldN" value="${esc('Locales · '+bname(n))}"></label><label>La cantidad significa<input type="text" id="ldC" value="Stock" style="width:150px"></label></div>`}
+   <textarea id="ldT" rows="11" style="width:100%;font-family:ui-monospace,monospace" placeholder="11935425&#9;96&#10;11935378&#9;105">${esc((pids||[]).join('\n'))}</textarea>
+   <div class="row" style="margin:8px 0 0"><label class="b fileb">Subir Excel o CSV<input type="file" id="ldF" accept=".xlsx,.xls,.csv,.txt" hidden></label><span id="ldS" class="small"></span></div>`;
+  $('#dlgF').innerHTML='<button class="b" onclick="dlg.close()">Cancelar</button><button class="b pri" id="ldOk">Guardar</button>';
+  const sum=()=>{const{m,bad}=parseList($('#ldT').value),v=[...m.values()].filter(x=>x!=null),nr=S.rut.rows.length?[...m.keys()].filter(c=>!S.rutMap.has(c)).length:0;
+    $('#ldS').innerHTML=m.size?`<b>${pl(m.size,'local')}</b>${v.length&&!pids?` · cantidad total <b>${fmt(v.reduce((a,b)=>a+b,0))}</b>`:''}${nr?` · <span class="pill p-warn">${nr} no están en el rutero</span>`:''}${bad?` · <span class="pill p-warn">${pl(bad,'fila')} sin código</span>`:''}`:'<span class="mut">Aún no hay códigos válidos (6 a 9 dígitos)</span>';$('#ldOk').disabled=!m.size};
+  $('#ldT').oninput=sum;sum();
+  $('#ldF').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const t=await readTable(f);const hr=t.findIndex(r=>r.some(c=>/^(CODIGO|COD|SAP|POC|CLIENTE_SAP)/.test(norm(c))));const h=hr>=0?t[hr].map(norm):[];const ic=h.findIndex(x=>/^(CODIGO|COD|SAP|POC|CLIENTE_SAP)/.test(x)),iq=h.findIndex(x=>/^(CANTIDAD|STOCK|QTY|UNIDADES|LLEGO)/.test(x));
+      $('#ldT').value=t.slice(hr+1).map(r=>{let c=ic>=0?r[ic]:null;let j=ic;if(!isCode(c)){j=r.findIndex(isCode);c=j<0?null:r[j]}if(c==null)return'';const v=iq>=0?r[iq]:hr<0?r[j+1]:'';return String(c).trim()+(v!==''&&v!=null&&!isCode(v)&&!isNaN(parseFloat(v))?'\t'+v:'')}).filter(Boolean).join('\n');sum()}catch(x){$('#ldS').textContent='No pude leer el archivo: '+x.message}e.target.value=''};
+  $('#ldOk').onclick=()=>{const{m}=parseList($('#ldT').value);if(!m.size)return;
+    if(pids)setScope(n,{pids:[...m.keys()]});else{const col=$('#ldC').value.trim()||'Stock',has=[...m.values()].some(v=>v!=null);
+      S.cfg.assign.push({id:'a_'+Date.now(),label:$('#ldN').value.trim()||'Lista de locales',manual:[...m].map(([c,v])=>({code:c,name:'',vals:v==null?{}:{[col]:v}})),valCols:has?[{c:0,label:col}]:[],link:n})}
+    dlg.close();reCamp()};
+  dlg.showModal();
+}
+/* resumen de participantes y carga masiva para varias campañas */
+function overviewT3(){const act=$('#t3').classList.contains('on');
+  return`<div class="card"><div class="rowhd"><div><h2>Quién participa en cada campaña</h2><p class="small mut" style="margin:0">Haz clic en una campaña para elegir sus cadenas, pegar sus locales o cargar su stock.</p></div></div>
+  <div class="scroll"><table><tr><th>Campaña</th><th>Participan</th><th>Stock</th><th class="num">Entran</th><th class="num">Con encuesta<br>última semana</th><th></th></tr>${act?onNames().map(n=>{const B=S.bases[n],q=partStats(B),v=linksOf(n).flatMap(x=>x.a.valCols.map(c=>c.label.split(' ·')[0]));const p=q.rs.length?100*q.enc.length/q.rs.length:0;
+    return`<tr class="clk" data-gocamp="${esc(n)}" data-step="quien"><td><b>${esc(bname(n))}</b></td><td class="small">${esc(partTxt(n))}</td><td class="small">${v.length?esc([...new Set(v)].join(', ')):'<span class="mut">–</span>'}</td><td class="num">${fmt(q.rs.length)}</td><td class="num">${fmt(q.enc.length)}${linksOf(n).length?` <small class="mut">${Math.round(p)}%</small>`:''}</td><td><button class="lnk">Configurar</button></td></tr>`}).join(''):''}</table></div></div>
+  <div class="card"><h2>Cargar varias campañas a la vez</h2><p class="small mut">Una sola plantilla: en cada fila pon la <b>campaña</b> y una <b>cadena</b> o un <b>código de local</b> (la cantidad es opcional). Solo cambian las campañas que vengan en el archivo.</p>
+   <div class="row" style="margin:0"><button class="b" id="plDl">⬇ Descargar plantilla</button><label class="b pri fileb">⬆ Subir plantilla llena<input type="file" id="plF" accept=".xlsx,.xls,.csv" hidden></label><span id="plM" class="small"></span></div></div>`}
+function bindOverviewT3(){
+  $('#plDl').onclick=()=>{const wb=XLSX.utils.book_new(),ns=Object.keys(S.bases),add=(n,d)=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(d),n);
+    add('Participantes',[['Campaña','Cadena','Código local','Cantidad']]);add('Ejemplo',[['Campaña','Cadena','Código local','Cantidad'],[bname(ns[0]||''),'TIA','',''],[bname(ns[1]||ns[0]||''),'','11935425',96]]);add('Campañas',[['Nombres válidos'],...ns.map(n=>[bname(n)])]);add('Cadenas',[['Cadenas válidas'],...scCads().map(c=>[c])]);XLSX.writeFile(wb,'plantilla_participantes.xlsx')};
+  $('#plF').onchange=async e=>{const f=e.target.files[0];if(!f)return;let out;
+    try{let rows;if(/\.csv$/i.test(f.name))rows=await readTable(f);else{const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames.find(x=>/^(participantes|locales|alcance)$/i.test(x.trim()))||wb.SheetNames[0]],{header:1,defval:''})}
+      const hr=rows.findIndex(r=>r.some(c=>/^(CAMPANA|BASE)/.test(norm(c))));if(hr<0)throw new Error('falta la columna Campaña');
+      const h=rows[hr].map(norm),ix=re=>h.findIndex(x=>re.test(x)),ib=ix(/^(CAMPANA|BASE)/),ic=ix(/^CADENA/),ip=ix(/^(CODIGO|COD|PDV|SAP|POC)/),iq=ix(/^(CANTIDAD|STOCK|QTY|UNIDADES)/);if(ic<0&&ip<0)throw new Error('falta la columna Cadena o Código local');
+      const byN=new Map();Object.keys(S.bases).forEach(n=>{byN.set(norm(n),n);byN.set(norm(bname(n)),n)});const kn=new Map(scCads().map(c=>[norm(c),c]));
+      const g=new Map(),bad=new Set(),badC=new Set();let sk=0;
+      rows.slice(hr+1).forEach(r=>{const cp=String(r[ib]??'').trim();if(!cp&&!r.some(x=>String(x??'').trim()))return;const n=byN.get(norm(cp));if(!n){bad.add(cp||'(vacía)');return}
+        const c=ic>=0?String(r[ic]??'').trim():'',p=ip>=0?String(r[ip]??'').trim():'';if(!c&&!p)return;const o=g.get(n)||{cads:new Set(),m:new Map()};
+        if(p){if(!isCode(p)){sk++;return}const v=iq>=0?parseFloat(String(r[iq]).replace(',','.')):NaN;o.m.set(p,isNaN(v)?null:v)}
+        else{if(!kn.has(norm(c))){badC.add(c);return}o.cads.add(kn.get(norm(c)))}g.set(n,o)});
+      if(!g.size)throw new Error(bad.size?'no reconozco las campañas '+[...bad].join(', '):'no hay filas válidas');
+      for(const [n,o] of g){const id='imp_'+norm(n).replace(/\W+/g,'_'),has=[...o.m.values()].some(v=>v!=null),union=o.cads.size&&o.m.size&&!has;
+        S.cfg.assign=S.cfg.assign.filter(a=>a.id!==id);setScope(n,{cads:[...o.cads],pids:union?[...o.m.keys()]:[]});
+        if(o.m.size&&!union)S.cfg.assign.push({id,label:'Lista · '+bname(n),manual:[...o.m].map(([c,v])=>({code:c,name:'',vals:v==null?{}:{Cantidad:v}})),valCols:has?[{c:0,label:'Cantidad'}]:[],link:n})}
+      reCamp();out='<b style="color:var(--ok)">✔ '+[...g].map(([n,o])=>esc(bname(n))+': '+[o.cads.size?pl(o.cads.size,'cadena'):'',o.m.size?pl(o.m.size,'local'):''].filter(Boolean).join(' y ')).join(' · ')+'</b>'+[bad.size?'campañas no reconocidas: '+[...bad].join(', '):'',badC.size?'cadenas no reconocidas: '+[...badC].join(', '):'',sk?sk+' códigos no válidos':''].filter(Boolean).map(t=>' <span class="pill p-warn">'+esc(t)+'</span>').join('')}
+    catch(x){out='<span style="color:var(--bad)">No se cargó: '+esc(x.message)+'</span>'}
+    $('#plM').innerHTML=out;$('#plF').value=''};
+}
+
 /* ---------- 7 · publicar y accesos (solo admin) ---------- */
 const chunkRows=(rows)=>{const out=[];let cur=[],sz=0;for(const r of rows){let x=r.length;while(x>0&&(r[x-1]===null||r[x-1]===''||r[x-1]===undefined))x--;const rr=r.slice(0,x);const l=JSON.stringify(rr).length;if(cur.length&&(sz+l>900000||cur.length>=1500)){out.push(cur);cur=[];sz=0}cur.push(rr);sz+=l}if(cur.length)out.push(cur);return out.length?out:[[]]};
 async function upsertCfg(key,value){const at=new Date().toISOString();await sb('rpt_config?on_conflict=key',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({key,value,updated_at:at})});if(S.cfgAt)S.cfgAt[key]=at}
@@ -1508,17 +1706,18 @@ function mergeBase(oldRows,newRows){
   for(const r of newRows.slice(1)){const id=sid(r);if(id&&ids.has(id)){dup++;continue}if(id)ids.add(id);const row=new Array(hdr.length).fill(null);nk.forEach((k,i)=>{row[pos.get(k)]=r[i]??null});out.push(row);added++}
   return{rows:out,added,dup,newCols}}
 async function uploadSheet(name,kind,rows){
-  await sb('rpt_sheets?sheet=eq.'+encodeURIComponent(name),{method:'DELETE',headers:{Prefer:'return=minimal'}});
-  const ch=chunkRows(rows);for(let k=0;k<ch.length;k++)await sb('rpt_sheets',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify([{sheet:name,part:k,kind,rows:ch[k]}])})}
+  // se sobrescribe parte por parte y al final se quitan las sobrantes: si se corta la conexión la hoja no queda vacía
+  const ch=chunkRows(rows);for(let k=0;k<ch.length;k++)await sb('rpt_sheets?on_conflict=sheet,part',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify([{sheet:name,part:k,kind,rows:ch[k]}])});
+  await sb('rpt_sheets?sheet=eq.'+encodeURIComponent(name)+'&part=gte.'+ch.length,{method:'DELETE',headers:{Prefer:'return=minimal'}})}
 async function publishAll(mode,setMsg){
   const need=new Set();S.sheets.forEach(s=>{if(s.kind==='base'||s.kind==='stock')need.add(s.name)});(S.cfg.assign||[]).forEach(a=>{if(a.sheet)need.add(a.sheet)});
   const list=S.sheets.filter(s=>need.has(s.name));
-  if(!list.length)throw new Error('Primero carga el Excel en la pestaña 1 (no hay bases en memoria).');
+  if(!list.length)throw new Error('Primero carga el Excel en “Cargar datos”.');
   const metaRows=await sb('rpt_config?select=value&key=eq.meta');const oldOrder=(metaRows[0]&&metaRows[0].value.order)||[];
-  const rep=[];let i=0;
+  const rep=[],same=new Set();let i=0;
   for(const s of list){i++;
     if(s.kind==='base'){
-      if(mode==='append'){setMsg(`Comparando ${s.name} con lo publicado (${i}/${list.length})…`);const old=oldOrder.includes(s.name)?await fetchPublishedSheet(s.name):[];const m=mergeBase(old,s.rows);
+      if(mode==='append'){setMsg(`Comparando ${s.name} con lo publicado (${i}/${list.length})…`);const old=oldOrder.includes(s.name)?await fetchPublishedSheet(s.name):[];const m=mergeBase(old,s.rows);if(old.length&&!m.added&&!m.newCols){same.add(s.name);rep.push(`${s.name}: sin encuestas nuevas`);continue}
         setMsg(`Subiendo ${s.name} (${i}/${list.length})…`);await uploadSheet(s.name,s.kind,m.rows);rep.push(`${s.name}: +${m.added} nuevas${m.dup?`, ${m.dup} repetidas omitidas`:''}${m.newCols?`, ${m.newCols} columnas nuevas`:''} (total ${m.rows.length-1})`)}
       else{const d=dedupeBase(s.rows);setMsg(`Subiendo ${s.name} (${i}/${list.length})…`);await uploadSheet(s.name,s.kind,d.rows);rep.push(`${s.name}: ${d.rows.length-1} encuestas${d.dup?`, ${d.dup} ID repetidos omitidos`:''}`)}}
     else{setMsg(`Subiendo ${s.name} (${i}/${list.length})…`);await uploadSheet(s.name,s.kind,s.rows)}}
@@ -1527,7 +1726,7 @@ async function publishAll(mode,setMsg){
   else{setMsg('Quitando hojas que ya no vienen…');const ex=await sb('rpt_sheets?select=sheet&part=eq.0');for(const e of ex)if(!names.includes(e.sheet))await sb('rpt_sheets?sheet=eq.'+encodeURIComponent(e.sheet),{method:'DELETE',headers:{Prefer:'return=minimal'}})}
   setMsg('Guardando estructura…');await publishStructure();
   const now=new Date().toISOString(),oldMeta=(metaRows[0]&&metaRows[0].value)||{},ver={};
-  for(const n of order)ver[n]=names.includes(n)?now:((oldMeta.ver&&oldMeta.ver[n])||oldMeta.at||now);
+  for(const n of order)ver[n]=names.includes(n)&&!same.has(n)?now:((oldMeta.ver&&oldMeta.ver[n])||oldMeta.at||now);
   await upsertCfg('meta',{order,at:now,ver,file:S.file,mode});
   return rep}
 function renderT7(){
@@ -1535,22 +1734,15 @@ function renderT7(){
   let snap=null;try{const c=LOCAL_CFG0?JSON.parse(LOCAL_CFG0):null,r=LOCAL_RUT0?JSON.parse(LOCAL_RUT0):null;if(c||r)snap={c,r}}catch(e){}
   const nF=snap&&snap.c&&snap.c.f?Object.keys(snap.c.f).length:0,nR=snap&&snap.r&&snap.r.rows?snap.r.rows.length:0;
   el.innerHTML=`
-  <div class="card"><h2>Subir bases (encuestas)</h2><div class="small mut" style="margin-bottom:8px">Excel cargado en memoria: <b>${esc(S.file||'—')}</b> · ${Object.keys(S.bases).length} bases. Para subir uno nuevo, cárgalo primero en la pestaña 1.</div>
-   <div class="row" style="flex-direction:column;align-items:flex-start;gap:6px">
-    <label style="flex-direction:row;gap:6px;align-items:center;color:var(--ink)"><input type="radio" name="pubMode" value="append" checked> <b>Solo agregar</b> encuestas nuevas: se suman a lo publicado y <b>nunca se repite un ID de encuesta</b> (si el ID ya existe, se deja el publicado). Si cambió el orden de columnas, se acomodan por nombre de encabezado.</label>
-    <label style="flex-direction:row;gap:6px;align-items:center;color:var(--ink)"><input type="radio" name="pubMode" value="replace"> <b>Reemplazar todo</b>: lo publicado se cambia por este Excel (también sin ID repetidos). Las bases que no vengan en el Excel se quitan.</label></div>
-   <div class="row" style="margin-top:8px"><button class="b pri" id="pubAll">⬆ Subir bases</button><button class="b" id="pubCfg">Guardar estructura y rutero ahora</button><button class="b" id="pubReload">⟳ Cargar lo publicado</button></div><div class="small" id="pubMsg" style="margin-top:8px;white-space:pre-line"></div></div>
+  <div class="card"><h2>Mantenimiento</h2><div class="small mut" style="margin-bottom:8px">La configuración se guarda sola al cambiarla. Usa estos botones solo si algo no se guardó o quieres volver a traer lo publicado.</div>
+   <div class="row" style="margin:0"><button class="b" id="pubCfg">Guardar configuración y rutero ahora</button><button class="b" id="pubReload">⟳ Volver a cargar lo publicado</button></div><div class="small" id="pubMsg" style="margin-top:8px;white-space:pre-line"></div></div>
   ${snap?`<div class="card" style="background:#fffaf0"><h2>Configuración guardada en este navegador</h2><div class="small mut">Este navegador tiene una configuración anterior (${nF} campos configurados${nR?`, rutero con ${nR} locales`:''}). Si es la que armaste antes de usar Supabase, súbela para que todos la vean. <b>Reemplaza</b> la estructura${nR?' y el rutero':''} publicados.</div><div class="row" style="margin-top:8px"><button class="b" id="pubSnap">⬆ Usar esta configuración y guardarla en Supabase</button></div></div>`:''}
   <div class="card"><h2>Contraseñas de acceso</h2>
   <table class="small" style="margin-bottom:10px"><tr><th>Acceso</th><th>Permite</th><th>Contraseña actual</th><th>Nueva contraseña</th><th></th></tr>
   ${[['lector','Reporte','ver el reporte y registrar valores manuales'],['consulta','Solo consulta','ver el reporte (sin registrar valores)'],['admin','Administrador','todo']].map(([t,n,d])=>`<tr><td><b>${n}</b></td><td class="mut">${d}</td><td><code data-pwcur="${t}">…</code> <button class="lnk" data-pwshow="${t}">ver</button></td><td><input type="text" id="pw_${t}" autocomplete="off" style="width:180px"></td><td><button class="b" data-pwgo="${t}">Cambiar</button></td></tr>`).join('')}</table><div class="small" id="pwMsg" style="margin-top:8px"></div><div class="small mut">Mínimo 6 caracteres. Los cambios aplican al próximo ingreso.</div></div>`;
   const msg=t=>{$('#pubMsg').textContent=t};
-  const ids=['pubAll','pubCfg','pubReload'];
+  const ids=['pubCfg','pubReload'];
   const run=async(fn)=>{ids.forEach(id=>$('#'+id).disabled=true);try{await fn()}catch(e){msg('⚠ '+e.message)}ids.forEach(id=>$('#'+id)&&($('#'+id).disabled=false))};
-  $('#pubAll').onclick=()=>run(async()=>{const mode=el.querySelector('[name=pubMode]:checked').value;
-    if(mode==='replace'&&!confirm('¿Reemplazar TODAS las bases publicadas por este Excel?'))return;
-    const rep=await publishAll(mode,msg);msg('Recargando lo publicado…');S.loading=true;try{await loadFromSupa()}finally{S.loading=false}applyRole();renderAll();
-    $('#pubMsg').textContent='✔ Bases subidas ('+(mode==='append'?'solo agregar':'reemplazar todo')+') '+new Date().toLocaleString('es-EC')+'\n'+rep.join('\n')});
   $('#pubCfg').onclick=()=>run(async()=>{msg('Guardando…');await publishStructure();setSave('✔ Guardado en Supabase');msg('✔ Estructura y rutero guardados')});
   $('#pubReload').onclick=()=>run(async()=>{msg('Cargando…');S.loading=true;try{await loadFromSupa()}finally{S.loading=false}applyRole();renderAll();msg('✔ Cargado lo publicado')});
   if($('#pubSnap'))$('#pubSnap').onclick=()=>run(async()=>{if(!confirm('¿Reemplazar la estructura'+(nR?' y el rutero':'')+' publicados por la configuración de este navegador?'))return;
@@ -1578,57 +1770,24 @@ function editAssign(i){
     const rows=$('#edTxt').value.split(/\n/).map(l=>l.replace(/\r/,'').split(/[\t;,]+/).map(x=>x.trim())).filter(p=>p[0]).map(p=>{const vals={};labels.forEach((l,k)=>{const x=parseFloat(String(p[k+1]??'').replace(',','.'));if(!isNaN(x))vals[l]=x});
       return isCode(p[0])?{code:p[0],name:names.get(p[0])||'',vals}:{code:'',name:p[0],vals}});
     d.manual=rows;d.link=$('#edLink').value;d.valCols=labels.map((l,k)=>({c:k,label:l}));
-    saveCfg();buildAssignments();indexBases();dlg.close();renderAll()};
+    dlg.close();reCamp()};
   dlg.showModal();
 }
 function renderT3(){
   const bnames=onNames();
   const others=S.sheets.filter(s=>s.kind!=='base'&&s.kind!=='param');
-  let h=``;
-  h+=`<div class="card"><h2>Asignaciones definidas</h2><div class="scroll"><table><tr><th>Nombre</th><th>Origen</th><th class="num">Locales</th><th class="num">Con código</th><th>Columnas numéricas</th><th>Campaña a la que aplica</th><th></th></tr>`;
+  let h=overviewT3()+`<details class="card fold1" ${S.t3det?'open':''} id="t3more"><summary>Más opciones <small>todas las listas guardadas e importar desde una hoja del Excel</small></summary>`;
+  h+=`<div class="card"><h2>Todas las listas</h2><div class="scroll"><table><tr><th>Nombre</th><th>Origen</th><th class="num">Locales</th><th class="num">Con código</th><th>Columnas numéricas</th><th>Campaña a la que aplica</th><th></th></tr>`;
   S.assign.forEach((a,i)=>{h+=`<tr><td><input type="text" data-a="${i}" data-k="label" value="${esc(a.label)}"></td><td class="small">${a.manual?'lista pegada':esc(a.sheet)}</td><td class="num">${a.rows.length}</td><td class="num">${a.rows.filter(r=>r.code).length}</td><td class="small">${a.valCols.map(v=>esc(v.label)).join(', ')}</td>
    <td><select data-a="${i}" data-k="link"><option value="">— ninguna —</option>${bnames.map(n=>`<option ${a.link===n?'selected':''}>${esc(n)}</option>`).join('')}</select></td><td style="white-space:nowrap"><button class="lnk" data-edl="${i}">editar locales</button> · <button class="lnk" data-del="${i}">quitar</button></td></tr>`});
   if(!S.assign.length)h+=`<tr><td colspan="7" class="mut">Aún no hay asignaciones.</td></tr>`;
   h+=`</table></div></div>`;
-  h+=`<div class="card"><h2>Alcance por campaña (qué cadenas o locales aplican)</h2><p class="small mut">Por cada campaña puedes limitar el reporte a ciertas <b>cadenas</b> y/o a un <b>listado de locales</b> (aplica lo que cumpla alguna de las dos). Sin selección = todos. Puedes elegirlo aquí o cargarlo con la plantilla.</p>
-   <div class="scroll"><table><tr><th>Campaña</th><th>Aplica a</th><th></th></tr>${bnames.map((n,i)=>{const sc=(S.cfg.scope||{})[n]||{};const nc=(sc.cads||[]).length,np=(sc.pids||[]).length;
-    return`<tr><td>${esc(bname(n))}</td><td class="small">${nc||np?[nc?nc+' cadena'+(nc>1?'s':'')+': '+esc(sc.cads.slice(0,4).join(', '))+(nc>4?'…':''):'',np?np+' locales':''].filter(Boolean).join(' · '):'<span class="mut">Todos</span>'}</td><td style="white-space:nowrap"><button class="b" data-sc="${i}">Elegir…</button> ${nc||np?`<button class="lnk" data-scx="${i}">Quitar</button>`:''}</td></tr>`}).join('')}</table></div>
-   <div class="row" style="margin-top:8px"><button class="b" id="scTpl">⬇ Plantilla de alcance</button><label>Cargar plantilla llena<input type="file" id="scFile" accept=".xlsx,.xls,.csv"></label></div><div id="scMsg" class="small" style="margin-top:6px"></div></div>`;
-  h+=`<div class="card"><h2>Cargar locales desde un Excel (plantilla)</h2><p class="small mut">1) Descarga la plantilla: trae la hoja <b>Locales</b> (Código · Cantidad · Campaña) y la hoja <b>Campañas disponibles</b> con los nombres válidos. 2) Llénala (una fila por local; la cantidad es opcional; en Campaña pon el nombre exacto). 3) Cárgala aquí: se crea una lista por cada campaña y se vuelve a cargar sin duplicar.</p>
-   <div class="row"><button class="b" id="tplDl">⬇ Descargar plantilla</button><label>Cargar Excel lleno<input type="file" id="tplFile" accept=".xlsx,.xls,.csv"></label></div><div id="tplMsg" class="small" style="margin-top:6px"></div></div>`;
-  h+=`<div class="grid2" style="grid-template-columns:1fr 1fr"><div class="card"><h2>Importar desde una hoja de este Excel</h2>
+  h+=`<div class="card"><h2>Importar desde una hoja de este Excel</h2>
    <div class="row"><label>Hoja<select id="impSheet">${others.map(s=>`<option>${esc(s.name)}</option>`).join('')}</select></label><label>Fila de encabezado<input type="number" id="impHr" value="1" min="1" style="width:70px"></label></div>
-   <div id="impMap"></div></div>
-   <div class="card"><h2>Pegar una lista de locales que aplican</h2><p class="small mut">Una línea por local: <code>código</code> o <code>código ⇥ cantidad</code> (tab, coma, espacio o punto y coma). La cantidad es opcional: sin ella la lista solo define <b>qué locales aplican</b> a la campaña elegida.</p>
-   <div class="row"><label>Nombre<input type="text" id="pasteName" placeholder="Ej. Vasos octubre" style="width:200px"></label><label>Columna<input type="text" id="pasteCol" value="Stock fijo" style="width:120px"></label><label>Campaña<select id="pasteLink"><option value="">— ninguna —</option>${bnames.map(n=>`<option>${esc(n)}</option>`).join('')}</select></label></div>
-   <textarea id="pasteTxt" rows="6" style="width:100%" placeholder="11935425&#9;96&#10;11935378&#9;105"></textarea><div style="margin-top:8px"><button class="b pri" id="pasteGo">Agregar lista</button></div></div></div>`;
-  $('#t3body').innerHTML=h;
+   <div id="impMap"></div></div></details>`;
+  $('#t3body').innerHTML=h;$('#t3more').ontoggle=e=>S.t3det=e.target.open;bindOverviewT3();
   $('#t3body').querySelectorAll('[data-a]').forEach(el=>el.onchange=()=>{S.cfg.assign[+el.dataset.a][el.dataset.k]=el.value;saveCfg();buildAssignments();indexBases();renderT3()});
   $('#t3body').querySelectorAll('[data-del]').forEach(el=>el.onclick=()=>{S.cfg.assign.splice(+el.dataset.del,1);saveCfg();buildAssignments();indexBases();renderT3()});
-  scBind(bnames,renderT3);
-  $('#tplDl').onclick=()=>{
-    const wb=XLSX.utils.book_new();
-    const ex=Object.keys(S.bases)[0]||'';
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Código','Cantidad','Campaña'],['11935425',96,ex],['11935378',105,ex]]),'Locales');
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Campañas disponibles (copia el nombre exacto a la hoja Locales)','Nombre en reportes'],...Object.keys(S.bases).map(n=>[n,bname(n)!==n?bname(n):''])]),'Campañas disponibles');
-    XLSX.writeFile(wb,'plantilla_locales_stock.xlsx')};
-  $('#tplFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const msg=$('#tplMsg');
-    try{const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const sn=wb.SheetNames.find(n=>/^locales$/i.test(n.trim()))||wb.SheetNames[0];
-      const rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:''});
-      let hr=rows.findIndex(r=>r.some(c=>/^(codigo|cod|pdv|sap|poc)/.test(norm(c))));let ic=0,iq=1,ik=2;
-      if(hr>=0){const h=rows[hr].map(norm);ic=h.findIndex(x=>/^(codigo|cod|pdv|sap|poc)/.test(x));iq=h.findIndex(x=>/^(cantidad|stock|qty|unidades)/.test(x));ik=h.findIndex(x=>/^(campana|base|promocion)/.test(x))}
-      const names=Object.keys(S.bases);const byN=new Map();names.forEach(n=>{byN.set(norm(n),n);if(S.cfg.alias&&S.cfg.alias[n])byN.set(norm(S.cfg.alias[n]),n)});
-      const groups=new Map();const bad=new Set();let skipped=0;
-      for(const r of rows.slice(hr+1)){const code=String(r[ic]??'').trim();if(!isCode(code)){if(code)skipped++;continue}
-        const camp=ik>=0?String(r[ik]??'').trim():'';const B=byN.get(norm(camp));if(!B){bad.add(camp||'(vacía)');continue}
-        const q=iq>=0?parseFloat(String(r[iq]).replace(',','.')):NaN;
-        if(!groups.has(B))groups.set(B,[]);groups.get(B).push({code,name:'',vals:isNaN(q)?{}:{Cantidad:q}})}
-      if(!groups.size){msg.innerHTML='<span style="color:var(--bad)">No se cargó nada: '+(bad.size?'campañas no reconocidas ('+[...bad].map(esc).join(', ')+'). Usa los nombres de la hoja “Campañas disponibles”.':'no encontré códigos válidos de 6–9 dígitos.')+'</span>';return}
-      for(const [B,list] of groups){const id='imp_'+norm(B).replace(/\W+/g,'_');const def={id,label:'Lista · '+bname(B),manual:list,valCols:list.some(x=>x.vals.Cantidad!=null)?[{c:0,label:'Cantidad'}]:[],link:B};
-        const k=S.cfg.assign.findIndex(a=>a.id===id);if(k>=0)S.cfg.assign[k]=def;else S.cfg.assign.push(def)}
-      saveCfg();buildAssignments();indexBases();renderT3();
-      $('#tplMsg').innerHTML='<span style="color:var(--ok)">Cargado: '+[...groups].map(([B,l])=>esc(bname(B))+' ('+l.length+' locales)').join(' · ')+'.</span>'+(bad.size?' <span class="pill p-warn">Campañas no reconocidas: '+[...bad].map(esc).join(', ')+'</span>':'')+(skipped?' <span class="pill p-warn">'+skipped+' filas sin código válido</span>':'')}
-    catch(x){msg.innerHTML='<span style="color:var(--bad)">No pude leer el archivo: '+esc(x.message)+'</span>'}};
   $('#t3body').querySelectorAll('[data-edl]').forEach(el=>el.onclick=()=>editAssign(+el.dataset.edl));
   const drawMap=()=>{
     const sh=S.sheets.find(s=>s.name===$('#impSheet').value);if(!sh){$('#impMap').innerHTML='';return}
@@ -1650,13 +1809,6 @@ function renderT3(){
   if(others.length){$('#impSheet').onchange=drawMap;$('#impHr').onchange=drawMap;
     const first=others[0];$('#impHr').value=findHeaderRow(first.rows)+1;
     $('#impSheet').onchange=()=>{const s=S.sheets.find(x=>x.name===$('#impSheet').value);$('#impHr').value=findHeaderRow(s.rows)+1;drawMap()};drawMap()}
-  $('#pasteGo').onclick=()=>{
-    const rows=$('#pasteTxt').value.split(/\n/).map(l=>l.trim().split(/[\t,;\s]+/)).filter(a=>isCode(a[0]));
-    if(!rows.length){alert('No hay líneas válidas (código de 6–9 dígitos; la cantidad es opcional)');return}
-    const col=$('#pasteCol').value||'Cantidad';
-    S.cfg.assign.push({id:'a_'+Date.now(),label:$('#pasteName').value||'Lista pegada',manual:rows.map(a=>({code:a[0].trim(),name:'',vals:isNaN(parseFloat(a[1]))?{}:{[col]:parseFloat(a[1])}})),valCols:rows.some(a=>!isNaN(parseFloat(a[1])))?[{c:0,label:col}]:[],link:$('#pasteLink').value});
-    saveCfg();buildAssignments();indexBases();renderT3();
-  };
 }
 
 /* ---------- 4 · reporte ---------- */
@@ -1761,7 +1913,7 @@ function renderT4i(GM){
   if(GM){S.rep9=S.rep9||Object.assign({},S.rep,{bases:null,cf:{},adv:null,cad:[],ecm:'',reg:'',q:'',sort:null,view:'cad',wk:null,wk2:null});S.rep9.exec=true}
   const names=onNames();
   const R=GM?S.rep9:S.rep;const GV=R.view!=='loc',VAP=GV?'cad':'loc',hasRut=S.rut.rows.length>0;if(R.view==='ecm'&&!hasRut)R.view='cad';
-  if(!names.length){$(BODY).innerHTML='<div class="msg">No hay bases activas. Actívalas en la pestaña 1 o 2.</div>';return}
+  if(!names.length){$(BODY).innerHTML='<div class="msg">No hay campañas activas. Actívalas en “Campañas”.</div>';return}
   if(!R.bases||!R.bases.length){const d=R.base&&S.bases[R.base]?R.base:names.find(n=>S.bases[n].recs.length&&S.bases[n].tsMax===Math.max(...names.map(x=>S.bases[x].tsMax||0)))||names[0];R.bases=[d]}
   R.bases=R.bases.filter(n=>S.bases[n]&&isOn(n));if(!R.bases.length)R.bases=[names[0]];
   const Bs=R.bases.map(n=>S.bases[n]);
@@ -1861,6 +2013,7 @@ function renderT4i(GM){
   const evalGroup=(rs,cs)=>cols.map((col,i)=>aggRows(rs,col,i,cs));
   const colSums0=CMP?cols.map(col=>pr0(rows).reduce((a,r)=>{const v=rv(r,col).num;return a+(v==null?0:v)},0)):null;
   const cmpH=(val,v0,col)=>!CMP||val==null||(v0!=null&&Math.abs(val-v0)<0.005)?'':`<span class="cmp">ant. ${v0==null?'–':showAgg(v0,col)}${v0==null?'':cmpTrend(val-v0,colAggOf(col)==='pct')}</span>`;
+  const miniB=(val,col,rs)=>{const m=colAggOf(col);if(val==null||!isSino(col)||!/^(cntSI|cntOK|sum|pct)$/.test(m))return'';const u=rs.filter(r=>r.per[col.k]).length;const p=m==='pct'?val:u?100*val/u:0;return`<span class="mb">${m==='pct'?'':`<small>${Math.round(p)}%</small>`}<i><u style="width:${Math.min(100,p)}%"></u></i></span>`};
   const calcVec=aggs=>{const v=[],t=[];cols.forEach((col,i)=>{if(col.num){v[col.num]=aggs[i]==null?NaN:aggs[i];t[col.num]=colSums[i]}});return[v,t]};
   const calcTxt=(col,v,t)=>{let x;try{x=col.fn(v,t)}catch(e){x=NaN}return{txt:fmtCalc(x,col.cc.fmt),csv:col.cc.fmt==='sino'?fmtCalc(x,'sino'):isFinite(x)?Math.round(x*100)/100:''}};
   const csvH=[],csvB=[];
@@ -1888,10 +2041,11 @@ function renderT4i(GM){
   const ecmItems=[...ecmCnt.keys()].sort((a,b)=>(a||'~').localeCompare(b||'~')).map(e=>({v:e,label:e||'(sin ECM)',n:ecmCnt.get(e)}));
   const regCnt=new Map();S.master.forEach(m=>{if(m.reg)regCnt.set(String(m.reg),(regCnt.get(String(m.reg))||0)+1)});
   const regItems=regs.map(r=>({v:r,label:r,n:regCnt.get(r)||0}));
-  let h=`<div class="card"><div class="row" style="align-items:center">${foldBtn(GM?'t9':'t4')}<span class="small mut" data-foldsum="${GM?'t9':'t4'}" style="${foldOpen(GM?'t9':'t4')?'display:none':''};flex:1;min-width:120px">${esc(fsum)}</span><span style="margin-left:auto"></span><button class="b" id="rViews" title="Guardar o abrir combinaciones de filtros">★ Vistas</button><button class="b" id="rLink" title="Copia un enlace con estos filtros">🔗 Enlace</button><button class="b" id="rAdv">⚙ Filtro avanzado${X.nAdv?' ('+X.nAdv+')':''}</button><button class="b" id="rCalc">ƒ Columna calculada</button><button class="b" id="rCsv">Exportar CSV</button><button class="b pri" id="rXls">Exportar Excel</button></div><div data-foldbody="t4" style="${foldStyle('t4')}"><div class="row"><label style="flex:1">Campañas (marca una o varias${chipHidden?' · '+chipHidden+' sin datos en el periodo, ocultas':''})<div class="chips" id="rBases" data-h="${chipHidden}">${chipNames.map(n=>`<label class="${R.bases.includes(n)?'on':''}"><input type="checkbox" value="${esc(n)}" ${R.bases.includes(n)?'checked':''}>${esc(bname(n))}</label>`).join('')}</div></label></div><div class="row">
+  const FK=GM?'t9':'t4';
+  let h=`<div class="card rcard"><div class="rtop"><div class="rtt"><b>${esc(R.bases.length>3?R.bases.length+' campañas':R.bases.map(bname).join(' + '))}</b><span>${esc(plabel)}${multi||GM?'':' · '+(GV?(R.view==='ecm'?'por ECM':'por cadena'):'por local')}</span></div><div class="ract">${foldBtn(FK)}<details class="menu"><summary class="b">Más ▾</summary><div><button id="rViews">★ Vistas guardadas</button><button id="rLink">Copiar enlace con estos filtros</button><button id="rAdv">Filtro avanzado${X.nAdv?' ('+X.nAdv+')':''}</button><button id="rCalc">Agregar columna calculada</button><button id="rCsv">Exportar CSV</button></div></details><button class="b pri" id="rXls">Exportar Excel</button></div></div><div class="small mut fsum" data-foldsum="${FK}" style="${foldOpen(FK)?'display:none':''}">${esc(fsum)}</div><div class="rfil" data-foldbody="${FK}" style="${foldStyle(FK)}"><div class="row"><label style="flex:1">Campañas (marca una o varias${chipHidden?' · '+chipHidden+' sin datos en el periodo, ocultas':''})<div class="chips" id="rBases" data-h="${chipHidden}">${chipNames.map(n=>`<label class="${R.bases.includes(n)?'on':''}"><input type="checkbox" value="${esc(n)}" ${R.bases.includes(n)?'checked':''}>${esc(bname(n))}</label>`).join('')}</div></label></div><div class="row">
     <div class="fg"><span class="fgt">Qué ver</span><div class="row">
     <label>Periodo<select id="rPm">${[['week','Una semana'],['weeks','Varias semanas'],['month','Un mes'],['range','Rango de fechas'],['all','Todo']].map(([v,l])=>`<option value="${v}" ${R.pmode===v?'selected':''}>${l}</option>`).join('')}</select></label>
-    ${R.pmode==='week'||R.pmode==='weeks'?`<label>${R.pmode==='weeks'?'Desde':'Semana'}<select id="rWk">${weeks.map(w=>`<option value="${w}" ${R.wk===w?'selected':''}>${wkLabel(w)}</option>`).join('')}</select></label>`:''}
+    ${R.pmode==='week'||R.pmode==='weeks'?`<label>${R.pmode==='weeks'?'Desde':'Semana'}<span class="wkn">${R.pmode==='week'?`<button class="b ic" data-wk="-1" aria-label="Semana anterior" title="Semana anterior" ${weeks.indexOf(R.wk)>0?'':'disabled'}>◀</button>`:''}<select id="rWk">${weeks.map(w=>`<option value="${w}" ${R.wk===w?'selected':''}>${wkLabel(w)}</option>`).join('')}</select>${R.pmode==='week'?`<button class="b ic" data-wk="1" aria-label="Semana siguiente" title="Semana siguiente" ${weeks.indexOf(R.wk)<weeks.length-1?'':'disabled'}>▶</button>`:''}</span></label>`:''}
     ${R.pmode==='weeks'?`<label>Hasta<select id="rWk2">${weeks.map(w=>`<option value="${w}" ${R.wk2===w?'selected':''}>${wkLabel(w)}</option>`).join('')}</select></label>`:''}
     ${R.pmode==='month'?`<label>Mes<select id="rMonth">${months.map(m=>`<option ${R.month===m?'selected':''}>${m}</option>`).join('')}</select></label>`:''}
     ${R.pmode==='range'?`<label>Desde<input type="date" id="rD1" value="${R.d1}"></label><label>Hasta<input type="date" id="rD2" value="${R.d2}"></label>`:''}
@@ -1909,9 +2063,10 @@ function renderT4i(GM){
     <label>Ordenar por<select id="rSortK"><option value="">— orden por defecto —</option>${fixedH.map((t,i)=>`<option value="${fixedK[i]}" ${sk&&sk.k===fixedK[i]?'selected':''}>${t}</option>`).join('')}${cols.filter(c=>!c.hidden&&c.kind!=='nodata').map(c=>`<option value="${esc(c.key)}" ${sk&&sk.k===c.key?'selected':''}>${esc((multi&&c.k>=0?bname(results[c.k].B.name)+' · ':'')+String(c.label).slice(0,40))}</option>`).join('')}</select></label><div class="seg" style="align-self:flex-end"><button id="rSortA" class="${sk&&sk.d>0?'on':''}" title="Ascendente">▲ Asc</button><button id="rSortD" class="${sk&&sk.d<0?'on':''}" title="Descendente">▼ Desc</button></div>
     </div></div>
     </div></div>
-    <div class="small mut" style="margin-bottom:8px">${hiddenN.length?`<span class="pill p-warn">Sin datos en este periodo, ocultas: ${hiddenN.map(esc).join(', ')}</span> `:''}${X.any?rows.length+' de '+nAll:rows.length} locales · ${esc(plabel)} · qué columnas se ven y su orden se define en “Campos y reglas”</div>`;
+    ${hiddenN.length||X.any?`<div class="small mut" style="margin-bottom:8px">${hiddenN.length?`<span class="pill p-warn">Sin datos en este periodo, ocultas: ${hiddenN.map(esc).join(', ')}</span> `:''}${X.any?rows.length+' de '+nAll+' locales con los filtros':''}</div>`:''}`;
   h+=fchips;
   if(CMP)h+=`<div class="small" style="margin:-2px 0 8px"><span class="pill p-ok">Comparando con el periodo anterior: ${esc(prevLabel)}</span> <span class="mut">(los mismos locales; ▲▼ = cambio frente al anterior)</span></div>`;
+  if(!GM&&rows.length)h+=kpiBar({results,rows,cols,rv});
   // ---- cabecera
   const sortTh=(html,key)=>html.replace(/^<th/,`<th data-sort="${esc(key)}" title="Clic para ordenar ▲▼"`).replace(/<\/th>$/,()=>arrow(key)+fbtn(key)+'</th>');
   const thOf0=col=>{
@@ -1961,7 +2116,7 @@ function renderT4i(GM){
       else if(cf.type==='sino')txt=raw===1?'SI':raw===0?'NO':fmt(raw*100)+'%';
       else if(cf.type==='numero'){txt=colAggOf(col)==='pct'&&colSums[i]?fmt(100*raw/colSums[i])+'%':fmt(raw)}
       else txt=esc(String(raw).slice(0,24));
-      const cls=raw==null?'c-na':c.status==='ok'?'c-ok':c.status==='fail'?'c-bad':'c-none';
+      const cls=raw==null?'c-na':c.status==='ok'?'c-ok':c.status==='fail'?'c-bad':'c-none'+(cf.type==='sino'?raw===1?' v-si':raw===0?' v-no':'':'');
       let cm='';if(CMP){const r0=U0.get(r.pid),q0=r0?rv(r0,col):null,raw0=q0?q0.raw:null;if(raw0!==raw&&!(raw==null&&raw0==null))cm=(()=>{const t0=raw0==null?'–':cf.type==='sino'?(raw0===1?'SI':raw0===0?'NO':fmt(raw0*100)+'%'):cf.type==='numero'?fmt(raw0):esc(String(raw0).slice(0,24));
         return`<span class="cmp">ant. ${t0}${typeof raw==='number'&&typeof raw0==='number'?cmpTrend(raw-raw0,false):''}</span>`})()}
       return`<td class="cc${canEdit()?' ed-c':''}${c.man?' man-c':''}"${bl(col)} data-ti="${addTip(tipLocal(r,col,c,txt))}" data-ed="${addEd(r,col)}"><span class="cell ${cls}">${c.man?'✎ ':''}${txt}</span>${cm}${c.info&&c.info.photos.length>1?`<button class="ph phb" type="button" data-ph="${S.phs.push({t:r.name+' · '+col.c.label,p:c.info.photos})-1}" title="${c.info.photos.length} fotos: clic para verlas">📷</button>`:c.info&&c.info.photos.length===1?`<a class="ph" href="${esc(c.info.photos[0].url)}" target="_blank" rel="noopener" title="${esc(c.info.photos[0].label)}: ver foto">📷</a>`:c.photo?`<a class="ph" href="${esc(c.photo)}" target="_blank" rel="noopener" title="Ver foto">📷</a>`:''}</td>`}
@@ -1996,7 +2151,7 @@ function renderT4i(GM){
           if(col.c.rules.length)tt+=`<div class="tt-r ${fails.length?'bad':'ok'}">Reglas: cumplen ${oks} · no cumplen ${fails.length}</div>`;
           if(fails.length)tt+=`<div class="tt-l"><b>No cumplen:</b> ${fails.slice(0,10).map(esc).join(', ')}${fails.length>10?' …':''}</div>`;
           ti=` data-ti="${addTip(tt)}"`}
-        tr+=`<td class="num"${bl(col)}${ti}><span class="cell ${cls}">${showAgg(val,col)}</span>${aggs0?cmpH(val,aggs0[i],col):''}</td>`;csv.push(val==null?'':Math.round(val*100)/100);
+        tr+=`<td class="num"${bl(col)}${ti}><span class="cell ${cls}">${showAgg(val,col)}</span>${miniB(val,col,rs)}${aggs0?cmpH(val,aggs0[i],col):''}</td>`;csv.push(val==null?'':Math.round(val*100)/100);
       });
       csvB.push(csv);return tr+'</tr>'};
     list.forEach(([n,rs])=>body+=line(n,rs));body+=line('TOTAL',rows,true);
@@ -2016,7 +2171,7 @@ function renderT4i(GM){
         if(col.kind==='nodata'){tr+=nodataTd;csv.push('No hay datos');return}
         if(col.kind==='calc'){const c=calcSum(col,rr,v,t);tr+=`<td class="num"${bl(col)}>${c.txt}</td>`;csv.push(c.csv);return}
         if(PLAIN.includes(col.kind)){tr+=`<td${bl(col)}></td>`;csv.push('');return}
-        tr+=`<td class="${col.kind==='field'?'cc':'num'}"${bl(col)}><span class="cell">${showAgg(aggs[i],col)}</span></td>`;csv.push(aggs[i]==null?'':Math.round(aggs[i]*100)/100)});
+        tr+=`<td class="${col.kind==='field'?'cc':'num'}"${bl(col)}><span class="cell">${showAgg(aggs[i],col)}</span>${miniB(aggs[i],col,rr)}</td>`;csv.push(aggs[i]==null?'':Math.round(aggs[i]*100)/100)});
       body+=tr+'</tr>';csvB.push(csv)}
     const localRow=(r,html)=>{
       const fxv=[[esc(r.cad),''],[esc(r.name),' class="stk"'],[esc(r.m.code||''),' class="mut"'],[esc(r.reg),''],[esc(r.ecm),'']];
@@ -2039,9 +2194,9 @@ function renderT4i(GM){
     const LIM=R.lim||400;rr.slice(0,LIM).forEach(r=>body+=localRow(r,true));
     if(rr.length>LIM){body+=`<tr><td colspan="40" class="mut" style="text-align:left;padding:10px">Mostrando ${fmt(LIM)} de ${fmt(rr.length)} locales. <button class="b" id="rMore">Mostrar ${fmt(Math.min(400,rr.length-LIM))} más</button> <button class="lnk" id="rAll">Mostrar todos</button> · el CSV/Excel siempre incluye todos.</td></tr>`;rr.slice(LIM).forEach(r=>localRow(r,false))}
   }
-  const XC={R,results,rows,cols,rv,multi,U0,CMP,prevLabel,re:()=>rerender()};
+  const XC={R,results,rows,cols,rv,multi,U0,CMP,prevLabel,plabel,re:()=>rerender()};
   if(GM)h+='</div>'+execView(XC);else
-  h+=rows.length?`<div class="scroll"><table id="rtab"><thead>${thead}</thead><tbody>${body}</tbody></table></div></div>`:`<div class="card empty"><b>Sin resultados</b>No hay locales que cumplan los filtros actuales para este periodo.<br><button class="b pri" id="rEmptyClr">Quitar filtros</button></div></div>`;
+  h+=rows.length?`<div class="scroll"><table id="rtab" class="${GV?'':'loc'}"><thead>${thead}</thead><tbody>${body}</tbody></table></div></div>`:`<div class="card empty"><b>Sin resultados</b>No hay locales que cumplan los filtros actuales para este periodo.<br><button class="b pri" id="rEmptyClr">Quitar filtros</button></div></div>`;
   $(BODY).innerHTML=h;
   {const sr=document.querySelector('#rtab tr.sumrow');if(sr){const hh=[...document.querySelectorAll('#rtab thead tr')].reduce((a,t)=>a+t.offsetHeight,0);sr.querySelectorAll('td').forEach(td=>{if(GV)td.style.bottom='0';else td.style.top=hh+'px'})}}
   {let top=0;document.querySelectorAll('#rtab thead tr').forEach(tr=>{tr.querySelectorAll('th').forEach(th=>th.style.top=top+'px');top+=tr.offsetHeight})}
@@ -2055,6 +2210,7 @@ function renderT4i(GM){
   $(BODY).querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{const o=Object.assign({},FXH);o[b.dataset.fx]=!o[b.dataset.fx];try{localStorage.setItem('rpt_fixhide',JSON.stringify(o))}catch(e){}re()});
   $('#rCmp').onchange=e=>{R.cmp=e.target.checked;re()};
   $('#rPm').onchange=e=>{R.pmode=e.target.value;re()};
+  $(BODY).querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{const w=weeks[weeks.indexOf(R.wk)+ +b.dataset.wk];if(w!=null){R.wk=w;re()}});
   if($('#rWk'))$('#rWk').onchange=e=>{R.wk=+e.target.value;re()};
   if($('#rWk2'))$('#rWk2').onchange=e=>{R.wk2=+e.target.value;re()};
   if($('#rMonth'))$('#rMonth').onchange=e=>{R.month=e.target.value;re()};
