@@ -625,8 +625,8 @@ function compute(B,opt){
         if(!r0)r0=recs[recs.length-1];
         const lnk=[],photos=[];
         for(const {g,c:gc} of linked[f.uid]){
-          if(gc.type==='foto'){for(let q=recs.length-1;q>=0&&photos.length<16;q--){const u=recs[q].row[g.i];if(isUrl(u))for(const one of String(u).split(/[\s,;|]+(?=https?:\/\/)/i)){const url=one.trim().replace(/[,;]+$/,'');if(isUrl(url)&&photos.length<16&&!photos.some(x=>x.url===url))photos.push({label:gc.label,url,ts:recs[q].ts})}}}
-          else{for(let q=recs.length-1;q>=0;q--){const v=recs[q].row[g.i];if(v!=null&&v!==''&&!isUrl(v)){lnk.push({label:gc.label,val:String(v).trim(),ts:recs[q].ts});break}}}
+          if(gc.type==='foto'){for(let q=recs.length-1;q>=0&&photos.length<16;q--){const u=recs[q].row[g.i];if(isUrl(u))for(const one of String(u).split(/[\s,;|]+(?=https?:\/\/)/i)){const url=one.trim().replace(/[,;]+$/,'');if(isUrl(url)&&photos.length<16&&!photos.some(x=>x.url===url))photos.push({uid:g.uid,label:gc.label,url,ts:recs[q].ts})}}}
+          else{for(let q=recs.length-1;q>=0;q--){const v=recs[q].row[g.i];if(v!=null&&v!==''&&!isUrl(v)){lnk.push({uid:g.uid,label:gc.label,val:String(v).trim(),ts:recs[q].ts});break}}}
         }
         info={ts:r0.ts,id:r0.id,emp:r0.emp,n:recs.length,links:lnk,photos};
       }
@@ -902,8 +902,7 @@ function renderT6(){
   const rd=async(kind,inp)=>{const f0=inp.files[0];if(!f0)return;try{const t=await readTable(f0);if(t.length<2){alert('El archivo no tiene filas');return}importDialog(kind,t,f0.name)}catch(x){alert('No pude leer el archivo: '+x.message)}inp.value=''};
   $('#ruLoad').onclick=()=>$('#ruFile').click();$('#ruPdv').onclick=()=>$('#pdFile').click();
   $('#ruFile').onchange=e=>rd('rutero',e.target);$('#pdFile').onchange=e=>rd('pdv',e.target);
-  $('#ruXls').onclick=()=>{const H=['Código','Local','Cadena','Cliente / razón social','Ciudad','Regional','ECM / mercaderista','Tipo','Días visita','Semanas visita','Supervisión'];const wb=XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([H,...rows.map(r=>[r.code,r.nombre,rutCad(r),r.cliente,r.ciudad,r.regional,r.ecm,r.tipo,r.dias,r.semanas,r.supervision])]),'Rutero');XLSX.writeFile(wb,'rutero_editado.xlsx')};
+  $('#ruXls').onclick=()=>{const H=['Código','Local','Cadena','Cliente / razón social','Ciudad','Regional','ECM / mercaderista','Tipo','Días visita','Semanas visita','Supervisión'];xlsWrite('rutero_editado.xlsx',[xlsTable('Rutero',H,rows.map(r=>[r.code,r.nombre,rutCad(r),r.cliente,r.ciudad,r.regional,r.ecm,r.tipo,r.dias,r.semanas,r.supervision]),{fx:2})])};
   $('#ruClr').onclick=()=>{if(confirm('¿Borrar el rutero y el informe de PDV cargados?')){S.rut={rows:[],pdv:[]};saveRut();applyRutero();S.rutMsg='';renderT6();renderT4()}};
   $('#ruQ').onchange=e=>{R6.q=e.target.value;R6.page=0;re()};$('#ruE').onchange=e=>{R6.ecm=e.target.value;R6.page=0;re()};$('#ruS').onchange=e=>{R6.sin=e.target.checked;R6.page=0;re()};$('#ruC').onchange=e=>{R6.cad=e.target.value;R6.page=0;re()};$('#ruF').onchange=e=>{R6.falta=e.target.checked;R6.page=0;re()};
   const newRow=c=>{const m=S.master.get(c)||{};return{code:c,ecm:'',tipo:'',dias:'',semanas:'',nombre:m.name&&m.name!==c?m.name:((asgName.get(c)||{}).name||''),cliente:'',cadena:(S.pdvMap&&S.pdvMap.has(c))?'':vCad(c),ciudad:m.ciu||'',regional:m.reg||'',supervision:''}};
@@ -1124,7 +1123,7 @@ function renderT8(){
   el.insertAdjacentHTML('afterbegin',calcReqCard());bindCalcReqs(el);
   const re=()=>renderT8();
   $('#m8q').onchange=e=>{F.q=e.target.value;re()};$('#m8b').onchange=e=>{F.base=e.target.value;re()};$('#m8s').onchange=e=>{F.st=e.target.value;re()};
-  $('#m8x').onclick=()=>{const ws=XLSX.utils.aoa_to_sheet([['Registrado','Por','Rol','Campaña','Código','Local','Cadena','Columna','Aplica','Valor','Observación','Estado'],...list.map(x=>[f(x.e.created_at),x.e.by_name||'',x.e.by_role||'',bname(x.e.base),x.e.pid,x.name,x.cad,x.fi.label,x.e.dt,x.e.val||'',x.e.obs||'',x.rep?'reemplazada':'vigente'])]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Manuales');XLSX.writeFile(wb,'modificaciones_manuales.xlsx')};
+  $('#m8x').onclick=()=>{xlsWrite('modificaciones_manuales.xlsx',[xlsTable('Manuales',['Registrado','Por','Rol','Campaña','Código','Local','Cadena','Columna','Aplica','Valor','Observación','Estado'],list.map(x=>[f(x.e.created_at),x.e.by_name||'',x.e.by_role||'',bname(x.e.base),x.e.pid,x.name,x.cad,x.fi.label,x.e.dt,x.e.val||'',x.e.obs||'',x.rep?'reemplazada':'vigente']),{wrap:[10],st:(j,v)=>j===9?'man':j===11?'mut':'txt'})])};
   el.querySelectorAll('[data-md]').forEach(b=>b.onclick=async()=>{const e=S.manual.get(+b.dataset.md);if(!e||!confirm(`¿Eliminar el valor manual "${e.val}" de ${e.pid}?`))return;
     try{const o=await sb('rpt_manual?id=eq.'+e.id,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({deleted:true})});S.manual.delete(e.id);if(o&&o[0]&&o[0].updated_at>S.manAt)S.manAt=o[0].updated_at;renderT8();renderT4()}catch(err){alert('No se pudo eliminar: '+err.message)}});
   el.querySelectorAll('[data-me]').forEach(b=>b.onclick=()=>{const e=S.manual.get(+b.dataset.me);if(!e)return;const fi=fieldInfo(e.base,e.uid);
@@ -1654,8 +1653,8 @@ function overviewT3(){const act=$('#t3').classList.contains('on');
   <div class="card"><h2>Cargar varias campañas a la vez</h2><p class="small mut">Una sola plantilla: en cada fila pon la <b>campaña</b> y una <b>cadena</b> o un <b>código de local</b> (la cantidad es opcional). Solo cambian las campañas que vengan en el archivo.</p>
    <div class="row" style="margin:0"><button class="b" id="plDl">⬇ Descargar plantilla</button><label class="b pri fileb">⬆ Subir plantilla llena<input type="file" id="plF" accept=".xlsx,.xls,.csv" hidden></label><span id="plM" class="small"></span></div></div>`}
 function bindOverviewT3(){
-  $('#plDl').onclick=()=>{const wb=XLSX.utils.book_new(),ns=Object.keys(S.bases),add=(n,d)=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(d),n);
-    add('Participantes',[['Campaña','Cadena','Código local','Cantidad']]);add('Ejemplo',[['Campaña','Cadena','Código local','Cantidad'],[bname(ns[0]||''),'TIA','',''],[bname(ns[1]||ns[0]||''),'','11935425',96]]);add('Campañas',[['Nombres válidos'],...ns.map(n=>[bname(n)])]);add('Cadenas',[['Cadenas válidas'],...scCads().map(c=>[c])]);XLSX.writeFile(wb,'plantilla_participantes.xlsx')};
+  $('#plDl').onclick=()=>{const ns=Object.keys(S.bases),hs=[],add=(n,d)=>hs.push(xlsTable(n,d[0],d.slice(1)));
+    add('Participantes',[['Campaña','Cadena','Código local','Cantidad']]);add('Ejemplo',[['Campaña','Cadena','Código local','Cantidad'],[bname(ns[0]||''),'TIA','',''],[bname(ns[1]||ns[0]||''),'','11935425',96]]);add('Campañas',[['Nombres válidos'],...ns.map(n=>[bname(n)])]);add('Cadenas',[['Cadenas válidas'],...scCads().map(c=>[c])]);xlsWrite('plantilla_participantes.xlsx',hs)};
   $('#plF').onchange=async e=>{const f=e.target.files[0];if(!f)return;let out;
     try{let rows;if(/\.csv$/i.test(f.name))rows=await readTable(f);else{const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames.find(x=>/^(participantes|locales|alcance)$/i.test(x.trim()))||wb.SheetNames[0]],{header:1,defval:''})}
       const hr=rows.findIndex(r=>r.some(c=>/^(CAMPANA|BASE)/.test(norm(c))));if(hr<0)throw new Error('falta la columna Campaña');
@@ -1674,6 +1673,105 @@ function bindOverviewT3(){
     catch(x){out='<span style="color:var(--bad)">No se cargó: '+esc(x.message)+'</span>'}
     $('#plM').innerHTML=out;$('#plF').value=''};
 }
+
+/* ---------- Excel con formato, hipervínculos y filtros ---------- */
+const XF={head:{b:1,c:'FFFFFF',bg:'0F766E',al:'center',wr:1,bd:1},hfix:{b:1,c:'FFFFFF',bg:'0B5A54',al:'left',wr:1,bd:1},hlnk:{b:1,c:'0B5A54',bg:'D9EFEC',al:'center',wr:1,bd:1},hcalc:{b:1,c:'7A4B00',bg:'FDF0D5',al:'center',wr:1,bd:1},
+  title:{b:1,sz:16,c:'0B5A54'},sub:{c:'526070'},band:{b:1,c:'FFFFFF',bg:'1F4E79',al:'center',bd:1},tot:{b:1,bg:'E3F0EF',al:'center',bd:1},totl:{b:1,bg:'E3F0EF',bd:1,al:'left'},
+  txt:{bd:1,al:'left'},note:{bd:1,wr:1,al:'left'},cen:{al:'center',bd:1},mut:{c:'526070',al:'center',bd:1},si:{b:1,c:'0B5A54',bg:'D9EFEC',al:'center',bd:1},no:{c:'526070',bg:'ECEFF2',al:'center',bd:1},ok:{b:1,c:'166534',bg:'DCFCE7',al:'center',bd:1},bad:{b:1,c:'B91C1C',bg:'FDE2E2',al:'center',bd:1},man:{b:1,c:'5C4700',bg:'FFF1A8',al:'center',bd:1},sin:{i:1,c:'8A6D6D',bg:'FBF3F3',al:'center',bd:1},link:{c:'0563C1',u:1,al:'center',bd:1}};
+const xcol=n=>{let s='';for(n++;n>0;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s};
+const xnf=v=>Number.isInteger(v)?'#,##0':'#,##0.00';
+const xurl=u=>{try{const h=new URL(String(u).trim()).href;return /^https?:/i.test(h)&&h.length<2000?h:null}catch(e){return null}};
+/* hoja: {name,rows:[[{v,s,nf,url,tip}|valor]],cols:[ancho],head:fila del encabezado,last:última fila filtrable,fx:columnas fijas,merges,heights} */
+function xlsWrite(file,sheets){
+  const X=t=>String(t??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]|[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const reg=(a,m)=>x=>{if(!m.has(x)){m.set(x,a.length);a.push(x)}return m.get(x)};
+  const fonts=[],fills=[],nfs=[],xfs=[];const F=reg(fonts,new Map()),L=reg(fills,new Map()),N=reg(nfs,new Map()),S0=reg(xfs,new Map());
+  const font=o=>`<font>${o.b?'<b/>':''}${o.i?'<i/>':''}${o.u?'<u/>':''}<sz val="${o.sz||10}"/><color rgb="FF${o.c||'18222D'}"/><name val="Calibri"/><family val="2"/></font>`;
+  F(font({}));L('<fill><patternFill patternType="none"/></fill>');L('<fill><patternFill patternType="gray125"/></fill>');S0('<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>');
+  const memo=new Map();const st=(s,nf)=>{const k=s+'|'+(nf||'');if(memo.has(k))return memo.get(k);const o=XF[s]||XF.txt;
+    const id=S0(`<xf numFmtId="${nf?164+N(nf):0}" fontId="${F(font(o))}" fillId="${o.bg?L(`<fill><patternFill patternType="solid"><fgColor rgb="FF${o.bg}"/><bgColor indexed="64"/></patternFill></fill>`):0}" borderId="${o.bd?1:0}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"${o.al?` horizontal="${o.al}"`:''}${o.al==='left'?' indent="1"':''}${o.wr?' wrapText="1"':''}/></xf>`);memo.set(k,id);return id};
+  const files={},names=[];
+  sheets.forEach((sh,q)=>{const n=q+1,rel=new Map(),hl=[];const nc=Math.max(...sh.rows.map(r=>r.length));
+    const body=sh.rows.map((r,i)=>`<row r="${i+1}"${sh.heights&&sh.heights[i]?` ht="${sh.heights[i]}" customHeight="1"`:''}>`+r.map((c,j)=>{if(c==null)return'';if(typeof c!=='object')c={v:c};const ref=xcol(j)+(i+1);let s=c.s||'txt';
+        if(c.url){const u=xurl(c.url);if(u&&hl.length<65000){if(!rel.has(u))rel.set(u,'rId'+(rel.size+1));hl.push(`<hyperlink ref="${ref}" r:id="${rel.get(u)}"${c.tip?` tooltip="${X(String(c.tip).slice(0,250))}"`:''}/>`)}else{c={v:c.url};s='txt'}}
+        const v=c.v;if(v==null||v==='')return`<c r="${ref}" s="${st(s)}"/>`;
+        if(typeof v==='number'&&isFinite(v))return`<c r="${ref}" s="${st(s,c.nf||xnf(v))}"><v>${v}</v></c>`;
+        return`<c r="${ref}" s="${st(s)}" t="inlineStr"><is><t xml:space="preserve">${X(String(v).slice(0,32000))}</t></is></c>`}).join('')+'</row>').join('');
+    const hr=sh.head,end=xcol(nc-1),last=Math.max(sh.last||sh.rows.length,hr);const fx=sh.fx||0,af=`$A$${hr}:$${end}$${last}`,qn=`'${sh.name.replace(/'/g,"''")}'!`;
+    names.push(`<definedName name="_xlnm._FilterDatabase" localSheetId="${q}" hidden="1">${X(qn+af)}</definedName>`,`<definedName name="_xlnm.Print_Titles" localSheetId="${q}">${X(qn)}$${hr}:$${hr}</definedName>`);
+    const tl=xcol(fx)+(hr+1),pane=`<pane${fx?` xSplit="${fx}"`:''} ySplit="${hr}" topLeftCell="${tl}" activePane="${fx?'bottomRight':'bottomLeft'}" state="frozen"/><selection pane="${fx?'bottomRight':'bottomLeft'}" activeCell="${tl}" sqref="${tl}"/>`;
+    files[`xl/worksheets/sheet${n}.xml`]=`<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><tabColor rgb="FF0F766E"/><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:${end}${sh.rows.length}"/><sheetViews><sheetView showGridLines="0" workbookViewId="0"${q?'':' tabSelected="1"'}>${pane}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="18" customHeight="1"/><cols>${Array.from({length:nc},(_,j)=>`<col min="${j+1}" max="${j+1}" width="${(sh.cols&&sh.cols[j])||12}" customWidth="1"/>`).join('')}</cols><sheetData>${body}</sheetData><autoFilter ref="${af.replace(/\$/g,'')}"/>${sh.merges&&sh.merges.length?`<mergeCells count="${sh.merges.length}">${sh.merges.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells>`:''}${hl.length?`<hyperlinks>${hl.join('')}</hyperlinks>`:''}<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/><ignoredErrors><ignoredError sqref="A1:${end}${sh.rows.length}" numberStoredAsText="1"/></ignoredErrors></worksheet>`;
+    if(rel.size)files[`xl/worksheets/_rels/sheet${n}.xml.rels`]=`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${[...rel].map(([u,id])=>`<Relationship Id="${id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${X(u)}" TargetMode="External"/>`).join('')}</Relationships>`});
+  const bs=['left','right','top','bottom'].map(x=>`<${x} style="thin"><color rgb="FFD5DCE1"/></${x}>`).join('');
+  files['xl/styles.xml']=`<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${nfs.length?`<numFmts count="${nfs.length}">${nfs.map((f,i)=>`<numFmt numFmtId="${164+i}" formatCode="${X(f)}"/>`).join('')}</numFmts>`:''}<fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="${fills.length}">${fills.join('')}</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border>${bs}<diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const R='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  files['xl/workbook.xml']=`<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${R}"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${sheets.map((s,i)=>`<sheet name="${X(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets><definedNames>${names.join('')}</definedNames></workbook>`;
+  files['xl/_rels/workbook.xml.rels']=`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="${R}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="${R}/styles" Target="styles.xml"/></Relationships>`;
+  files['_rels/.rels']=`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
+  const CT='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  files['[Content_Types].xml']=`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${CT}sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${CT}styles+xml"/>${sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="${CT}worksheet+xml"/>`).join('')}</Types>`;
+  const z=XLSX.CFB.utils.cfb_new(),te=new TextEncoder();['[Content_Types].xml','_rels/.rels',...Object.keys(files).filter(k=>/^xl/.test(k))].forEach(k=>XLSX.CFB.utils.cfb_add(z,k,te.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+files[k])));
+  const out=XLSX.CFB.write(z,{fileType:'zip',type:'binary',compression:true}),u8=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u8[i]=typeof out==='string'?out.charCodeAt(i)&255:out[i];
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([u8],{type:CT+'sheet'}));a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000)}
+const xw=(vals,min,max)=>Math.min(max,Math.max(min,...vals.map(v=>String(v??'').length*1.05+2.5)));
+/* tabla simple con encabezado en la fila 1 (se puede volver a subir) */
+function xlsTable(name,H,rows,o={}){const long=o.wrap||[];return{name,head:1,fx:o.fx||0,heights:{0:30},cols:H.map((h,j)=>xw([h,...rows.slice(0,3000).map(r=>r[j])],9,long.includes(j)?48:34)),rows:[H.map(v=>({v,s:'head'})),...rows.map(r=>H.map((h,j)=>({v:r[j],s:long.includes(j)?'note':(o.st&&o.st(j,r[j]))||'txt'})))]}}
+const xnum=t=>{const s=String(t).trim();return /^-?(0|[1-9]\d{0,11})(\.\d+)?$/.test(s)?+s:s};
+function exportReport(C){
+  const {R,GV,cols,results,rows,csvB,fixedH,fixAllK,fxKeep,rv,rowVec,calcTxt,colAggOf,multi,plabel,filt,fxOf}=C;
+  const adm=S.role==='admin',vis=cols.filter(c=>!c.hidden),name=c=>c.kind==='calc'?c.cc.label:c.label,gname=k=>k<0?'Calculadas':bname(results[k].B.name),sheets=[];
+  const title=R.bases.length>3?R.bases.length+' campañas':R.bases.map(bname).join(' + ');
+  const rules=vis.some(c=>c.kind==='field'&&c.c.rules.length);
+  const top=(sub,leg)=>[[{v:title,s:'title'}],[{v:sub,s:'sub'}],[{v:['Generado el '+new Date().toLocaleString('es-EC',{dateStyle:'short',timeStyle:'short'}),filt?'Filtros: '+filt:'',leg].filter(Boolean).join('   ·   '),s:'sub'}]];
+  // franja con el nombre de cada campaña cuando hay varias
+  const band=(ks,off)=>{const r=Array(off).fill(null),m=[];let i=0;while(i<ks.length){let j=i;while(j+1<ks.length&&ks[j+1]===ks[i])j++;for(let q=i;q<=j;q++)r.push({v:q===i?gname(ks[i]):'',s:'band'});if(j>i)m.push([off+i,off+j]);i=j+1}return{r,m}};
+  const calcCell=(c,s)=>{const v=c.csv;if(v===''||v==null)return{v:'',s};if(typeof v==='number')return /%$/.test(c.txt)?{v:v/100,s,nf:'0.0%'}:{v,s};return{v,s:s==='tot'?s:v==='SI'?'si':v==='NO'?'no':s}};
+  if(GV){
+    const sub=(R.view==='ecm'?'Resumen por ECM':'Resumen por cadena')+'   ·   '+plabel,H=[{v:fixedH[0],s:'hfix'},{v:'Locales',s:'head'}],ks=[],pc=[];
+    vis.forEach(c=>{const p=c.kind==='field'&&c.c.type==='sino'&&/^(cntSI|cntOK|sum)$/.test(colAggOf(c));pc.push(p);H.push({v:name(c),s:c.kind==='calc'?'hcalc':'head'});ks.push(c.k);if(p){H.push({v:'% '+name(c),s:'hlnk'});ks.push(c.k)}});
+    const data=csvB.map((csv,ri)=>{const tot=ri===csvB.length-1,s=tot?'tot':'cen',rs=csv.rs,out=[{v:csv[0],s:tot?'totl':'txt'},{v:csv[1],s}];
+      vis.forEach((c,i)=>{let v=csv[i+2];if(!tot&&c.k>=0&&!rs.some(r=>r.per[c.k])){out.push({v:'',s});if(pc[i])out.push({v:'',s});return}
+        if(c.kind==='calc'){out.push(calcCell({csv:v,txt:csv.tx[i]||''},s));return}
+        if(c.kind==='cob'){out.push(/%$/.test(v)?{v:parseFloat(v)/100,s,nf:'0%'}:{v:'',s});return}
+        let q=s;if(!tot&&c.kind==='field'&&c.c.rules.length){const cs=rs.map(r=>rv(r,c).cell).filter(Boolean),ok=cs.filter(x=>x.status==='ok').length,f=cs.filter(x=>x.status==='fail').length;if(ok+f)q=f===0?'ok':ok===0?'bad':s}
+        out.push(typeof v==='number'&&colAggOf(c)==='pct'?{v:v/100,s:q,nf:'0.0%'}:{v,s:q});
+        if(pc[i]){const u=rs.filter(r=>r.per[c.k]).length;out.push(typeof v==='number'&&u?{v:v/u,s:tot?'tot':'mut',nf:'0%'}:{v:'',s})}});
+      return out});
+    const b=multi?band(ks,2):null,pre=top(sub,rules?'Verde: todos cumplen · Rojo: ninguno cumple':''),hr=pre.length+(b?1:0)+1;
+    sheets.push({name:R.view==='ecm'?'Por ECM':'Por cadena',head:hr,last:hr+data.length-1,fx:1,heights:{0:26,[hr-1]:46},rows:[...pre,...(b?[b.r]:[]),H,...data],merges:b?b.m.map(([x,y])=>xcol(x)+(hr-1)+':'+xcol(y)+(hr-1)):[],cols:H.map((h,j)=>j?Math.max(11,Math.min(16,String(h.v).length*.6+5)):xw(csvB.map(r=>r[0]),18,34))});
+  }
+  // detalle por local, con notas y fotos vinculadas
+  const lc=vis.filter(c=>!['uni','con','cob'].includes(c.kind)),L=new Map();
+  lc.forEach(c=>{if(c.kind!=='field')return;rows.forEach(r=>{const p=r.per[c.k],i=p&&p.cells[c.j]&&p.cells[c.j].info;if(!i)return;
+    const add=(x,t)=>{const key=c.k+'|'+x.uid;let o=L.get(key);if(!o)L.set(key,o={k:c.k,uid:x.uid,label:x.label,t,own:new Set(),max:0,by:new Map()});o.own.add(c.key);let a=o.by.get(r.pid);if(!a)o.by.set(r.pid,a=[]);const id=t==='f'?x.url:x.val;if(!a.some(y=>(t==='f'?y.url:y.val)===id)&&(t==='f'||!a.length))a.push(x);o.max=Math.max(o.max,a.length)};
+    i.links.forEach(x=>add(x,'n'));i.photos.forEach(x=>add(x,'f'))})});
+  const shown=new Set(lc.map(c=>c.k+'|'+norm(name(c))));
+  L.forEach(o=>{const f=o.t==='f',dup=shown.has(o.k+'|'+norm(o.label));if(dup&&o.own.size>1)o.label=f?'FOTO':'NOTA';else if(dup||(f&&!/foto|imagen/i.test(o.label)))o.label=(f?'FOTO · ':'NOTA · ')+o.label});
+  const plan=[],put=o=>{for(let n=0;n<o.max;n++)plan.push({k:o.k,o,n})},all=[...L.values()].sort((a,b)=>a.t===b.t?0:a.t==='n'?-1:1);
+  lc.forEach((c,i)=>{plan.push({k:c.k,c});all.filter(o=>o.own.size===1&&o.own.has(c.key)).forEach(put);if(i===lc.length-1||lc[i+1].k!==c.k)all.filter(o=>o.k===c.k&&o.own.size>1).forEach(put)});
+  const FK=GV?fixAllK:fixAllK.filter((k,i)=>fxKeep[i]),FN={_cad:'Cadena',_name:'Local',_code:'Código',_reg:'Regional',_ecm:'ECM'},fv={_cad:r=>r.cad,_name:r=>r.name,_code:r=>r.m.code||'',_reg:r=>r.reg,_ecm:r=>r.ecm},n0=FK.length;
+  const H=[...FK.map(k=>({v:FN[k],s:'hfix'})),...plan.map(p=>p.c?{v:name(p.c),s:p.c.kind==='calc'?'hcalc':'head'}:{v:p.o.label+(p.o.max>1?' '+(p.n+1):''),s:'hlnk'})];
+  let hasMan=false;
+  const data=rows.map(r=>{const [v,t]=rowVec(r);const blank=r.per.map(p=>!!(p&&p.nrec>0&&!p.nman&&p.cells.length&&p.cells.every(c=>c.val==null)));
+    return[...FK.map(k=>({v:fv[k](r),s:'txt'})),...plan.map(({k,c,o,n})=>{const p=k>=0?r.per[k]:null;
+      if(o){const x=(o.by.get(r.pid)||[])[n];if(!x)return{v:'',s:'txt'};return o.t==='f'?{v:'Foto '+(n+1),s:'link',url:x.url,tip:x.label+' · '+dstr(x.ts)}:{v:xnum(x.val),s:'note'}}
+      if(c.kind==='nodata')return{v:'No hay datos',s:'sin'};
+      if(k>=0&&!p)return{v:'',s:'txt'};
+      if(p&&p.nrec===0&&!p.nman&&['field','calc','enc','last'].includes(c.kind))return{v:'No tiene encuesta',s:'sin'};
+      if(k>=0&&blank[k]&&['field','calc'].includes(c.kind))return{v:'Encuesta en blanco',s:'sin'};
+      if(c.kind==='calc')return calcCell(calcTxt(c,v,t),'cen');
+      if(c.kind==='last')return p.last==null?{v:'',s:'cen'}:{v:Math.floor(p.last/DAY)+25569,s:'cen',nf:'dd/mm/yyyy'};
+      const {raw,cell:q}=rv(r,c);let s='cen',x=raw==null?'':raw,nf;
+      if(c.kind==='field'){if(c.c.type==='sino'&&raw!=null){x=raw===1?'SI':raw===0?'NO':raw;if(typeof x==='number')nf='0%';s=raw===1?'si':raw===0?'no':'cen'}
+        if(raw!=null&&q.status==='ok')s='ok';if(raw!=null&&q.status==='fail')s='bad';if(adm&&q.man){s='man';hasMan=true}
+        if(typeof x==='string'&&isUrl(x))return{v:'Abrir enlace',s:'link',url:x};if(typeof x==='string'&&!/^(SI|NO)$/.test(x)&&s==='cen')s='note'}
+      return{v:x,s,nf}})]});
+  const tr=C.sumVals(rows),RS=[...FK.map((k,i)=>({v:i?'':'RESUMEN · '+fmt(rows.length)+' locales',s:'totl'})),...plan.map(p=>{if(!p.c)return{v:p.o.t==='f'&&!p.n?p.o.by.size:'',s:'tot',nf:p.o.t==='f'&&!p.n?'0" con foto"':undefined};const x=tr.get(p.c);if(x==null)return{v:'',s:'tot'};if(p.c.kind==='calc')return calcCell(x,'tot');return colAggOf(p.c)==='pct'?{v:x/100,s:'tot',nf:'0.0%'}:{v:Math.round(x*100)/100,s:'tot'}})];
+  const b=multi?band(plan.map(p=>p.k),n0):null,pre=top('Detalle por local   ·   '+plabel,[rules?'Verde: cumple · Rojo: no cumple':'',hasMan?'Amarillo: valor manual':''].filter(Boolean).join(' · ')),hr=pre.length+(b?1:0)+2;
+  const wd=H.map((h,j)=>{if(j<n0){const k=FK[j];return xw(rows.map(fv[k]),k==='_cad'?16:10,k==='_name'?40:26)}const p=plan[j-n0];if(p.o)return p.o.t==='f'?(p.o.label.length>12?19:11):Math.max(p.o.label.length/3.2,xw([...p.o.by.values()].map(a=>a[0].val),20,42));return p.c.kind==='field'&&p.c.c.type!=='sino'&&p.c.c.type!=='numero'?26:18});
+  sheets.push({name:'Por local',head:hr,last:hr+data.length,fx:Math.min(n0,FK.indexOf('_name')+1),heights:{0:26,[hr-2]:22,[hr-1]:60},rows:[...pre,...(b?[b.r]:[]),RS,H,...data],merges:b?b.m.map(([x,y])=>xcol(x)+(hr-2)+':'+xcol(y)+(hr-2)):[],cols:wd});
+  const fn=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');
+  xlsWrite('Reporte_'+fn(title).slice(0,50)+'_'+fn(plabel).slice(0,30)+'.xlsx',sheets)}
 
 /* ---------- 7 · publicar y accesos (solo admin) ---------- */
 const chunkRows=(rows)=>{const out=[];let cur=[],sz=0;for(const r of rows){let x=r.length;while(x>0&&(r[x-1]===null||r[x-1]===''||r[x-1]===undefined))x--;const rr=r.slice(0,x);const l=JSON.stringify(rr).length;if(cur.length&&(sz+l>900000||cur.length>=1500)){out.push(cur);cur=[];sz=0}cur.push(rr);sz+=l}if(cur.length)out.push(cur);return out.length?out:[[]]};
@@ -2123,7 +2221,7 @@ function renderT4i(GM){
     {let cm='';if(CMP){const r0=U0.get(r.pid),raw0=r0?rv(r0,col).raw:null;if(raw0!==raw&&!(raw==null&&raw0==null))cm=`<span class="cmp">ant. ${raw0==null?'–':fmt(raw0)}${typeof raw==='number'&&typeof raw0==='number'?cmpTrend(raw-raw0,false):''}</span>`}
     return`<td class="num"${bl(col)}>${raw==null?'–':fmt(raw)}${cm}</td>`}};
   const txtOf=(r,col)=>{const p=r.per[col.k];if(!p)return'';const {raw}=rv(r,col);if(raw==null)return'';if(col.kind==='field'&&col.c.type==='sino')return raw===1?'SI':'NO';return String(raw)};
-  let body='';
+  let body='',xrows=null;
   if(GV){
     const gk=r=>R.view==='ecm'?(r.ecm||'(sin ECM)'):r.cad;const g=new Map();rows.forEach(r=>{const k=gk(r);if(!g.has(k))g.set(k,[]);g.get(k).push(r)});
     const list=[...g].sort((a,b)=>b[1].length-a[1].length);
@@ -2136,11 +2234,11 @@ function renderT4i(GM){
     const line=(name,rs,tot)=>{
       const aggs=evalGroup(rs);const [v,t]=calcVec(aggs);const aggs0=CMP?evalGroup(pr0(rs),colSums0):null;
       let tr=`<tr ${tot?'class="sumrow" style="font-weight:650"':''}><td class="stk">${tot?name:`<button class="lnk" data-cad="${esc(name)}">${esc(name)}</button>`}</td><td class="num">${rs.length}</td>`;
-      const csv=[name,rs.length];
+      const csv=[name,rs.length];csv.rs=rs;csv.tx={};let vi=-1;
       cols.forEach((col,i)=>{
-        if(col.hidden)return;
+        if(col.hidden)return;vi++;
         if(col.kind==='nodata'){tr+=nodataTd;csv.push('No hay datos');return}
-        if(col.kind==='calc'){const c=calcSum(col,rs,v,t);tr+=`<td class="num"${bl(col)}>${c.txt}</td>`;csv.push(c.csv);return}
+        if(col.kind==='calc'){const c=calcSum(col,rs,v,t);csv.tx[vi]=c.txt;tr+=`<td class="num"${bl(col)}>${c.txt}</td>`;csv.push(c.csv);return}
         if(col.kind==='cob'){const u=rs.filter(r=>r.per[col.k]).length,cn=rs.filter(r=>r.per[col.k]&&r.per[col.k].nrec>0).length;const cob=u?Math.round(100*cn/u)+'%':'–';tr+=`<td class="num"${bl(col)}>${cob}</td>`;csv.push(cob);return}
         if(col.kind==='last'){tr+=`<td></td>`;csv.push('');return}
         const val=aggs[i];let cls='';
@@ -2165,6 +2263,7 @@ function renderT4i(GM){
         if(col.kind==='cob')return null;
         const x=rv(r,col);return col.kind==='field'&&col.c.type!=='sino'&&col.c.type!=='numero'?x.raw:x.num};
       const vm=new Map(rr.map(r=>[r,rvl(r)]));rr=rr.slice().sort((a,b)=>cmpV(vm.get(a),vm.get(b),sk.d))}
+    xrows=rr;
     {const aggs=evalGroup(rr);const [v,t]=calcVec(aggs);let tr=`<tr class="sumrow" style="font-weight:650"><td colspan="${fixedH.length}">RESUMEN · ${rr.length} locales</td>`;const csv=['RESUMEN',...Array(fixedH.length-1).fill('')];
       cols.forEach((col,i)=>{
         if(col.hidden)return;
@@ -2236,8 +2335,12 @@ function renderT4i(GM){
   $('#rCsv').onclick=()=>{
     const csv=[csvH,...csvB].map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='reporte_'+R.bases.join('+').replace(/\W+/g,'_').slice(0,60)+'.csv';a.click()};
-  $('#rXls').onclick=()=>{const ws=XLSX.utils.aoa_to_sheet([csvH,...csvB]);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Reporte');
-    XLSX.writeFile(wb,'reporte_'+R.bases.map(bname).join('+').replace(/\W+/g,'_').slice(0,60)+'.xlsx')};
+  $('#rXls').onclick=()=>{const b=$('#rXls');b.disabled=true;b.textContent='Generando…';setTimeout(()=>{try{
+    const xr=xrows||rows.slice().sort((a,b)=>a.cad.localeCompare(b.cad)||a.name.localeCompare(b.name));
+    const sumVals=rs=>{const m=new Map(),aggs=evalGroup(rs),[v,t]=calcVec(aggs);cols.forEach((c,i)=>{if(c.hidden)return;m.set(c,c.kind==='calc'?calcSum(c,rs,v,t):aggs[i])});return m};
+    const filt=[cadArr(R.reg).join(', '),cadArr(R.cad).join(', '),cadArr(R.ecm).map(e=>e||'(sin ECM)').join(', '),R.q&&'“'+R.q+'”',!GV&&R.bad&&'solo incumplimientos',...X.cfs.map(([k,v])=>{const i=X.info.get(k);return i.label+': '+condTxt(v,i.type)}),X.nAdv&&'filtro avanzado'].filter(Boolean).join(' | ');
+    exportReport({R,GV,cols,results,rows:xr,csvB,fixedH,fixAllK,fxKeep,rv,rowVec,calcTxt,colAggOf,multi,plabel,filt,sumVals})}
+    catch(e){console.error(e);alert('No se pudo generar el Excel: '+e.message)}b.disabled=false;b.textContent='Exportar Excel'},30)};
   $('#rCalc').onclick=()=>calcDialog(Object.assign(reportCtx(null),S.role==='admin'?{}:{store:tmpStore}));
   const reportCtx=editId=>({base:null,editId,done:re,
     numCols:cols.filter(c=>c.num).map(c=>({key:c.key,num:c.num,label:(multi&&c.k>=0?bname(results[c.k].B.name)+' · ':'')+c.label})),
